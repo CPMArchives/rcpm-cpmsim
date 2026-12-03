@@ -35,7 +35,7 @@ jobs:
         shell: pwsh
         run: |
           Invoke-WebRequest https://cygwin.com/setup-x86_64.exe -OutFile "$env:RUNNER_TEMP/setup.exe"
-          $p = Start-Process "$env:RUNNER_TEMP/setup.exe" -Wait -PassThru -ArgumentList '-q -n -N -d -R C:\cygwin64 -l C:\cygwin-cache -s https://mirrors.kernel.org/sourceware/cygwin/ -P gcc-core,make,mingw64-x86_64-gcc-core,mingw64-x86_64-binutils'
+          $p = Start-Process "$env:RUNNER_TEMP/setup.exe" -Wait -PassThru -ArgumentList '-q -n -N -d -R C:\cygwin64 -l C:\cygwin-cache -s https://mirrors.kernel.org/sourceware/cygwin/ -P gcc-core,make,python3,git,mingw64-x86_64-gcc-core,mingw64-x86_64-binutils'
           if ($p.ExitCode -ne 0) { throw "Cygwin setup failed: $($p.ExitCode)" }
       - name: Build exact 1.2.4 candidate
         shell: bash
@@ -53,6 +53,7 @@ jobs:
           "$PYTHON" check_ports_release.py --package "$PACKAGE" --output out/ports
           "$PYTHON" check_bundled_modem_launcher.py --package "$PACKAGE" --output out/transports
           "$PYTHON" check_help_release.py --package "$PACKAGE" --output out/help
+          "$PYTHON" check_release_1_2_4.py --package "$PACKAGE" --output out/regression
       - name: Unit and hosting checks
         if: runner.os != 'Windows'
         run: python3 -m unittest test_port_selection test_port_status test_modem_device test_native_service test_native_monitor test_hosting_split test_caller_help check_shared_launcher
@@ -84,6 +85,7 @@ jobs:
             out/ports/*
             out/transports/*
             out/help/*
+            out/regression/*
             out/rcpm-v1.2.4-docker-*.tar.gz
             out/docker-*/*.json
   windows-arm64:
@@ -109,3 +111,20 @@ jobs:
           path: |
             ports-arm64/*
             transports-arm64/*
+
+  collect:
+    needs: [native, windows-arm64]
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: v1.2.4-*
+          path: checked-inputs
+      - name: Require exact package identities and complete qualification
+        run: python3 finalize_release_1_2_4.py --inputs checked-inputs --output dist --commit "$GITHUB_SHA" --run "$GITHUB_RUN_ID"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v1.2.4-release-ready
+          compression-level: 0
+          path: dist/*

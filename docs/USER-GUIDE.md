@@ -1,6 +1,6 @@
 # HUMONGOUS RCP/M — User's Guide
 
-*For RCP/M 1.2.4 • November 2026*
+*For RCP/M 1.2.4 • December 2026*
 
 This is the maintained edition of the manual. It describes the released system, not facilities still under development. Individual sysops may provide different software collections, forums and access permissions. See the [release notes](RELEASE-NOTES-1.2.4.md) if your system differs.
 
@@ -47,13 +47,15 @@ You'll need a terminal program capable of a raw TCP connection. [SyncTERM](https
 
 Ask the sysop for the address and port, or obtain them from the board's announcement. Choose **Raw TCP**, not Telnet or SSH. Use an 80-column, 24-row ANSI or VT100-compatible terminal if possible. This is particularly important for Maze Chase and the split-screen CHAT display.
 
-If you're trying a copy of RCP/M on your own computer, the standard native installation listens on:
+If you're trying a copy of RCP/M on your own computer, the standard native installation uses the settings below. If its starting
+port is occupied, 1.2.4 selects another available port; use the actual port
+displayed in the startup announcement:
 
 | Setting | Value |
 | --- | --- |
 | Connection | Raw TCP |
 | Address | 127.0.0.1 |
-| Port | 4000 |
+| Port | The port displayed at startup; starts at 4000 |
 | Terminal | ANSI/VT100, 80 x 24 |
 
 Use the address and port advertised by the sysop for a remote system; the local address above won't reach a board elsewhere.

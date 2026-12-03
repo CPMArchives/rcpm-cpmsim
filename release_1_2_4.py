@@ -56,18 +56,27 @@ def refresh_docs(root):
 
 
 def windows_build(root, work, cygwin):
-    from build_windows_runtime import build
-    from windows.build_support import build_launcher
     if not cygwin: raise ValueError('Windows build requires --cygwin')
     os.environ['PATH']=str(cygwin/'bin')+os.pathsep+os.environ['PATH']
-    build(root/'source/upstream/z80pack',cygwin,work/'emulator')
+    def posix(path):
+        return subprocess.check_output([str(cygwin/'bin/cygpath.exe'),'-u',str(path)],text=True).strip()
+    # Build through Cygwin Python so POSIX compiler argv is never reparsed as
+    # a Windows command line (notably the quoted CONFDIR/DISKSDIR macros).
+    bash=cygwin/'bin/bash.exe'
+    run(bash,'-lc','python3 "$1" "$2" --toolchain / --output "$3"','runtime',
+        posix(ROOT/'build_windows_runtime.py'),posix(root/'source/upstream/z80pack'),posix(work/'emulator'))
+    helper=work/'build_windows_tools.py'
+    helper.write_text("import sys\nfrom pathlib import Path\nsys.path.insert(0,sys.argv[1])\n"
+        "from windows.build_support import build_launcher,build_probe\n"
+        "w=Path(sys.argv[2])\nbuild_launcher(Path('/'),w/'launcher')\n"
+        "build_probe(Path('/'),w/'probe',w/'emulator/host.o')\n")
+    run(bash,'-lc','python3 "$1" "$2" "$3"','launcher',posix(helper),posix(ROOT),posix(work))
     shutil.copy2(work/'emulator/cpmsim.exe',root/'runtime/cpmsim.exe')
-    launcher=build_launcher(cygwin,work/'launcher')
-    shutil.copy2(launcher,root/'runtime/rcpm.exe')
+    shutil.copy2(work/'launcher/rcpm.exe',root/'runtime/rcpm.exe')
+    shutil.copy2(work/'probe/host-probe.exe',root/'qualification/host-probe.exe')
     source=work/'tcpser'
     modem_source(root/'source/tcpser-upstream.tar.gz',source);patch_modem(source)
-    posix=subprocess.check_output([str(cygwin/'bin/cygpath.exe'),'-u',str(source)],text=True).strip()
-    run(cygwin/'bin/bash.exe','-lc','cd "$1" && make CC=gcc CFLAGS="-O2 -Wall -static-libgcc"','build',posix)
+    run(bash,'-lc','cd "$1" && make CC=gcc CFLAGS="-O2 -Wall -static-libgcc"','build',posix(source))
     shutil.copy2(source/'tcpser.exe',root/'runtime/tcpser.exe')
     shutil.copy2(cygwin/'bin/cygwin1.dll',root/'runtime/cygwin1.dll')
     installed=(cygwin/'etc/setup/installed.db').read_text()
@@ -101,7 +110,7 @@ def build(platform, inputs, output, cygwin=None):
             flags=['-mmacosx-version-min=11.0'] if platform.startswith('macos') else ['-D_XOPEN_SOURCE=700']
             run('cc',*flags,'-std=c99','-O2','-Wall','-Wextra','-Werror',ROOT/'packaging/launcher.c','-o',root/'runtime/rcpm')
             source=work/'tcpser';modem_source(root/'source/tcpser-upstream.tar.gz',source);patch_modem(source)
-            run('make','-C',source,'CC=cc','CFLAGS=-O2 -Wall '+' '.join(flags))
+            run('make','-C',source,'CC=cc','CFLAGS=-O2 -Wall '+(' '.join(flags) if platform.startswith('macos') else '-D_DEFAULT_SOURCE'))
             shutil.copy2(source/'tcpser',root/'runtime/tcpser')
             if platform.startswith('linux'):
                 from build_linux_release import audit_native

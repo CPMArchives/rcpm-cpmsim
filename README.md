@@ -135,7 +135,7 @@ notices and terms remain applicable; see the [release notes](docs/RELEASE-NOTES-
 and [component review](docs/distribution-review.md). The project is maintained
 by **CPMArchives**.
 
-## Next-release port selection
+## 1.2.4 release candidate
 
-Automatic port selection is planned for the next release, tentatively 1.2.4.
+The 1.2.4 candidate adds automatic port selection; published 1.2.3 assets remain unchanged.
 See the [port selection guide](docs/automatic-port-selection.md), including exact-port mode and Docker host mapping.

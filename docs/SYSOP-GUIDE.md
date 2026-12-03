@@ -1,6 +1,6 @@
 # HUMONGOUS RCP/M — Sysop's Guide
 
-*For RCP/M 1.2.4 • November 2026*
+*For RCP/M 1.2.4 • December 2026*
 
 This is the maintained edition of the manual. It describes the released system, not features still under development. Check the [release notes](RELEASE-NOTES-1.2.4.md) if your installation differs.
 
