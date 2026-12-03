@@ -145,7 +145,10 @@ def build(platform, inputs, output, cygwin=None):
     if (root/'RCPM.CONF').exists(): shutil.copy2(ROOT/'packaging/RCPM.CONF',root/'RCPM.CONF')
     for name in ('README.txt','LINUX-README.txt','WINDOWS-README.txt'):
         if (root/name).exists():
-            text=(root/name).read_text(encoding='utf-8').replace('1.2.3','1.2.4')
+            raw=(root/name).read_bytes()
+            try:text=raw.decode('utf-8')
+            except UnicodeDecodeError:text=raw.decode('cp1252')
+            text=text.replace('1.2.3','1.2.4')
             text+='\nPORT is a starting point. STRICT_PORT=NO is default; YES requires the exact port.\nUse the actual startup port or --status. See docs/automatic-port-selection.md.\n'
             (root/name).write_text(text,encoding='utf-8')
     assert not (root/'SYSOP.DOC').exists()
