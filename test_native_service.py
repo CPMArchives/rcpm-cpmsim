@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import socket
+import shutil
 import signal
 import subprocess
 import sys
@@ -113,9 +114,12 @@ class SupervisorTests(unittest.TestCase):
             root = Path(temporary)
             parent_script = root / 'parent.py'
             pid_file = root / 'child.pid'
+            # Match the installed service's colocated helper modules.
+            for source in (SCRIPT, SCRIPT.parents[2]/'port_selection.py', SCRIPT.parents[2]/'caller_probe.py'):
+                shutil.copy2(source, root/source.name)
             parent_script.write_text(
                 'import importlib.util,subprocess,sys,time,pathlib\n'
-                'spec=importlib.util.spec_from_file_location("svc",'+repr(str(SCRIPT.resolve()))+')\n'
+                'spec=importlib.util.spec_from_file_location("svc",'+repr(str(root/'rcpm_service.py'))+')\n'
                 'svc=importlib.util.module_from_spec(spec);spec.loader.exec_module(svc)\n'
                 'child=subprocess.Popen([sys.executable,"-c","import time;time.sleep(300)"],'
                 'preexec_fn=svc.linux_parent_guard())\n'
