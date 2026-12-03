@@ -18,7 +18,9 @@ def build(package,output):
     output.mkdir(parents=True,exist_ok=False)
     with tempfile.TemporaryDirectory(prefix='rcpm-windows-addon-') as tmp:
         base=unpack(package,Path(tmp));manifest=json.loads((base/'metadata/MANIFEST.json').read_text())
-        if manifest.get('version')!='v1.2.2':raise ValueError('Use the published Windows 1.2.2 package')
+        base_version=manifest.get('version')
+        if base_version not in ('v1.2.2','v1.2.4'):raise ValueError('Use standard Windows v1.2.2 or v1.2.4')
+        version='0.1.1' if base_version=='v1.2.4' else '0.1.0'
         root=output/'RCPM-admin-windows-x64';(root/'helpers').mkdir(parents=True)
         shutil.copy2(REPO/'port_selection.py',root/'helpers/port_selection.py')
         for name in ('win_admin.py','win_platform.py','win_store.py','tasks.ps1'):
@@ -43,6 +45,11 @@ else:admin.install(root,a.package.resolve(),a.home.resolve())
 ''',encoding='utf-8')
         (root/'Install-Hosting.cmd').write_text('@echo off\nchcp 65001 >nul\npy -3 -B "%~dp0Install-Hosting.py" %*\n',encoding='utf-8')
         shutil.copy2(REPO/'docs/ADMINISTRATION-WINDOWS.md',root/'README.md')
+        guide=root/'README.md'
+        guide.write_text(guide.read_text(encoding='utf-8').replace('0.1.0',version)
+            .replace('RCP/M 1.2.2','RCP/M '+base_version[1:])
+            .replace('Windows 1.2.2 package','Windows '+base_version[1:]+' package'),encoding='utf-8')
+        shutil.copy2(REPO/'docs/automatic-port-selection.md',root/'automatic-port-selection.md')
         for name in ('port_selection.py','build_windows_admin.py','check_windows_admin.py','check_windows_release.py'):
             target=root/'source'/name;target.parent.mkdir(exist_ok=True);shutil.copy2(REPO/name,target)
         for area,names in [('packaging/windows',('win_admin.py','win_platform.py','win_store.py','tasks.ps1')),
@@ -50,12 +57,12 @@ else:admin.install(root,a.package.resolve(),a.home.resolve())
             for name in names:
                 target=root/'source'/area/name;target.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copy2(REPO/area/name,target)
-        receipt=dict(version='0.1.0',platform='windows-x64',kind='optional-user-task-scheduler-administration',
-                     compatible_rcpm='v1.2.2',base_archive_sha256=sha(package),files=files(root),
+        receipt=dict(version=version,platform='windows-x64',kind='optional-user-task-scheduler-administration',
+                     compatible_rcpm=base_version,base_archive_sha256=sha(package),files=files(root),
                      base_runtime_media_sha256={n:h for n,h in {**manifest['common'],**manifest['host']}.items()
                                                 if n.startswith(('runtime/','disks/','drivers/'))})
         (root/'metadata').mkdir();(root/'metadata/ADDON.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
-        archive=output/'rcpm-admin-v0.1.0-windows-x64.zip'
+        archive=output/('rcpm-admin-v'+version+'-windows-x64.zip')
         with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
             for path in sorted(root.rglob('*')):z.write(path,path.relative_to(output))
         (output/'SHA256SUMS').write_text(sha(archive)+'  '+archive.name+'\n',encoding='ascii')

@@ -57,6 +57,22 @@ jobs:
       - name: Unit and hosting checks
         if: runner.os != 'Windows'
         run: python3 -m unittest test_port_selection test_port_status test_modem_device test_native_service test_native_monitor test_hosting_split test_caller_help check_shared_launcher
+      - name: Build and qualify matching optional administration add-on
+        shell: bash
+        run: |
+          PYTHON=python3; [ "$RUNNER_OS" != Windows ] || PYTHON=python
+          PACKAGE=$("$PYTHON" -c 'import json;print(json.load(open("out/package/BUILT.json"))["package"])')
+          ARCHIVE=$("$PYTHON" -c 'import json;print(json.load(open("out/package/BUILT.json"))["archive"])')
+          if [ "$RUNNER_OS" = Windows ]; then
+            "$PYTHON" build_windows_admin.py --package "$ARCHIVE" --output out/admin
+            "$PYTHON" check_windows_admin.py --base "$PACKAGE" --addon out/admin/RCPM-admin-windows-x64 --output out/admin-checks
+          elif [ "$RUNNER_OS" = macOS ]; then
+            "$PYTHON" build_macos_admin.py --package "$ARCHIVE" --output out/admin
+            "$PYTHON" check_macos_admin.py --base "$PACKAGE" --addon out/admin/RCPM-admin-macos-arm64 --output out/admin-checks
+          else
+            "$PYTHON" build_admin_addon.py --package "$ARCHIVE" --output out/admin
+            sudo "$PYTHON" check_admin_addon.py --base "$PACKAGE" --addon "out/admin/RCPM-admin-$RCPM_PLATFORM" --output out/admin-checks.json
+          fi
       - name: Build common payload
         if: matrix.platform == 'macos-arm64'
         run: python3 release_1_2_4.py --platform common --output out/common
@@ -86,6 +102,10 @@ jobs:
             out/transports/*
             out/help/*
             out/regression/*
+            out/admin/*.zip
+            out/admin/*.tar.gz
+            out/admin-checks/*
+            out/admin-checks.json
             out/rcpm-v1.2.4-docker-*.tar.gz
             out/docker-*/*.json
   windows-arm64:
@@ -104,6 +124,8 @@ jobs:
           python -c "from pathlib import Path; from check_windows_release import unpack; unpack(next(Path('input').rglob('rcpm-v1.2.4-windows-x64.zip')),Path('unpacked'))"
           python check_ports_release.py --package unpacked/RCPM-windows-x64 --output ports-arm64
           python check_bundled_modem_launcher.py --package unpacked/RCPM-windows-x64 --output transports-arm64
+          python -c "from pathlib import Path;import zipfile;zipfile.ZipFile(next(Path('input').rglob('rcpm-admin-v0.1.1-windows-x64.zip'))).extractall('addon')"
+          python check_windows_admin.py --base unpacked/RCPM-windows-x64 --addon addon/RCPM-admin-windows-x64 --output admin-arm64
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -111,6 +133,7 @@ jobs:
           path: |
             ports-arm64/*
             transports-arm64/*
+            admin-arm64/*
 
   collect:
     needs: [native, windows-arm64]

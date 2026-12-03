@@ -66,3 +66,9 @@ they are separate from the released foreground launcher workflow.
 
 - [v1.2.2-rc1 native Debian service prerelease](RELEASE-NOTES-1.2.2-rc1.md)
 - [Native service prerelease installation](INSTALLATION-NATIVE-SERVICE.md)
+
+## 1.2.4 release candidate
+
+See [port selection](automatic-port-selection.md) and the
+[1.2.4 release notes](RELEASE-NOTES-1.2.4.md). Publication awaits native, Docker
+and matching optional administration add-on qualification.

@@ -17,7 +17,7 @@ def one(root, pattern):
 
 def finalize(inputs,output,commit,run):
     output.mkdir(parents=True,exist_ok=False)
-    report=dict(version='v1.2.4',source_commit=commit,qualification_run=run,published=False,platforms={},docker={})
+    report=dict(version='v1.2.4',source_commit=commit,qualification_run=run,published=False,platforms={},docker={},administration={})
     media=None
     for platform in BASES:
         folder=inputs/('v1.2.4-'+('macos-arm64' if platform=='common' else platform))
@@ -47,9 +47,17 @@ def finalize(inputs,output,commit,run):
                 assert all(sha(root/n)==h for n,h in receipt['native_sha256'].items())
         shutil.copy2(package,output/package.name)
         report['platforms'][platform]=dict(sha256=sha(package),receipt=receipt)
+        if platform!='common':
+            addon=one(folder,'rcpm-admin-v0.1.1-'+platform+('.zip' if platform in ('macos-arm64','windows-x64') else '.tar.gz'))
+            evidence_path=one(folder,'admin-checks.json') if platform.startswith('linux') else one(folder,'admin-checks/VALIDATION.json')
+            assert json.loads(evidence_path.read_text())['passed'],(platform,'administration')
+            shutil.copy2(addon,output/addon.name)
+            report['administration'][platform]=dict(version='0.1.1',compatible_rcpm='v1.2.4',sha256=sha(addon))
+
     arm=inputs/'v1.2.4-windows-arm64-evidence'
     for name in ('ports-arm64','transports-arm64'):
         assert json.loads(one(arm,name+'/result.json').read_text())['passed']
+    assert json.loads(one(arm,'admin-arm64/VALIDATION.json').read_text())['passed']
     report['windows_arm64']='x64 package qualified under emulation; not a native ARM64 build'
     for arch in ('arm64','x64'):
         folder=inputs/('v1.2.4-linux-'+arch)

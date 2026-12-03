@@ -20,8 +20,10 @@ def build(package,output):
         expected={**manifest['common'],**manifest['host']}
         if files(base)!={**expected,'metadata/MANIFEST.json':sha(base/'metadata/MANIFEST.json')}:
             raise ValueError('Base manifest mismatch')
-        if manifest.get('platform')!='macos-arm64' or manifest.get('version')!='v1.2.2':
-            raise ValueError('Use the standard macOS ARM64 v1.2.2 package')
+        base_version=manifest.get('version')
+        if manifest.get('platform')!='macos-arm64' or base_version not in ('v1.2.2','v1.2.4'):
+            raise ValueError('Use standard macOS ARM64 v1.2.2 or v1.2.4')
+        version='0.1.1' if base_version=='v1.2.4' else '0.1.0'
         root=output/'RCPM-admin-macos-arm64';root.mkdir()
         (root/'helpers').mkdir()
         shutil.copy2(REPO/'port_selection.py',root/'helpers/port_selection.py')
@@ -50,6 +52,11 @@ else:install(root,a.package.resolve(),a.home.expanduser().absolute(),a.label)
         (root/'Install-Hosting.sh').write_text('#!/bin/sh\nset -eu\nexec python3 -B "$(dirname "$0")/Install-Hosting.py" "$@"\n')
         (root/'Install-Hosting.sh').chmod(0o755)
         shutil.copy2(REPO/'docs/ADMINISTRATION-MACOS.md',root/'README.md')
+        guide=root/'README.md'
+        guide.write_text(guide.read_text(encoding='utf-8').replace('0.1.0',version)
+            .replace('RCP/M 1.2.2','RCP/M '+base_version[1:])
+            .replace('Windows 1.2.2 package','Windows '+base_version[1:]+' package'),encoding='utf-8')
+        shutil.copy2(REPO/'docs/automatic-port-selection.md',root/'automatic-port-selection.md')
         for name in ('port_selection.py','build_macos_admin.py','build_hosting_addon.py','check_release.py','check_macos_admin.py'):
             target=root/'source'/name;target.parent.mkdir(exist_ok=True);shutil.copy2(REPO/name,target)
         for area,names in [('packaging/native',('rcpm_service.py','rcpm_monitor.py')),
@@ -58,11 +65,11 @@ else:install(root,a.package.resolve(),a.home.expanduser().absolute(),a.label)
             for name in names:
                 target=root/'source'/area/name;target.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copy2(REPO/area/name,target)
-        write_json(root/'metadata/ADDON.json',dict(version='0.1.0',platform='macos-arm64',
-            kind='optional-user-launchd-administration',compatible_rcpm='v1.2.2',
+        write_json(root/'metadata/ADDON.json',dict(version=version,platform='macos-arm64',
+            kind='optional-user-launchd-administration',compatible_rcpm=base_version,
             base_archive_sha256=sha(package),files=files(root),
             base_runtime_media_sha256={n:h for n,h in expected.items() if n.startswith(('runtime/','disks/','drivers/'))}))
-        archive=output/'rcpm-admin-v0.1.0-macos-arm64.zip'
+        archive=output/('rcpm-admin-v'+version+'-macos-arm64.zip')
         with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as target:
             for path in sorted(root.rglob('*')):target.write(path,path.relative_to(output))
         (output/'SHA256SUMS').write_text(sha(archive)+'  '+archive.name+'\n')

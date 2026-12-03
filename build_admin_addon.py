@@ -13,7 +13,7 @@ from build_hosting_addon import files, sha, write_json
 REPO = Path(__file__).resolve().parent
 
 
-def build(package, output, version='0.1.0'):
+def build(package, output, version=None):
     output.mkdir(parents=True, exist_ok=False)
     with tempfile.TemporaryDirectory(prefix='rcpm-addon-build-') as temporary:
         base = extract_package(package, Path(temporary))
@@ -22,8 +22,10 @@ def build(package, output, version='0.1.0'):
         if files(base) != {**expected,'metadata/MANIFEST.json':sha(base/'metadata/MANIFEST.json')}:
             raise ValueError('Standard package manifest mismatch')
         platform = manifest['platform']
-        if platform not in ('linux-arm64','linux-x64') or manifest.get('version') != 'v1.2.2':
-            raise ValueError('This add-on requires standard RCP/M v1.2.2 for Linux')
+        base_version=manifest.get('version')
+        if platform not in ('linux-arm64','linux-x64') or base_version not in ('v1.2.2','v1.2.4'):
+            raise ValueError('This add-on requires standard RCP/M v1.2.2 or v1.2.4 for Linux')
+        version=version or ('0.1.1' if base_version=='v1.2.4' else '0.1.0')
         root = output / ('RCPM-admin-'+platform)
         root.mkdir()
         shutil.copytree(REPO/'packaging/native',root/'service',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
@@ -33,6 +35,9 @@ def build(package, output, version='0.1.0'):
         (root/'Install-Hosting.sh').chmod(0o755)
         for source,target in [('hosting-addon.md','README.md'),('INSTALLATION-NATIVE-SERVICE.md','INSTALLATION-NATIVE-SERVICE.md'),('operational-monitoring.md','operational-monitoring.md')]:
             shutil.copy2(REPO/'docs'/source,root/target)
+        for guide in root.glob('*.md'):
+            guide.write_text(guide.read_text().replace('RCP/M 1.2.2','RCP/M '+base_version[1:]).replace('rcpm-v1.2.2-linux','rcpm-'+base_version+'-linux').replace('0.1.0',version))
+        shutil.copy2(REPO/'docs/automatic-port-selection.md',root/'automatic-port-selection.md')
         sources=root/'source';sources.mkdir()
         for name in ('port_selection.py','build_admin_addon.py','build_hosting_addon.py','check_release.py','test_native_service.py','test_native_monitor.py','check_admin_addon.py'):
             shutil.copy2(REPO/name,sources/name)
@@ -42,7 +47,7 @@ def build(package, output, version='0.1.0'):
         for name in ('hosting-addon.md','INSTALLATION-NATIVE-SERVICE.md','operational-monitoring.md'):
             shutil.copy2(REPO/'docs'/name,sources/'docs'/name)
         write_json(root/'metadata/ADDON.json',dict(version=version,kind='optional-administration-addon',
-            platform=platform,compatible_rcpm='v1.2.2',base_archive_sha256=sha(package),
+            platform=platform,compatible_rcpm=base_version,base_archive_sha256=sha(package),
             base_runtime_media_sha256={n:h for n,h in expected.items() if n.startswith(('runtime/','disks/','drivers/'))},
             files=files(root)))
         archive=output/('rcpm-admin-v'+version+'-'+platform+'.tar.gz')

@@ -35,6 +35,14 @@ def check(package, output):
         prepare_windows_console()
     else:
         from check_release import Guest
+    from port_selection import bind_listener
+    first, blockers = reserve(1)
+    try:
+        with socket.socket() as listener:
+            selected=bind_listener(listener,'127.0.0.1',first)
+            assert first<selected<min(first+100,65536)
+    finally:
+        for blocker in blockers:blocker.close()
     results=[]
     for mode in ('direct','ip232'):
         for scenario,count,strict in [('free',0,'NO'),('collisions',3,'NO'),('strict',1,'YES'),('exhausted',100,'NO')]:
@@ -94,7 +102,7 @@ def check(package, output):
                     if (root/'state/tcpser.log').exists():shutil.copy2(root/'state/tcpser.log',output/(mode+'-'+scenario+'-tcpser.log'))
                     guest.close()
                     for blocker in blockers:blocker.close()
-    result=dict(passed=True,platform=os.name,results=results)
+    result=dict(passed=True,platform=os.name,python_listener_collision=True,results=results)
     (output/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result),flush=True)
 
 

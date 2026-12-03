@@ -102,7 +102,10 @@ def build(platform, inputs, output, cygwin=None):
     retained={n:h for n,h in oldfiles.items() if n.startswith(('disks/','drivers/'))}
     work=output/'native';work.mkdir()
     if platform!='common':
-        if platform=='windows-x64': source=windows_build(root,work,cygwin)
+        if platform=='windows-x64':
+            native_path=os.environ['PATH']
+            try:source=windows_build(root,work,cygwin)
+            finally:os.environ['PATH']=native_path
         else:
             run('python3',ROOT/'build_modem_runtime.py',root/'source/upstream/z80pack',work/'cpmsim')
             shutil.copy2(work/'cpmsim',root/'runtime/cpmsim')
@@ -118,6 +121,26 @@ def build(platform, inputs, output, cygwin=None):
         shutil.rmtree(root/'source/tcpser')
         shutil.copytree(source,root/'source/tcpser',ignore=shutil.ignore_patterns('*.o','tcpser','tcpser.exe'))
         shutil.copy2(ROOT/'packaging/native/TCPSER-COPYING',root/'source/tcpser/COPYING')
+    if platform!='common':
+        metadata=root/'metadata'
+        for name in ('BUILD-HOST.json','LAUNCHER-VALIDATION.json'):
+            previous=metadata/name
+            if previous.exists(): previous.rename(metadata/(previous.stem+'-BASE-1.2.3.json'))
+        info_path=metadata/'PACKAGE.json'
+        info=json.loads(info_path.read_text()) if info_path.exists() else {}
+        suffix='.exe' if platform=='windows-x64' else ''
+        info.update(version='v1.2.4',platform=platform,base_archive_sha256=sha(base),
+                    launcher_sha256=sha(root/('runtime/rcpm'+suffix)),
+                    tcpser_sha256=sha(root/('runtime/tcpser'+suffix)))
+        info_path.write_text(json.dumps(info,indent=2)+'\n')
+        tcps=metadata/'TCPSER.json'
+        if tcps.exists():
+            data=json.loads(tcps.read_text());data.update(sha256=info['tcpser_sha256'],revision=REVISION,port_selection=True)
+            tcps.write_text(json.dumps(data,indent=2)+'\n')
+        (metadata/'BUILD-HOST.json').write_text(json.dumps(dict(version='v1.2.4',platform=platform,
+            automatic_port_selection=True,qualification='See final release VALIDATION.json',
+            rebuilt=[f'runtime/{n}{suffix}' for n in ('rcpm','cpmsim','tcpser')],
+            retained_tools='Hash-pinned v1.2.3 platform tools; baseline receipt retained separately'),indent=2)+'\n')
     refresh_docs(root)
     if (root/'RCPM.CONF').exists(): shutil.copy2(ROOT/'packaging/RCPM.CONF',root/'RCPM.CONF')
     for name in ('README.txt','LINUX-README.txt','WINDOWS-README.txt'):

@@ -20,7 +20,10 @@ exact 1.2.3 identities. Sysop and user manuals are reviewed and regenerated;
 the user manual directs callers to the port supplied by their sysop. Online
 HELP describes guest commands and requires no content changes for host allocation.
 Historical service-candidate references now point to the separate optional
-administration workflow. Standard packages still need no service installation.
+administration workflow. Matching optional administration add-ons are versioned
+0.1.1 and pin the exact 1.2.4 runtime/media. Existing 0.1.0 downloads remain
+unchanged and target their original 1.2.2 bases. Standard packages still need
+no service installation.
 
 Qualification evidence identifies each tested OS/architecture, exact binary
 hashes and any limitations. Windows ARM64 runs the x64 package through emulation;
