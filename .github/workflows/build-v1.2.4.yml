@@ -37,6 +37,9 @@ jobs:
           Invoke-WebRequest https://cygwin.com/setup-x86_64.exe -OutFile "$env:RUNNER_TEMP/setup.exe"
           $p = Start-Process "$env:RUNNER_TEMP/setup.exe" -Wait -PassThru -ArgumentList '-q -n -N -d -R C:\cygwin64 -l C:\cygwin-cache -s https://mirrors.kernel.org/sourceware/cygwin/ -P gcc-core,make,python3,git,mingw64-x86_64-gcc-core,mingw64-x86_64-binutils'
           if ($p.ExitCode -ne 0) { throw "Cygwin setup failed: $($p.ExitCode)" }
+      - name: Unit and hosting checks
+        if: runner.os != 'Windows'
+        run: python3 -m unittest test_caller_probe test_port_selection test_port_status test_modem_device test_native_service test_native_monitor test_hosting_split test_caller_help check_shared_launcher
       - name: Build exact 1.2.4 candidate
         shell: bash
         run: |
@@ -54,9 +57,6 @@ jobs:
           "$PYTHON" check_bundled_modem_launcher.py --package "$PACKAGE" --output out/transports
           "$PYTHON" check_help_release.py --package "$PACKAGE" --output out/help
           "$PYTHON" check_release_1_2_4.py --package "$PACKAGE" --output out/regression
-      - name: Unit and hosting checks
-        if: runner.os != 'Windows'
-        run: python3 -m unittest test_caller_probe test_port_selection test_port_status test_modem_device test_native_service test_native_monitor test_hosting_split test_caller_help check_shared_launcher
       - name: Build and qualify matching optional administration add-on
         shell: bash
         run: |
