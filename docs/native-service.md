@@ -1,4 +1,11 @@
-# Native Debian service kit
+# Historical combined Debian service kit
+
+For current Linux hosting installation, use the separate
+[administration add-on](hosting-addon.md) and its
+[installation guide](INSTALLATION-NATIVE-SERVICE.md). This document retains the
+combined service candidate build and qualification procedure for historical
+reference; it is not the standard package installation path. See the
+[package scope](package-scope.md) for the current release boundary.
 
 Engineering candidate. Installer, systemd lifecycle, reboot and recovery checks
 have been exercised in a disposable Debian 12 ARM64 VM. The accompanying
@@ -124,7 +131,10 @@ A future CPMNet utility must reserve the idle line and disable answering before
 dialing. The current service does not schedule outbound calls. Never expose a
 caller-accessible general dialer. The disposable guest probe is test media only.
 
-## Remaining release gates
+## Historical candidate qualification plan
+
+The candidate plan below is historical, not a release prerequisite for the
+standard package or a claim that these checks passed.
 
 Run native package and service tests on the selected Debian VPS architecture;
 verify SSH detach, systemd reboot startup, service restrictions and stop-timeout

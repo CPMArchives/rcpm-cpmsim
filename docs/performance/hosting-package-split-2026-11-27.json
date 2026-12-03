@@ -1,0 +1,63 @@
+{
+  "artifacts": [
+    {
+      "platform": "linux-arm64",
+      "version": "v1.2.2",
+      "artifacts": [
+        {
+          "name": "rcpm-v1.2.2-linux-arm64.tar.gz",
+          "sha256": "538555924d53f5ed929958d33844929d767b6cf5830f27fa02c5549362e29403",
+          "bytes": 45063073
+        },
+        {
+          "name": "rcpm-v1.2.2-linux-arm64-hosting-addon.tar.gz",
+          "sha256": "4e22b147b22e2013a60ae220a9596c543d336e5dd264abfd117c03e9fe961a20",
+          "bytes": 175271
+        }
+      ],
+      "unchanged_runtime_media_driver_files": 19,
+      "base_contains_hosting_files": false,
+      "published": false,
+      "manifests_and_compatibility_pass": true,
+      "no_systemd_units_in_standard": true
+    },
+    {
+      "platform": "linux-x64",
+      "version": "v1.2.2",
+      "artifacts": [
+        {
+          "name": "rcpm-v1.2.2-linux-x64.tar.gz",
+          "sha256": "4837f8cc969c3535049f53616428895c2ec8dcadc069dd156a7e23932db4c4ed",
+          "bytes": 45083126
+        },
+        {
+          "name": "rcpm-v1.2.2-linux-x64-hosting-addon.tar.gz",
+          "sha256": "1033109f3aeb86ffed32627cfd7df743b55fea053fefac84afc49697cc42629d",
+          "bytes": 175303
+        }
+      ],
+      "unchanged_runtime_media_driver_files": 19,
+      "base_contains_hosting_files": false,
+      "published": false,
+      "manifests_and_compatibility_pass": true,
+      "no_systemd_units_in_standard": true
+    }
+  ],
+  "boundary_tests_passed": 4,
+  "existing_releases_modified": false,
+  "arm64_debian_preflight": {
+    "passed": true,
+    "standard_launcher_check": true,
+    "addon_and_base_manifests": true,
+    "tcpser_receipt_and_architecture": true,
+    "files_installed": false,
+    "services_started": false
+  },
+  "new_addon_fresh_install_exercised": false,
+  "source_sha256": {
+    "build_hosting_addon.py": "c569101dfba014a02c6a40fb379e183d58a4a4ddd78703cca9ac216305538960",
+    "packaging/install_hosting_addon.py": "bd56b79c5215bbb186d0aaeee4100b9eff285e8d0cb7c7d24e2c5aab31e53dbe",
+    "packaging/native/Install-Service.sh": "cae6b6eec67a856ac905dcfd91854e8b7fd57046fc0b426f0a6efbbcc0769f8b",
+    "test_hosting_split.py": "63911a52c4f71ec48d52473b6ea9a1dec895c2f312397b281ec85f96df7cd549"
+  }
+}
