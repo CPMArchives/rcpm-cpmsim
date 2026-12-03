@@ -68,3 +68,8 @@ identities. Docker publication [run 47205956515](https://github.com/CPMArchives/
 passed. Registry tags `1.2.4` and `latest` resolve to the same multi-platform
 index with linux/amd64 and linux/arm64. Exact public asset identities and registry
 digests are recorded in [PUBLICATION.json](release-1.2.4-evidence/PUBLICATION.json).
+
+Website deployment [run 47206487150](https://github.com/CPMArchives/rcpm-cpmsim/actions/runs/47206487150)
+passed after adding a bounded wait for Pages artifact metadata visibility.
+The live website displays 1.2.4 and all six platform/container download links
+return HTTP 200.

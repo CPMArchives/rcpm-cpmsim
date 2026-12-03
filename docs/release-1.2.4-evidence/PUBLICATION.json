@@ -151,5 +151,12 @@
       "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/VALIDATION.json"
     }
   ],
-  "all_uploaded_asset_digests_match_qualified_files": true
+  "all_uploaded_asset_digests_match_qualified_files": true,
+  "website": {
+    "url": "https://cpmarchives.github.io/rcpm-cpmsim/",
+    "deployment_run": "47206487150",
+    "deployment_passed": true,
+    "live_version_verified": "1.2.4",
+    "all_six_download_links_http_status": 200
+  }
 }
