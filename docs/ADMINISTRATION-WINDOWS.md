@@ -1,6 +1,6 @@
-# Optional Windows administration add-on 0.1.0
+# Optional Windows administration add-on 0.1.1
 
-For the standard RCP/M 1.2.2 Windows x64 package, including that package under
+For the standard RCP/M 1.2.4 Windows x64 package, including that package under
 Windows 11 ARM64's x64 emulation. This separate add-on supplies a background
 board, detachable local sysop console, clean shutdown, verified backups and
 restoration, optional login startup, and optional backup and monitoring tasks.
@@ -14,7 +14,7 @@ required for this add-on; the ordinary RCP/M package still needs no Python.
 
 Use an ordinary Command Prompt under the account that will operate the board.
 Do not use "Run as administrator". Extract the add-on beside a freshly unpacked,
-unmodified Windows 1.2.2 package. This installer does not migrate an existing
+unmodified Windows 1.2.4 package. This installer does not migrate an existing
 board. In the add-on directory:
 
 ```bat
@@ -143,3 +143,7 @@ To return to standalone operation, disable the three tasks and stop the board,
 then copy the entire `instance` directory to your chosen location. Keep its
 private SYSOP.DOC, disks, uploads and state together. Preserve the board before
 removing the administration directory.
+
+Administration 0.1.1 packages are separate optional downloads attached to the
+[RCP/M 1.2.4 release](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.4).
+Earlier administration 0.1.0 packages retain their original 1.2.2 compatibility.

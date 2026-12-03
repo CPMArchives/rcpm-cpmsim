@@ -1,11 +1,12 @@
 # RCP/M post-1.0 roadmap
 
-## 1.2.4 release preparation: automatic listening port selection
+## 1.2.4 released: automatic listening port selection
 
-Current release: v1.2.3. Implemented on the development branch; defer publication
-to 1.2.4 after host qualification and publication review. PORT is a starting point, STRICT_PORT defaults to NO,
-YES requires the exact port, and runtime status reports the selected port.
-See [behavior, platform settings and Docker mapping](automatic-port-selection.md).
+Current release: v1.2.4, published 4 December 2026 after native, Docker and
+administration qualification. PORT is a starting point, STRICT_PORT defaults to
+NO, YES requires the exact port, and runtime status reports the selected port.
+See [behavior, platform settings and Docker mapping](automatic-port-selection.md)
+and the [qualification record](QUALIFICATION-1.2.4.md).
 
 ## Configurable CPU speed
 

@@ -1,8 +1,7 @@
 # Automatic caller port selection — 1.2.4
 
-This behavior is included in the **1.2.4 release candidate**. The
-previous stable release is v1.2.3. No existing release, image tag, download
-or operator configuration is changed by this branch.
+This behavior is included in **RCP/M 1.2.4**, published 4 December 2026.
+Existing installations and operator configuration are not migrated automatically.
 
 `PORT` is the starting caller port in both direct and bundled tcpser/IP232
 foreground modes. `STRICT_PORT=NO` is the default, including for configuration

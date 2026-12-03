@@ -51,7 +51,7 @@ this is a way to experience the software in its working environment.
 
 ## Get started
 
-**[Download RCP/M 1.2.3](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.3)**
+**[Download RCP/M 1.2.4](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.4)**
 
 Choose macOS ARM64, Linux ARM64/x64, or Windows x64. The Windows bundle also
 runs on Windows 11 ARM64 through x64 emulation. Each platform archive contains
@@ -99,13 +99,13 @@ another computer.
 The standard package runs locally or on a server through its launch script.
 Service installation, scheduled backups and monitoring are separate optional
 hosting facilities, outside the common sysop workflow. Each add-on is a separate
-download with its own administration guide. None is required for RCP/M 1.2.3.
+download with its own administration guide. None is required for RCP/M 1.2.4.
 
-| Platform | Administration add-on 0.1.0 | Guide |
+| Platform | Administration add-on 0.1.1 | Guide |
 | --- | --- | --- |
-| Linux ARM64/x64 | [Download](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/admin-v0.1.0) | [Linux administration](docs/hosting-addon.md) |
-| macOS ARM64 | [Download](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/admin-macos-v0.1.0) | [macOS administration](docs/ADMINISTRATION-MACOS.md) |
-| Windows x64; Windows 11 ARM64 through x64 emulation | [Download](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/admin-windows-v0.1.0) | [Windows administration](docs/ADMINISTRATION-WINDOWS.md) |
+| Linux ARM64/x64 | [Download](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.4) | [Linux administration](docs/hosting-addon.md) |
+| macOS ARM64 | [Download](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.4) | [macOS administration](docs/ADMINISTRATION-MACOS.md) |
+| Windows x64; Windows 11 ARM64 through x64 emulation | [Download](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.4) | [Windows administration](docs/ADMINISTRATION-WINDOWS.md) |
 
 The Linux add-on uses systemd. The macOS and Windows add-ons run under the
 sysop's signed-in account and require Python 3.9 or newer.
@@ -135,7 +135,7 @@ notices and terms remain applicable; see the [release notes](docs/RELEASE-NOTES-
 and [component review](docs/distribution-review.md). The project is maintained
 by **CPMArchives**.
 
-## 1.2.4 release candidate
+## 1.2.4 automatic port selection
 
-The 1.2.4 candidate adds automatic port selection; published 1.2.3 assets remain unchanged.
+RCP/M 1.2.4 adds automatic port selection and reports the actual listening port.
 See the [port selection guide](docs/automatic-port-selection.md), including exact-port mode and Docker host mapping.

@@ -1,6 +1,6 @@
 # RCP/M 1.2.4 — automatic caller port selection
 
-Release candidate; publication awaits completed qualification and maintainer approval.
+Released 4 December 2026. All required platform qualification passed.
 
 PORT is now the starting caller port. STRICT_PORT=NO is the default, including
 when omitted. The actual listener tries up to 100 consecutive ports on
@@ -34,3 +34,7 @@ this is not a native Windows ARM64 build. Existing installations and published
 1.2.3 assets are not modified. Fresh packages are new boards: do not unpack over
 an operator installation. Read docs/automatic-port-selection.md before changing
 firewall rules, router forwarding or container mappings.
+
+Qualification: https://github.com/CPMArchives/rcpm-cpmsim/actions/runs/47123620391
+
+The attached packages and checksums are the exact qualified artifacts. Windows ARM64 support uses x64 emulation. The release validation receipt records their frozen application source revision and full qualification evidence.

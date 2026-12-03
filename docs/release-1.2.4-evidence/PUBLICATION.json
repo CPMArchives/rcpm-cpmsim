@@ -1,0 +1,155 @@
+{
+  "version": "v1.2.4",
+  "published_at": "2026-12-03T21:22:33Z",
+  "release_url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.4",
+  "source_commit": "d69654e1d6cf54c286d0d75f0d8346588a15e6e0",
+  "qualification_run": "47123620391",
+  "registry_run": "47205956515",
+  "registry": {
+    "1.2.4": {
+      "digest": "sha256:8d1d3e86b6e8eb25d02e04c14be652442d2055232a1d09e5f90fdcc96ba5c153",
+      "platforms": [
+        [
+          "linux",
+          "amd64"
+        ],
+        [
+          "linux",
+          "arm64"
+        ],
+        [
+          "unknown",
+          "unknown"
+        ]
+      ]
+    },
+    "latest": {
+      "digest": "sha256:8d1d3e86b6e8eb25d02e04c14be652442d2055232a1d09e5f90fdcc96ba5c153",
+      "platforms": [
+        [
+          "linux",
+          "amd64"
+        ],
+        [
+          "linux",
+          "arm64"
+        ],
+        [
+          "unknown",
+          "unknown"
+        ]
+      ]
+    }
+  },
+  "assets": [
+    {
+      "name": "QUALIFICATION.md",
+      "size": 564,
+      "digest": "sha256:1825b5e303863f14da303c8640ce4a3419b479cbbd66e58c64c6f5e60deefa55",
+      "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/QUALIFICATION.md"
+    },
+    {
+      "name": "QUALIFY-1.2.4.py",
+      "size": 5048,
+      "digest": "sha256:919361a37e16c97f99cb237141351d8008312c7e7c36b21c476f91b1a2d61d7e",
+      "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/QUALIFY-1.2.4.py"
+    },
+    {
+      "name": "rcpm-admin-v0.1.1-linux-arm64.tar.gz",
+      "size": 73705,
+      "digest": "sha256:a05b70a0ff199c3fb02ea6183c23810dafbd0f5926aad8fff415cba80155ab9e",
+      "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/rcpm-admin-v0.1.1-linux-arm64.tar.gz"
+    },
+    {
+      "name": "rcpm-admin-v0.1.1-linux-x64.tar.gz",
+      "size": 73688,
+      "digest": "sha256:763ae1bc6f15b57cea780c843f6b5088c3ea408758b96972a3f74306001d5365",
+      "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/rcpm-admin-v0.1.1-linux-x64.tar.gz"
+    },
+    {
+      "name": "rcpm-admin-v0.1.1-macos-arm64.zip",
+      "size": 60811,
+      "digest": "sha256:061d2d90d11596af02d37881d1c52f91f72d7ab3022e3a8c7e1413fae5094016",
+      "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/rcpm-admin-v0.1.1-macos-arm64.zip"
+    },
+    {
+      "name": "rcpm-admin-v0.1.1-windows-x64.zip",
+      "size": 57894,
+      "digest": "sha256:bc0b5871cda55081e1d34fc67487ec0650169dbcbafde7d8c7d8c124aeefbcd8",
+      "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/rcpm-admin-v0.1.1-windows-x64.zip"
+    },
+    {
+      "name": "rcpm-v1.2.4-common.zip",
+      "size": 45378924,
+      "digest": "sha256:74c7ddd3eae6dc55cd22597c5d69fb15e00dfde298363b1a5e09240be932201d",
+      "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/rcpm-v1.2.4-common.zip"
+    },
+    {
+      "name": "rcpm-v1.2.4-docker-arm64.tar.gz",
+      "size": 74001434,
+      "digest": "sha256:e69cabfb35ff5b6bca7a4bb713a06edb2d8273afb71c1d54b420b8cbf6705597",
+      "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/rcpm-v1.2.4-docker-arm64.tar.gz"
+    },
+    {
+      "name": "rcpm-v1.2.4-docker-x64.tar.gz",
+      "size": 74141256,
+      "digest": "sha256:d2ac2a5115540893030260ce2d0bdab65fb28bc92eb97f48c098881ba3d111e5",
+      "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/rcpm-v1.2.4-docker-x64.tar.gz"
+    },
+    {
+      "name": "rcpm-v1.2.4-linux-arm64.tar.gz",
+      "size": 45549439,
+      "digest": "sha256:57ec006deb63f03815c0215db059c6b322b156c1354e1da83da2c543f69dae36",
+      "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/rcpm-v1.2.4-linux-arm64.tar.gz"
+    },
+    {
+      "name": "rcpm-v1.2.4-linux-x64.tar.gz",
+      "size": 45564761,
+      "digest": "sha256:9d2d97ae5e814c81bcd4da4294c993999454662a25c6c9f917bb55122fbd2ab9",
+      "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/rcpm-v1.2.4-linux-x64.tar.gz"
+    },
+    {
+      "name": "rcpm-v1.2.4-macos-arm64.zip",
+      "size": 45855323,
+      "digest": "sha256:9348be0f8ce327549e3d58d044ced1986986143ecaeb1efd356f6918d810b5e1",
+      "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/rcpm-v1.2.4-macos-arm64.zip"
+    },
+    {
+      "name": "rcpm-v1.2.4-windows-x64.zip",
+      "size": 57531296,
+      "digest": "sha256:306979bbbc5721ca654f1af2ff04cc15f56b0316c8a7ddffe4e8f94b42ce1d33",
+      "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/rcpm-v1.2.4-windows-x64.zip"
+    },
+    {
+      "name": "RELEASE-NOTES.md",
+      "size": 2357,
+      "digest": "sha256:bca5ac7549190a06dd90280dc868786eaed5748e68d4fd64d0c04f2849029ef2",
+      "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/RELEASE-NOTES.md"
+    },
+    {
+      "name": "SHA256SUMS",
+      "size": 1561,
+      "digest": "sha256:f1b4f81b2fcea2d02762ee7ddfdb6e67eb4cc465148ab93b7b6e817781577ffc",
+      "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/SHA256SUMS"
+    },
+    {
+      "name": "SYSOP-GUIDE.DOC",
+      "size": 43093,
+      "digest": "sha256:c7461ef89361131cdcb6171bf5e4f09694661044ca9c4d0a8a7b2dc277bab9bd",
+      "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/SYSOP-GUIDE.DOC"
+    },
+    {
+      "name": "USER-GUIDE.DOC",
+      "size": 31536,
+      "digest": "sha256:f68d7145b1a464bf3d3186ec833aa60f2cd4bb8077724b4be02060a219643650",
+      "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/USER-GUIDE.DOC"
+    },
+    {
+      "name": "VALIDATION.json",
+      "size": 39831,
+      "digest": "sha256:b55f3a378c6fa95a80eaf8b5d59468c4abf101b2ba40ad96c9d9fb416956e3e9",
+      "url": "https://github.com/CPMArchives/rcpm-cpmsim/releases/download/v1.2.4/VALIDATION.json"
+    }
+  ],
+  "all_uploaded_asset_digests_match_qualified_files": true
+}

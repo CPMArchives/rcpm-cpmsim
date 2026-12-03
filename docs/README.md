@@ -13,7 +13,7 @@ for daily administration, and [DISK-IMAGES.DOC](../packaging/DISK-IMAGES.DOC)
 for the supplied disks. These are the user manuals; the source documents below cover
 specific features and engineering details.
 
-- [Current release notes and supported platforms](RELEASE-NOTES-1.2.3.md)
+- [Current release notes and supported platforms](RELEASE-NOTES-1.2.4.md)
 - [Caller permissions and program approval](caller-execution.md)
 - [System utilities and named directories](zsystem-utilities.md)
 - [Online games](online-games.md)
@@ -67,8 +67,8 @@ they are separate from the released foreground launcher workflow.
 - [v1.2.2-rc1 native Debian service prerelease](RELEASE-NOTES-1.2.2-rc1.md)
 - [Native service prerelease installation](INSTALLATION-NATIVE-SERVICE.md)
 
-## 1.2.4 release candidate
+## 1.2.4 automatic port selection
 
 See [port selection](automatic-port-selection.md) and the
-[1.2.4 release notes](RELEASE-NOTES-1.2.4.md). Publication awaits native, Docker
-and matching optional administration add-on qualification.
+[1.2.4 release notes](RELEASE-NOTES-1.2.4.md). Native, Docker and matching optional administration add-on qualification passed;
+see the [qualification record](QUALIFICATION-1.2.4.md).

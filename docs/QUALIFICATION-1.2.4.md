@@ -1,7 +1,9 @@
 # RCP/M 1.2.4 qualification and publication handoff
 
-Qualified on 3 December 2026; prepared for publication review. No release tag,
-release assets, public download links or current registry tags were changed.
+Qualified on 3 December 2026 and published on 4 December 2026 with maintainer
+authorization. The published assets match the qualified file identities.
+See [RCP/M 1.2.4](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.4).
+The validation receipt below preserves its original pre-publication status.
 
 Application source: `d69654e1d6cf54c286d0d75f0d8346588a15e6e0`.
 Qualification harness: `f605f1b31b31b62376173a384aeff5078455cc44`.
@@ -44,8 +46,8 @@ administration packages, both manuals, release notes, qualification notes,
 `release-1.2.4-evidence/VALIDATION.json` and `SHA256SUMS` preserve the final report
 and file identities in this repository.
 
-After maintainer authorization, publish these exact verified files at `v1.2.4`,
-targeting the frozen application commit above. Do not rebuild or overwrite any
+The release uses these exact verified files at `v1.2.4`, targeting the frozen
+application commit above. For future publication or recovery: Do not rebuild or overwrite any
 existing release. Retain the administration add-ons as separate optional
 packages; existing 0.1.0 assets remain unchanged. The Docker publisher consumes
 the release's saved image archives and checksums and may be triggered by release
@@ -58,3 +60,11 @@ The main checkout cleanup retained useful packaging tests and corrected the
 historical service reference to the separate add-on workflow. Superseded service
 experiments and unfinished soak scripts were backed up, and the original checkout
 is clean. Other roadmap features remain future work.
+
+## Publication verification
+
+All 18 uploaded assets, including SHA256SUMS, match the verified local file
+identities. Docker publication [run 47205956515](https://github.com/CPMArchives/rcpm-cpmsim/actions/runs/47205956515)
+passed. Registry tags `1.2.4` and `latest` resolve to the same multi-platform
+index with linux/amd64 and linux/arm64. Exact public asset identities and registry
+digests are recorded in [PUBLICATION.json](release-1.2.4-evidence/PUBLICATION.json).

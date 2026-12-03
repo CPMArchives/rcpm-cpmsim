@@ -1,4 +1,4 @@
-# Optional Linux RCP/M administration add-on 0.1.0
+# Optional Linux RCP/M administration add-on 0.1.1
 
 RCP/M's standard package is self-contained: unpack it where you want, run its
 launcher, edit the small host connection configuration and board configuration,
@@ -19,21 +19,21 @@ scheduling procedures are described in their own guides.
 
 ## Downloads and platform scope
 
-This add-on is versioned independently and requires the published RCP/M 1.2.2
+This add-on is versioned independently and requires the published RCP/M 1.2.4
 standard Linux package. Historical v1.2.2 service prereleases are combined kits,
 not this supplemental download. Existing boards are not migrated automatically.
 
 | Platform | Standard workflow | Hosting add-on |
 | --- | --- | --- |
-| macOS ARM64 | Platform launcher | [Separate per-user launchd add-on](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/admin-macos-v0.1.0) |
-| Windows x64; Windows 11 ARM64 through x64 emulation | Platform launcher | [Separate per-user Task Scheduler add-on](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/admin-windows-v0.1.0) |
+| macOS ARM64 | Platform launcher | [Separate per-user launchd add-on](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.4) |
+| Windows x64; Windows 11 ARM64 through x64 emulation | Platform launcher | [Separate per-user Task Scheduler add-on](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.4) |
 | Linux x64 / ARM64 | `Start-RCPM.sh` | Debian/systemd add-on |
 | Docker | Container entry point | None supplied; host orchestration is separate |
 
 For Linux, choose the matching pair:
 
-- `rcpm-v1.2.2-linux-arm64.tar.gz` and, optionally, `rcpm-admin-v0.1.0-linux-arm64.tar.gz`
-- `rcpm-v1.2.2-linux-x64.tar.gz` and, optionally, `rcpm-admin-v0.1.0-linux-x64.tar.gz`
+- `rcpm-v1.2.4-linux-arm64.tar.gz` and, optionally, `rcpm-admin-v0.1.1-linux-arm64.tar.gz`
+- `rcpm-v1.2.4-linux-x64.tar.gz` and, optionally, `rcpm-admin-v0.1.1-linux-x64.tar.gz`
 
 The add-on contains no board disk images or duplicate emulator. Extract it into
 its own directory beside a freshly unpacked matching standard package. Do not
@@ -61,7 +61,7 @@ neither this add-on nor Python/systemd to use the standard foreground launcher.
 Build this supplemental archive from an exact standard package:
 
 ```sh
-python3 build_admin_addon.py --package rcpm-v1.2.2-linux-arm64.tar.gz \
+python3 build_admin_addon.py --package rcpm-v1.2.4-linux-arm64.tar.gz \
   --output build/admin-arm64
 ```
 
@@ -69,3 +69,7 @@ The add-on has its own manifest and pins the compatible base runtime/media
 hashes. It contains no emulator, modem binary or board disk images. Its
 administration guide and checksums accompany its own release. No additional
 macOS, Windows or Docker administration layer is supplied by this add-on.
+
+Administration 0.1.1 packages are separate optional downloads attached to the
+[RCP/M 1.2.4 release](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.4).
+Earlier administration 0.1.0 packages retain their original 1.2.2 compatibility.
