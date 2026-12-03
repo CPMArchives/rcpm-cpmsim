@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import re
 import socket
 import subprocess
 import tempfile
@@ -76,6 +77,10 @@ def check(package, output):
                         if mode=='ip232':
                             guest.wait(b'\n0\n' if os.name=='nt' else b'\n0\r\n');guest.collect(3)
                         pid,selected,address=status.read_text().split();selected=int(selected)
+                        if mode=='ip232':
+                            endpoint=re.search(rb'virtual modem endpoint 127\.0\.0\.1:(\d+)',guest.local)
+                            assert endpoint,'Private modem endpoint was not announced'
+                            assert not start<=int(endpoint.group(1))<start+100,'Private endpoint consumed a caller candidate'
                         assert start+count<=selected<min(start+100,65536)
                         if not count:assert selected==start
                         launcher=root/'runtime'/('rcpm.exe' if os.name=='nt' else 'rcpm')

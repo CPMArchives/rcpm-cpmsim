@@ -26,13 +26,24 @@ static void modem_signal(int sig) { modem_stop_signal = sig; }
 static int launch_guest(char *const guest[], int owned_modem,
                         const char *address, const char *port, int lease) {
     if (!owned_modem) { execv(guest[0], guest); io_fail("cpmsim"); }
-    int reservation = socket(AF_INET, SOCK_STREAM, 0);
+    int reservation = -1, attempt;
+    unsigned first = (unsigned)strtoul(port, NULL, 10);
     struct sockaddr_in endpoint; memset(&endpoint, 0, sizeof(endpoint));
     endpoint.sin_family = AF_INET; endpoint.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-    if (reservation < 0 || bind(reservation, (struct sockaddr *)&endpoint, sizeof(endpoint)))
-        io_fail("private modem endpoint");
-    socklen_t size = sizeof(endpoint);
-    if (getsockname(reservation, (struct sockaddr *)&endpoint, &size)) io_fail("private modem port");
+    /* Never take a public candidate for our private endpoint, including when
+     * STRICT_PORT requires an otherwise free ephemeral starting port. */
+    for (attempt = 0; attempt < 128; attempt++) {
+        reservation = socket(AF_INET, SOCK_STREAM, 0);
+        endpoint.sin_port = 0;
+        if (reservation < 0 || bind(reservation, (struct sockaddr *)&endpoint, sizeof(endpoint)))
+            io_fail("private modem endpoint");
+        socklen_t size = sizeof(endpoint);
+        if (getsockname(reservation, (struct sockaddr *)&endpoint, &size)) io_fail("private modem port");
+        unsigned selected = ntohs(endpoint.sin_port);
+        if (selected < first || selected >= first + 100) break;
+        close(reservation); reservation = -1;
+    }
+    if (reservation < 0) fail("Cannot select a private modem endpoint outside the caller range");
     char serial[40], callers[96], internal_port[16];
     snprintf(internal_port, sizeof(internal_port), "%u", ntohs(endpoint.sin_port));
     snprintf(serial, sizeof(serial), "127.0.0.1:%s", internal_port);

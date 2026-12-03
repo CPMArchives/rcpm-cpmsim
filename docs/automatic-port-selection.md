@@ -30,7 +30,9 @@ holding the installation lock. Rebuild both the emulator and bundled tcpser for
 this feature; the launcher rejects an old tcpser that cannot report readiness.
 
 Only tcpser's public caller listener scans; the reserved private endpoint is
-excluded from the public range. Its private IP232 endpoint remains
+excluded from the public range. The foreground launcher selects that private
+endpoint outside all 100 public candidates, so it cannot consume an otherwise
+free requested port. Its private IP232 endpoint remains
 exact. The foreground launcher waits for a post-listen receipt before displaying
 the selected caller port. External-modem integration still connects to the exact
 supplied endpoint; it does not allocate a caller port or claim its status.

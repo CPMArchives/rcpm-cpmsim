@@ -25,12 +25,21 @@ static int launch_guest(char *const guest[], int owned_modem,
     if (!owned_modem) return win_process(guest, 1);
     WSADATA ws;
     if (WSAStartup(MAKEWORD(2, 2), &ws)) fail("Cannot initialize virtual modem sockets");
-    SOCKET reservation = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+    SOCKET reservation = INVALID_SOCKET;
+    unsigned first = (unsigned)strtoul(port, NULL, 10);
     struct sockaddr_in endpoint; memset(&endpoint, 0, sizeof(endpoint));
     endpoint.sin_family = AF_INET; endpoint.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-    int size = sizeof(endpoint);
-    if (reservation == INVALID_SOCKET || bind(reservation, (struct sockaddr *)&endpoint, size) ||
-        getsockname(reservation, (struct sockaddr *)&endpoint, &size)) fail("Cannot select private modem port");
+    for (int attempt = 0; attempt < 128; attempt++) {
+        reservation = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+        endpoint.sin_port = 0;
+        int size = sizeof(endpoint);
+        if (reservation == INVALID_SOCKET || bind(reservation, (struct sockaddr *)&endpoint, size) ||
+            getsockname(reservation, (struct sockaddr *)&endpoint, &size)) fail("Cannot select private modem port");
+        unsigned selected = ntohs(endpoint.sin_port);
+        if (selected < first || selected >= first + 100) break;
+        closesocket(reservation); reservation = INVALID_SOCKET;
+    }
+    if (reservation == INVALID_SOCKET) fail("Cannot select a private modem endpoint outside the caller range");
     char serial[40], callers[96], internal_port[16];
     snprintf(internal_port, sizeof(internal_port), "%u", ntohs(endpoint.sin_port));
     snprintf(serial, sizeof(serial), "127.0.0.1:%s", internal_port);
