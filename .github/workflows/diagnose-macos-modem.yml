@@ -36,8 +36,9 @@ jobs:
           python3 - <<'PY'
           import json
           jobs={j['name']:j['conclusion'] for j in json.load(open('jobs.json'))['jobs']}
-          for name in ['native (windows-x64, windows-2022)','native (linux-x64, ubuntu-22.04)','native (linux-arm64, ubuntu-22.04-arm)']:
-              assert jobs[name]=='success',(name,jobs[name])
+          for platform in ['windows-x64','linux-x64','linux-arm64']:
+              matched=[(name,result) for name,result in jobs.items() if name.startswith('native ('+platform+',')]
+              assert len(matched)==1 and matched[0][1]=='success',(platform,matched)
           PY
           python3 qa/verify_frozen_1_2_4.py --input input --output unpacked --platform macos-arm64
           python3 - <<'PY'
