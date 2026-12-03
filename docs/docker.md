@@ -240,3 +240,8 @@ docker save cpmarchives/rcpm:1.2.3-x64 | gzip > rcpm-v1.2.3-docker-x64.tar.gz
 ```
 
 Release validation reports describe the tested environments. IP232 and native x64 hardware are outside this qualification pass. All inherited component terms and notices remain applicable; the Docker wrapper does not change them.
+
+## Next-release port selection
+
+Automatic port selection is planned for the next release, tentatively 1.2.4.
+See the [port selection guide](automatic-port-selection.md), including exact-port mode and Docker host mapping.

@@ -10,6 +10,7 @@ import select
 import shutil
 import signal
 import socket
+from port_selection import bind_listener
 import subprocess
 import tempfile
 import tty
@@ -151,8 +152,12 @@ def main():
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
             listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-            listener.bind((args.bind_address, args.port))
-            listener.listen(1)
+            bind_listener(listener, args.bind_address, args.port, os.environ.get("RCPM_STRICT_PORT", "NO"))
+            status = os.environ.get("RCPM_LISTEN_STATUS")
+            if status:
+                temporary = Path(status + ".new")
+                temporary.write_text(f"{os.getpid()} {listener.getsockname()[1]} {args.bind_address}\n")
+                temporary.replace(status)
             print(f"RCP/M listening on {args.bind_address}:{listener.getsockname()[1]}",
                   flush=True)
             while True:

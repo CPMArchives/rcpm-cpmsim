@@ -111,6 +111,7 @@ def main():
         except ValueError as error:
             parser.error(str(error))
         shutil.copyfile(Path(__file__).parent / 'emulator/rcpm_modem.c', sim / 'rcpm_modem.c')
+        shutil.copyfile(Path(__file__).parent / 'emulator/rcpm_listener.h', sim / 'rcpm_listener.h')
         shutil.copyfile(Path(__file__).parent / 'emulator/rcpm_transfer.c', sim / 'rcpm_transfer.c')
         shutil.copyfile(Path(__file__).parent / 'emulator/rcpm_mount.c', sim / 'rcpm_mount.c')
         environment = dict(os.environ)

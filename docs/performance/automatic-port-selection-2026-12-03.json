@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-03",
+  "scope": "Development branch only; next release tentatively 1.2.4",
+  "current_release": "v1.2.3",
+  "host": "macOS ARM64",
+  "published": false,
+  "verification": {
+    "combined_suite": {
+      "tests": 99,
+      "passed": 98,
+      "skipped": 1,
+      "skip_reason": "Linux-only parent-death signal",
+      "result": "passed",
+      "includes": [
+        "C and Python actual bind/listen",
+        "free and strict free ports",
+        "collisions and strict collisions",
+        "100-port exhaustion and 65535 ceiling",
+        "noncollision failures",
+        "native direct and patched tcpser foreground",
+        "runtime/admin status",
+        "Docker entrypoint new and retained launcher policy",
+        "hosting boundary and package source checks",
+        "real tcpser modem regression",
+        "tmux metadata regression"
+      ]
+    },
+    "native_builds": [
+      "POSIX launcher: -Wall -Wextra -Werror",
+      "cpmsim with modem device",
+      "pinned patched tcpser; upstream init.c warning retained"
+    ],
+    "unverified": [
+      "Native Windows build/runtime (no host or cross-compiler available)",
+      "Native Linux service runtime",
+      "Docker engine runtime and host publication"
+    ],
+    "final_foreground_rerun": {
+      "tests": 19,
+      "passed": 19,
+      "skipped": 0,
+      "result": "passed"
+    }
+  },
+  "release_boundary": "No release assets, tags, published images, existing configuration or historical version-specific recipes modified",
+  "source_sha256": {
+    "emulator/rcpm_modem.c": "ff04844d817133342df5ed649dbcf97f2826594c1c929202c1b55184d6161352",
+    "emulator/rcpm_listener.h": "914b492ec0c99932de71b34f6edd0e725a934691c765a2e50c54c3bc869f5c64",
+    "packaging/launcher.c": "80a7374a0c0bb88f4deb438feeaa1d951bd1748de1afc12a9a356b0fdbbbb03e",
+    "packaging/modem_host.h": "55bfcb50e0d0385484e4dbeaea64e0d41838bfadc598a31da220fb8458f4f906",
+    "windows/modem_host.h": "5983e9cc29fcbde574628c6e413a1f68df67361919e7d3f3c7005a8e5960d917",
+    "patch_tcpser_ports.py": "660dde42c83e6040f7b64860265a2b3b42d7aae6134d828ba2a651a2f4f50429",
+    "port_selection.py": "1ea6f144669e8e09b9757fdc78437dc9ba20d12575a48e14f9be51cea8cb5cb6",
+    "packaging/native/rcpm_service.py": "10b3161fdac348f588f0dee624d51955be7b6d04b8d93656ded45893b8beef2b",
+    "packaging/windows/win_admin.py": "26db9648b675cff424c9a058a95dc79300bd774232e7fc0a076329a33095e21c",
+    "packaging/docker/entrypoint.sh": "4024d0cd01b3d7ec26d06bea1c11f45b52bb6fec7db88c3793c9ed0653f2fa2e",
+    "test_port_selection.py": "10c6a002e8e75bb955476fee7548ccb9694857540ea2ce5424b2aed06969e6a4",
+    "test_port_status.py": "7e4a71827531888ace60e6541488d9f827b2a9cf9888e35b268a110813574ecc"
+  }
+}

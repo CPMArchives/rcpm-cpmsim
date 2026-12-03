@@ -17,6 +17,7 @@ import select
 import shutil
 import signal
 import socket
+from port_selection import bind_listener
 import struct
 import subprocess
 import sys
@@ -178,6 +179,7 @@ def systemd_stop(run_dir, instance):
 class Supervisor:
     def __init__(self, root, run_dir, tcpser, address, port, modem_port, caller_port, timeout=120):
         self.root, self.run_dir = root, run_dir
+        self.requested_port, self.strict_port = port, "NO"
         self.tcpser, self.address, self.port = tcpser, address, port
         self.modem_port, self.caller_port, self.timeout = modem_port, caller_port, timeout
         self.mutex = threading.Lock()
@@ -388,7 +390,8 @@ class Supervisor:
             request = json.loads(request)
             action = request['action']
             if action == 'status':
-                result = dict(readiness_scope='Hayes initialization acknowledged; processes alive; not draining',
+                result = dict(address=self.address, port=self.port, requested_port=self.requested_port,
+                              strict_port=self.strict_port, readiness_scope='Hayes initialization acknowledged; processes alive; not draining',
                               ready=self.ready and not self.draining and not self.probing and self.guest.poll() is None
                               and self.modem.poll() is None, active=self.active,
                               draining=self.draining, guest_exit=self.guest.poll(),
@@ -474,14 +477,16 @@ class Supervisor:
                 admin.bind(str(control))
                 admin.listen(4)
                 listener.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-                listener.bind((self.address, self.port))
-                listener.listen(4)
+                self.port = bind_listener(listener, self.address, self.requested_port, self.strict_port,
+                                          (self.modem_port, self.caller_port))
+                print(f"RCP/M listening on {self.address}:{self.port}", flush=True)
                 log = tempfile.TemporaryFile()
                 try:
                     guard = linux_parent_guard()
                     self.modem = subprocess.Popen([str(self.tcpser), '-v', f'127.0.0.1:{self.modem_port}',
                         '-p', f'127.0.0.1:{self.caller_port}', '-s', '2400', '-S', '2400',
-                        '-i', 'e0v1&c1&d2', '-l', '0'], stdout=log, stderr=log, preexec_fn=guard)
+                        '-i', 'e0v1&c1&d2', '-l', '0'], stdout=log, stderr=log, preexec_fn=guard,
+                        env={k:v for k,v in os.environ.items() if k not in ('RCPM_PORT_SELECT','RCPM_LISTEN_STATUS')})
                     self.master, self.slave = pty.openpty()
                     tty.setraw(self.slave)
                     fcntl.ioctl(self.slave, termios.TIOCSWINSZ, struct.pack('HHHH', 24, 80, 0, 0))
@@ -578,6 +583,7 @@ def main():
     run.add_argument('--tcpser', type=Path, required=True)
     run.add_argument('--address', default='127.0.0.1')
     run.add_argument('--port', type=int, default=4000)
+    run.add_argument('--strict-port', choices=('YES', 'NO'), default=os.environ.get('STRICT_PORT', 'NO'))
     run.add_argument('--modem-port', type=int, default=25232)
     run.add_argument('--caller-port', type=int, default=24000)
     run.add_argument('--trace-console', type=Path, help='Private diagnostic file; may contain passwords/mail')
@@ -604,6 +610,7 @@ def main():
             raise ValueError('Three distinct ports in 1..65535 are required')
         service = Supervisor(args.instance.resolve(), args.run_dir.resolve(), args.tcpser.resolve(),
                              args.address, args.port, args.modem_port, args.caller_port)
+        service.strict_port = args.strict_port
         service.trace = args.trace_console
         def shutdown(signum, frame):
             # Run normal control path off the main thread; repeated signals do not

@@ -7,6 +7,7 @@ from pathlib import Path
 import select
 import shutil
 import socket
+from port_selection import bind_listener
 import subprocess
 import sys
 import threading
@@ -80,7 +81,8 @@ class Worker:
 
     def status(self):
         with self.mutex:
-            return dict(ready=self.ready and not(self.cleaning or self.probing or self.draining)
+            return dict(address=self.cfg['address'],port=getattr(self,'port',None),
+                        requested_port=self.cfg['port'],strict_port=self.cfg.get('strict_port','NO'),ready=self.ready and not(self.cleaning or self.probing or self.draining)
                         and time.monotonic()-self.ready_at>=3,
                         active=self.active,attached=self.attached is not None,draining=self.draining,
                         cleaning=self.cleaning,probing=self.probing,ready_sequence=self.ready_sequence,
@@ -266,20 +268,23 @@ class Worker:
         try:
             self.job=platform.Job();self.console=platform.Console()
             with platform.lease(self.home/'run/worker.lock'):
-                for port in (self.cfg['port'],self.cfg['caller_port'],self.cfg['modem_port']):
+                for port in (self.cfg['caller_port'],self.cfg['modem_port']):
                     with socket.socket() as test:
                         test.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1)
-                        test.bind((self.cfg['address'] if port==self.cfg['port'] else '127.0.0.1',port))
+                        test.bind(('127.0.0.1',port))
+                self.listener=socket.socket();self.listener.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1)
+                self.port=bind_listener(self.listener,self.cfg['address'],self.cfg['port'],
+                    self.cfg.get('strict_port','NO'),(self.cfg['caller_port'],self.cfg['modem_port']))
+                emit(dict(address=self.cfg['address'],port=self.port,requested_port=self.cfg['port']))
                 self.server=platform.PipeServer(self.cfg['pipe'],self.cfg['owner_sid'],
                                                bytes.fromhex((self.home/'control.key').read_text()))
                 threading.Thread(target=self.controls,daemon=True).start()
                 self.modem=subprocess.Popen([str(self.root/'runtime/tcpser.exe'),'-v','127.0.0.1:'+str(self.cfg['modem_port']),
                     '-p','127.0.0.1:'+str(self.cfg['caller_port']),'-s','2400','-S','2400','-i','e0v1&c1&d2','-l','0'],
-                    stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW)
+                    stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW,
+                    env={k:v for k,v in os.environ.items() if k not in ('RCPM_PORT_SELECT','RCPM_LISTEN_STATUS')})
                 self.guest=subprocess.Popen([str(self.root/'runtime/rcpm.exe'),'--external-modem','--mode','ip232',
                     '--address','127.0.0.1','--port',str(self.cfg['modem_port'])],cwd=self.root)
-                self.listener=socket.socket();self.listener.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1)
-                self.listener.bind((self.cfg['address'],self.cfg['port']));self.listener.listen(4)
                 deadline=time.monotonic()+120;last_state=0
                 while not self.stopping:
                     self.collect()
@@ -296,6 +301,7 @@ class Worker:
             self.failure=str(error);self.exit_code=1
         finally:
             self.stopping=True;self.ready=False
+            if getattr(self,'listener',None) is not None:self.listener.close()
             for child in (self.guest,self.modem):
                 if child and child.poll() is None:
                     child.terminate()

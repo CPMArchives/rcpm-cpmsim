@@ -61,8 +61,22 @@ def port_busy(port):
     return False
 
 
+def actual_port(root):
+    try:
+        pid, port, address = (root / 'state/listening-port').read_text().split()
+        os.kill(int(pid), 0)
+        return int(port) if 1 <= int(port) <= 65535 else None
+    except (OSError, ValueError):
+        return None
+
+
+def serving(root):
+    port = actual_port(root)
+    return port is not None and port_busy(port)
+
+
 def guest_command(root, port):
-    return 'exec ' + shlex.join([sys.executable, str(REPO / 'run_shared_trial.py'),
+    return 'exec env ' + shlex.join(['RCPM_STRICT_PORT=' + os.environ.get('RCPM_STRICT_PORT', 'NO'), sys.executable, str(REPO / 'run_shared_trial.py'),
                                 '--instance', str(root), '--port', str(port)])
 
 
@@ -93,7 +107,7 @@ def ensure_session(root, port, session, tmux):
                                    '-F', '#{pane_start_command}').stdout.splitlines()
                 if (owner not in ('', str(root)) or selected_port not in ('', str(port))
                         or len(started) != 1 or not matches_guest_command(started[0], command)
-                        or not running(root) or not port_busy(port)):
+                        or not running(root) or not serving(root)):
                     raise RuntimeError(
                         'Cannot confirm ownership of tmux session ' + session + '.\n'
                         + 'Expected installation: ' + str(root) + '; port: ' + str(port) + '\n'
@@ -106,14 +120,12 @@ def ensure_session(root, port, session, tmux):
             if dead and all(value == '1' for value in dead) and not running(root):
                 tmux.run('kill-session', '-t', target)
             else:
-                if not running(root) or not port_busy(port):
+                if not running(root) or not serving(root):
                     raise RuntimeError('The shared tmux session is not serving RCP/M; inspect that session before restarting')
                 return target
         if running(root):
             raise RuntimeError('This installation is already running outside the managed tmux session. '
                                'Save your work, run SYSUTLS:BYEBYE there, then run rcpm again.')
-        if port_busy(port):
-            raise RuntimeError(f'Port {port} is occupied by another listener; no guest was started')
         target = tmux.run('new-session', '-d', '-P', '-F', '#{session_id}',
                           '-s', session, '-n', 'CP-M', '-c', root, command).stdout.strip()
         if not re.fullmatch(r'\$[0-9]+', target):
@@ -126,7 +138,8 @@ def ensure_session(root, port, session, tmux):
                 diagnostic = shlex.join([sys.executable, str(REPO / 'run_shared_trial.py'),
                                          '--instance', str(root), '--port', str(port)])
                 raise RuntimeError('The shared guest exited during startup. Inspect it directly with: ' + diagnostic)
-            if running(root) and port_busy(port):
+            if running(root) and serving(root):
+                tmux.run('set-option', '-t', target, '@rcpm_listening_port', str(actual_port(root)))
                 return target
             time.sleep(.1)
         raise RuntimeError('The shared guest did not open its listener; inspect tmux session ' + session)
@@ -137,6 +150,7 @@ def main():
     parser.add_argument('--instance', type=Path,
         default=Path(os.environ.get('RCPM_INSTANCE', REPO / 'build/upper-system-final')))
     parser.add_argument('--port', type=int, default=int(os.environ.get('RCPM_PORT', '4002')))
+    parser.add_argument('--strict-port', choices=('YES', 'NO'), default=os.environ.get('RCPM_STRICT_PORT', 'NO'))
     parser.add_argument('--session', default=os.environ.get('RCPM_SESSION', 'rcpm-shared'))
     action = parser.add_mutually_exclusive_group()
     action.add_argument('--check', action='store_true')
@@ -174,14 +188,16 @@ def main():
         tmux = Tmux()
         if args.check:
             print('Shared installation verified:', root)
-            print(f'Listener: 127.0.0.1:{args.port}; tmux session: {args.session}')
+            print(f'Starting port: {args.port}; actual listening port: {actual_port(root)}; tmux session: {args.session}')
             print('Guest state:', 'running' if running(root) else 'stopped')
             return
         if not os.isatty(0) or not os.isatty(1):
             raise ValueError('Run rcpm in an interactive Terminal window')
         if os.environ.get('TMUX'):
             tmux.run('display-message', '-p', '#{session_name}')
+        os.environ['RCPM_STRICT_PORT'] = args.strict_port
         target = ensure_session(root, args.port, args.session, tmux)
+        print(f'RCP/M listening on 127.0.0.1:{actual_port(root)}', flush=True)
         command = 'switch-client' if os.environ.get('TMUX') else 'attach-session'
         os.execv(tmux.command[0], [*tmux.command, command, '-t', target])
     except (OSError, ValueError, RuntimeError, KeyError) as error:

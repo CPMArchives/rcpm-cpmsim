@@ -24,6 +24,7 @@ def build(package,output):
             raise ValueError('Use the standard macOS ARM64 v1.2.2 package')
         root=output/'RCPM-admin-macos-arm64';root.mkdir()
         (root/'helpers').mkdir()
+        shutil.copy2(REPO/'port_selection.py',root/'helpers/port_selection.py')
         for name in ('rcpm_service.py','rcpm_monitor.py'):
             shutil.copy2(REPO/'packaging/native'/name,root/'helpers'/name)
         for name in ('rcpm_admin.py','mac_preflight.py'):
@@ -49,7 +50,7 @@ else:install(root,a.package.resolve(),a.home.expanduser().absolute(),a.label)
         (root/'Install-Hosting.sh').write_text('#!/bin/sh\nset -eu\nexec python3 -B "$(dirname "$0")/Install-Hosting.py" "$@"\n')
         (root/'Install-Hosting.sh').chmod(0o755)
         shutil.copy2(REPO/'docs/ADMINISTRATION-MACOS.md',root/'README.md')
-        for name in ('build_macos_admin.py','build_hosting_addon.py','check_release.py','check_macos_admin.py'):
+        for name in ('port_selection.py','build_macos_admin.py','build_hosting_addon.py','check_release.py','check_macos_admin.py'):
             target=root/'source'/name;target.parent.mkdir(exist_ok=True);shutil.copy2(REPO/name,target)
         for area,names in [('packaging/native',('rcpm_service.py','rcpm_monitor.py')),
                            ('packaging/macos',('rcpm_admin.py','mac_preflight.py')),

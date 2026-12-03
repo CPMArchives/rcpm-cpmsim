@@ -2,6 +2,24 @@
 #include <signal.h>
 #include <time.h>
 
+static int listening_status(void) {
+    int lease = open(".console.lock", O_RDWR);
+    if (lease < 0) { puts("No active installation lock."); return 1; }
+    int available = flock(lease, LOCK_EX|LOCK_NB) == 0;
+    close(lease);
+    if (available) { puts("RCP/M is stopped."); return 1; }
+    long pid; unsigned port; char address[64];
+    FILE *file = fopen("state/listening-port", "r");
+    if (!file) { puts("No active listening port recorded."); return 1; }
+    int valid = fscanf(file, "%ld %u %63s", &pid, &port, address) == 3;
+    fclose(file);
+    if (!valid || pid <= 0 || port < 1 || port > 65535 || !(kill((pid_t)pid, 0) == 0 || errno == EPERM)) {
+        puts("No active listening port recorded."); return 1;
+    }
+    printf("RCP/M listening address: %s:%u (listener PID %ld)\n", address, port, pid);
+    return 0;
+}
+
 static volatile sig_atomic_t modem_stop_signal;
 static void modem_signal(int sig) { modem_stop_signal = sig; }
 
@@ -26,6 +44,7 @@ static int launch_guest(char *const guest[], int owned_modem,
     sigemptyset(&action.sa_mask);
     if (sigaction(SIGTERM, &action, &oldterm) || sigaction(SIGINT, &action, &oldint) ||
         sigaction(SIGHUP, &action, &oldhup)) io_fail("launcher signals");
+    if (setenv("RCPM_PORT_SELECT", "1", 1) || setenv("RCPM_PRIVATE_PORT", internal_port, 1)) io_fail("modem port selection");
     fflush(NULL);
     pid_t modem = fork();
     if (modem < 0) io_fail("start modem");
@@ -43,7 +62,16 @@ static int launch_guest(char *const guest[], int owned_modem,
     if (setenv("RCPM_MODEM_HOST", "127.0.0.1", 1) || setenv("RCPM_MODEM_PORT", internal_port, 1)) {
         kill(modem, SIGTERM); waitpid(modem, NULL, 0); io_fail("modem environment");
     }
-    printf("RCP/M virtual modem caller address: %s:%s\n", address, port); fflush(NULL);
+    int ready = 0;
+    for (int attempt = 0; attempt < 100; attempt++) {
+        int exited;
+        if (waitpid(modem, &exited, WNOHANG) == modem) fail("Virtual modem failed to bind; see state/tcpser.log");
+        FILE *state = fopen("state/listening-port", "r");
+        if (state) { fclose(state); ready = 1; break; }
+        const struct timespec delay = {0, 100000000}; nanosleep(&delay, NULL);
+    }
+    if (!ready) { kill(modem, SIGTERM); waitpid(modem, NULL, 0); fail("Modem did not report its listener; rebuild bundled tcpser with port selection support"); }
+    listening_status(); fflush(NULL);
     pid_t child = fork();
     if (child < 0) { kill(modem, SIGTERM); waitpid(modem, NULL, 0); io_fail("start CP/M"); }
     if (!child) {

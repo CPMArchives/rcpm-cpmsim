@@ -107,3 +107,13 @@ Microsoft M80/L80 and MicroPro WM (including WM.HLP) are not bundled as developm
 Running this package does not require them. Builders supply their original
 pinned toolchain disk separately; see source/BUILDING.DOC and
 metadata/DEVELOPMENT-MEDIA.json. The DRI files remain on disks/library/offline/BUILD.dsk.
+
+NEXT RELEASE (tentatively 1.2.4)
+
+PORT is the starting port. STRICT_PORT=NO (also when omitted) tries up to
+100 ports upward on address-in-use only, stopping at 65535. YES requires
+exactly PORT. Other errors abort. Use the port displayed at startup or run
+the native launcher with --status. RCPM.CONF is not rewritten.
+Temporary policy: --strict-port YES|NO. Docker defaults to YES: its reported
+port is inside the container; host port publication must be configured in
+Docker. See automatic-port-selection.md for service/admin settings.

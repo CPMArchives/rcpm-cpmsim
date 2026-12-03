@@ -16,7 +16,7 @@ HOST_SCRIPTS = {
     'check_native_service.py', 'check_debian_vm.py', 'check_debian_security.py',
     'check_debian_monitor.py', 'check_release_acceptance.py', 'run_release_soak.py',
     'test_native_service.py', 'test_native_monitor.py',
-    'build_hosting_addon.py', 'install_hosting_addon.py',
+    'build_hosting_addon.py', 'install_hosting_addon.py', 'port_selection.py',
 }
 HOST_DOCS = {
     'native-service.md', 'operational-monitoring.md', 'INSTALLATION-NATIVE-SERVICE.md',
@@ -81,7 +81,8 @@ def split(root, output, version='v1.2.2'):
     shutil.copytree(REPO / 'packaging/native', addon / 'service',
                     ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
     shutil.copy2(REPO / 'packaging/install_hosting_addon.py', addon / 'Install-Hosting.py')
-    for name in ('build_hosting_addon.py', 'build_native_service_kit.py',
+    shutil.copy2(REPO / 'port_selection.py', addon / 'service/port_selection.py')
+    for name in ('port_selection.py', 'build_hosting_addon.py', 'build_native_service_kit.py',
                  'packaging/install_hosting_addon.py'):
         dest = addon / 'source/current' / name
         dest.parent.mkdir(parents=True, exist_ok=True)

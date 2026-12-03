@@ -197,7 +197,8 @@ def main(argv=None):
         cfg=load(home)
         sys.argv=['rcpm-service','--run-dir',str(home/'run'),'run','--instance',str(home/'instance'),
             '--tcpser',str(home/'instance/runtime/tcpser'),'--address',cfg['address'],'--port',str(cfg['port']),
-            '--caller-port',str(cfg['caller_port']),'--modem-port',str(cfg['modem_port'])]
+            '--caller-port',str(cfg['caller_port']),'--modem-port',str(cfg['modem_port']),
+            '--strict-port',cfg.get('strict_port','NO')]
         service.main()
     elif a.action=='start':start(home)
     elif a.action=='stop':

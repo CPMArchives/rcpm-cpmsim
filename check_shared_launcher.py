@@ -3,6 +3,7 @@
 from pathlib import Path
 import subprocess
 import shlex
+import os
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
@@ -36,6 +37,8 @@ class LauncherChecks(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.root = Path(self.temporary.name)
+        (self.root / 'state').mkdir()
+        (self.root / 'state/listening-port').write_text(f'{os.getpid()} 4003 127.0.0.1\n')
         self.validation = patch('shared_launcher.validate')
         self.validation.start()
     def tearDown(self):
@@ -49,7 +52,7 @@ class LauncherChecks(unittest.TestCase):
         self.assertIsNone(tmux.find('rcpm'))
     def test_new_session_and_reuse_use_id(self):
         tmux = Session(self.root, exists=False)
-        with patch('shared_launcher.running', side_effect=[False, True]), patch('shared_launcher.port_busy', side_effect=[False, True]):
+        with patch('shared_launcher.running', side_effect=[False, True]), patch('shared_launcher.port_busy', return_value=True):
             self.assertEqual(ensure_session(self.root, 4002, 'rcpm-shared', tmux), '$42')
         with patch('shared_launcher.running', return_value=True), patch('shared_launcher.port_busy', return_value=True):
             self.assertEqual(ensure_session(self.root, 4002, 'rcpm-shared', tmux), '$42')

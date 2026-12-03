@@ -28,12 +28,13 @@ def build(package, output, version='0.1.0'):
         root.mkdir()
         shutil.copytree(REPO/'packaging/native',root/'service',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
         shutil.copy2(REPO/'packaging/install_hosting_addon.py',root/'Install-Hosting.py')
+        shutil.copy2(REPO/'port_selection.py',root/'service/port_selection.py')
         (root/'Install-Hosting.sh').write_text('#!/bin/sh\nset -eu\nexec python3 "$(dirname "$0")/Install-Hosting.py" "$@"\n')
         (root/'Install-Hosting.sh').chmod(0o755)
         for source,target in [('hosting-addon.md','README.md'),('INSTALLATION-NATIVE-SERVICE.md','INSTALLATION-NATIVE-SERVICE.md'),('operational-monitoring.md','operational-monitoring.md')]:
             shutil.copy2(REPO/'docs'/source,root/target)
         sources=root/'source';sources.mkdir()
-        for name in ('build_admin_addon.py','build_hosting_addon.py','check_release.py','test_native_service.py','test_native_monitor.py','check_admin_addon.py'):
+        for name in ('port_selection.py','build_admin_addon.py','build_hosting_addon.py','check_release.py','test_native_service.py','test_native_monitor.py','check_admin_addon.py'):
             shutil.copy2(REPO/name,sources/name)
         shutil.copytree(root/'service',sources/'packaging/native')
         shutil.copy2(REPO/'packaging/install_hosting_addon.py',sources/'packaging/install_hosting_addon.py')

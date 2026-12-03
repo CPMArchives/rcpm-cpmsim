@@ -30,17 +30,14 @@ def main():
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             parser.error('This trial is already running; use its current local console')
-        try:
-            with socket.socket() as probe:
-                probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-                probe.bind(('127.0.0.1', args.port))
-        except OSError as error:
-            parser.error(f'Trial TCP port unavailable: {error}')
         os.set_inheritable(lock.fileno(), True)
         os.environ.update(RCPM_MODEM='direct', RCPM_MODEM_HOST='127.0.0.1',
                           RCPM_MODEM_PORT=str(args.port))
+        (root / "state").mkdir(exist_ok=True)
+        (root / "state/listening-port").unlink(missing_ok=True)
+        os.environ["RCPM_LISTEN_STATUS"] = str(root / "state/listening-port")
         os.chdir(root)
-        print(f'Shared RCP/M trial: 127.0.0.1:{args.port}; this terminal is the local console.', flush=True)
+        print(f'Shared RCP/M trial: starting at 127.0.0.1:{args.port}; listener will announce its actual port.', flush=True)
         os.execv(runtime, [str(runtime), '-f', '4'])
 
 

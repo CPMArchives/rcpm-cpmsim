@@ -226,6 +226,8 @@ static void caller_files(const char *operation, const char *argument) {
 
 int main(int argc, char **argv) {
     char mode[16] = "direct", address[64] = "127.0.0.1", port[16] = "4000", line[256];
+    char strict[4] = "NO";
+    int status_only = 0;
     int check = 0, external_modem = 0; struct in_addr ip; char *end; long number;
     location(argv[0]);
     if (argc == 3 && (!strcmp(argv[1], "--caller-allow") || !strcmp(argv[1], "--caller-deny") || !strcmp(argv[1], "--caller-list"))) {
@@ -239,15 +241,17 @@ int main(int argc, char **argv) {
         if (!strcmp(key, "MODE") && strlen(value) < sizeof(mode)) strcpy(mode, value);
         else if (!strcmp(key, "ADDRESS") && strlen(value) < sizeof(address)) strcpy(address, value);
         else if (!strcmp(key, "PORT") && strlen(value) < sizeof(port)) strcpy(port, value);
+        else if (!strcmp(key, "STRICT_PORT") && strlen(value) < sizeof(strict)) strcpy(strict, value);
         else fail("Unknown or invalid RCPM.CONF setting");
     }
     if (ferror(config)) io_fail("Read RCPM.CONF");
     fclose(config);
     for (int k = 1; k < argc; k++) {
+        if (!strcmp(argv[k], "--status")) { status_only = 1; continue; }
         if (!strcmp(argv[k], "--check")) { check = 1; continue; }
         if (!strcmp(argv[k], "--external-modem")) { external_modem = 1; continue; }
         if (!strcmp(argv[k], "--help")) {
-            puts("RCP/M [--mode direct|ip232] [--address IPv4] [--port NUMBER] [--check]\n"
+            puts("RCP/M [--mode direct|ip232] [--address IPv4] [--port NUMBER] [--strict-port YES|NO] [--check] [--status]\n"
                  "--external-modem: advanced integration; PORT is an existing IP232 endpoint\n"
                  "RCP/M --caller-allow IMAGE:USER:FILE.COM\nRCP/M --caller-deny IMAGE:USER:FILE.COM\nRCP/M --caller-list IMAGE\nIMAGE: A, P, a J: catalog name, or P/NAME for a P: archive\n"
                  "IMAGE is A, P, or a catalog name such as GAMES. Stop the guest first.\nDefaults come from RCPM.CONF. See docs/SYSOP-GUIDE.DOC."); return 0;
@@ -256,9 +260,12 @@ int main(int argc, char **argv) {
         if (!strcmp(argv[k], "--mode") && strlen(argv[k+1]) < sizeof(mode)) strcpy(mode, argv[k+1]);
         else if (!strcmp(argv[k], "--address") && strlen(argv[k+1]) < sizeof(address)) strcpy(address, argv[k+1]);
         else if (!strcmp(argv[k], "--port") && strlen(argv[k+1]) < sizeof(port)) strcpy(port, argv[k+1]);
+        else if (!strcmp(argv[k], "--strict-port") && strlen(argv[k+1]) < sizeof(strict)) strcpy(strict, argv[k+1]);
         else fail("Unknown option; use --help");
         k++;
     }
+    if (strcmp(strict, "YES") && strcmp(strict, "NO")) fail("STRICT_PORT must be YES or NO");
+    if (status_only) return listening_status();
     errno = 0; number = strtol(port, &end, 10);
     if (errno || !*port || *end || number < 1 || number > 65535 || inet_pton(AF_INET, address, &ip) != 1) fail("Invalid IPv4 address or port");
     if (strcmp(mode, "direct") && strcmp(mode, "ip232")) fail("MODE must be direct or ip232");
@@ -267,6 +274,10 @@ int main(int argc, char **argv) {
     umask(077);
     int lease = open(".console.lock", O_RDWR|O_CREAT, 0600); if (lease < 0) io_fail("instance lock");
     if (flock(lease, LOCK_EX|LOCK_NB)) fail("This installation is already running. Use its current console.");
+    /* Remove stale status only while owning this installation. */
+    if (unlink("state/listening-port") && errno != ENOENT) io_fail("remove stale listener status");
+    if (setenv("RCPM_PRIVATE_PORT", "", 1) || setenv("RCPM_STRICT_PORT", strict, 1) ||
+        setenv("RCPM_LISTEN_STATUS", external_modem ? "" : "state/listening-port", 1)) io_fail("port policy");
     /* The lock deliberately survives exec into cpmsim. */
     initialize(); mount_disk(); driver(mode);
     if (setenv("RCPM_MODEM", mode, 1) || setenv("RCPM_MODEM_HOST", address, 1) ||

@@ -13,6 +13,8 @@ export RCPM_CALLER_INSTANCE=${RCPM_CALLER_INSTANCE:-$project/rcpm-cpm3-trial}
 export RCPM_CALLER_CPMSIM=${RCPM_CALLER_CPMSIM:-$project/rcpm-cpm3-trial/runtime/cpmsim}
 export RCPM_BIND_ADDRESS=${RCPM_BIND_ADDRESS:-0.0.0.0}
 export RCPM_PORT=${RCPM_PORT:-4000}
+export RCPM_STRICT_PORT=${RCPM_STRICT_PORT:-NO}
+export RCPM_LISTEN_STATUS="$RCPM_CALLER_INSTANCE/listening-port"
 console_session=rcpm-console
 listener_session=rcpm-listener
 listener_log="$RCPM_CALLER_INSTANCE/listener.log"
@@ -23,21 +25,17 @@ fail() {
 }
 
 port_in_use() {
-    # A bind probe avoids connecting to the listener and booting a guest.
-    python3 - "$RCPM_BIND_ADDRESS" "$RCPM_PORT" <<'PY'
-import errno
-import socket
+    python3 - "$RCPM_CALLER_INSTANCE/listening-port" <<'PYTHON'
+import os
+from pathlib import Path
 import sys
-with socket.socket() as probe:
-    probe.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    try:
-        probe.bind((sys.argv[1], int(sys.argv[2])))
-    except OSError as error:
-        if error.errno == errno.EADDRINUSE:
-            sys.exit(0)
-        raise
-sys.exit(1)
-PY
+try:
+    pid, port, address = Path(sys.argv[1]).read_text().split()
+    os.kill(int(pid), 0)
+except (OSError, ValueError):
+    sys.exit(1)
+print(f"RCP/M listening on {address}:{port}")
+PYTHON
 }
 
 command -v tmux >/dev/null || fail 'tmux is unavailable. Install it with brew install tmux.'
@@ -101,6 +99,7 @@ typeset -a launch_environment
 launch_environment=(
     -e "RCPM_INSTANCE=$RCPM_INSTANCE" -e "RCPM_CPMSIM=$RCPM_CPMSIM"
     -e "RCPM_CALLER_INSTANCE=$RCPM_CALLER_INSTANCE"
+    -e "RCPM_STRICT_PORT=$RCPM_STRICT_PORT" -e "RCPM_LISTEN_STATUS=$RCPM_LISTEN_STATUS"
     -e "RCPM_CALLER_CPMSIM=$RCPM_CALLER_CPMSIM" -e "RCPM_PORT=$RCPM_PORT"
     -e "RCPM_BIND_ADDRESS=$RCPM_BIND_ADDRESS"
 )

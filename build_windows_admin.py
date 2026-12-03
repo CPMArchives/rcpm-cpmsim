@@ -20,6 +20,7 @@ def build(package,output):
         base=unpack(package,Path(tmp));manifest=json.loads((base/'metadata/MANIFEST.json').read_text())
         if manifest.get('version')!='v1.2.2':raise ValueError('Use the published Windows 1.2.2 package')
         root=output/'RCPM-admin-windows-x64';(root/'helpers').mkdir(parents=True)
+        shutil.copy2(REPO/'port_selection.py',root/'helpers/port_selection.py')
         for name in ('win_admin.py','win_platform.py','win_store.py','tasks.ps1'):
             shutil.copy2(REPO/'packaging/windows'/name,root/'helpers'/name)
         (root/'Install-Hosting.py').write_text('''import argparse,sys
@@ -42,7 +43,7 @@ else:admin.install(root,a.package.resolve(),a.home.resolve())
 ''',encoding='utf-8')
         (root/'Install-Hosting.cmd').write_text('@echo off\nchcp 65001 >nul\npy -3 -B "%~dp0Install-Hosting.py" %*\n',encoding='utf-8')
         shutil.copy2(REPO/'docs/ADMINISTRATION-WINDOWS.md',root/'README.md')
-        for name in ('build_windows_admin.py','check_windows_admin.py','check_windows_release.py'):
+        for name in ('port_selection.py','build_windows_admin.py','check_windows_admin.py','check_windows_release.py'):
             target=root/'source'/name;target.parent.mkdir(exist_ok=True);shutil.copy2(REPO/name,target)
         for area,names in [('packaging/windows',('win_admin.py','win_platform.py','win_store.py','tasks.ps1')),
                            ('docs',('ADMINISTRATION-WINDOWS.md',))]:

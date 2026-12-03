@@ -13,6 +13,8 @@
 #include <time.h>
 #include <unistd.h>
 
+#include "rcpm_listener.h"
+
 #define RM_CAP 8192
 static int rm_mode, rm_listener = -1, rm_peer = -1, rm_connecting;
 static unsigned char rm_control, rm_dcd, rm_ri, rm_escape;
@@ -122,6 +124,8 @@ static int rcpm_modem_init(void)
     char *end;
     long number;
     int one = 1;
+    const char *strict = getenv("RCPM_STRICT_PORT");
+    if (strict && strcmp(strict, "YES") && strcmp(strict, "NO")) return -1;
     rcpm_modem_close();
     rm_control = 0;
     rm_retry = 0;
@@ -142,8 +146,9 @@ static int rcpm_modem_init(void)
         rm_listener = rm_socket();
         if (rm_listener < 0) goto bad;
         if (setsockopt(rm_listener, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one)) < 0 ||
-            bind(rm_listener, (struct sockaddr *)&rm_address, sizeof(rm_address)) < 0 ||
-            listen(rm_listener, 4) < 0) goto bad;
+            rcpm_listen_port(rm_listener, &rm_address, strict && !strcmp(strict, "YES"),
+                             getenv("RCPM_LISTEN_STATUS"), 4) < 0) goto bad;
+        number = ntohs(rm_address.sin_port);
     }
     /* Release launchers opt in; print locally only after listen succeeds. */
     if (getenv("RCPM_ANNOUNCE") && !strcmp(getenv("RCPM_ANNOUNCE"), "1")) {
@@ -161,7 +166,8 @@ static int rcpm_modem_init(void)
     }
     return 0;
 bad:
-    fprintf(stderr, "Invalid/unavailable RCPM_MODEM endpoint (mode, IPv4 host, port)\n");
+    if (!errno) errno = EINVAL;
+    fprintf(stderr, "Invalid/unavailable RCPM_MODEM endpoint: %s (at most 100 ports)\n", strerror(errno));
     rcpm_modem_close();
     return -1;
 }

@@ -134,3 +134,8 @@ RCP/M preserves software from many authors and user groups. Their individual
 notices and terms remain applicable; see the [release notes](docs/RELEASE-NOTES-1.2.1.md)
 and [component review](docs/distribution-review.md). The project is maintained
 by **CPMArchives**.
+
+## Next-release port selection
+
+Automatic port selection is planned for the next release, tentatively 1.2.4.
+See the [port selection guide](docs/automatic-port-selection.md), including exact-port mode and Docker host mapping.

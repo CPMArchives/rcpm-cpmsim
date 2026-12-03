@@ -8,4 +8,9 @@ if [ ! -e /data/.rcpm-installed ]; then
     cp -a /opt/rcpm-seed/. /data/
     touch /data/.rcpm-installed
 fi
-exec /data/runtime/rcpm --address 0.0.0.0 "$@"
+# Initialized volumes may still contain an older, inherently exact-port launcher.
+# Do not pass a new flag to that retained runtime or silently migrate its files.
+case "$(/data/runtime/rcpm --help)" in
+    *--strict-port*) exec /data/runtime/rcpm --address 0.0.0.0 --strict-port YES "$@" ;;
+    *) exec /data/runtime/rcpm --address 0.0.0.0 "$@" ;;
+esac
