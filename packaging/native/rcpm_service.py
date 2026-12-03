@@ -272,7 +272,7 @@ class Supervisor:
                 self.active += 1
             threading.Thread(target=self.relay, args=(caller,), daemon=True).start()
 
-    def probe(self, timeout=30):
+    def probe(self, timeout=120):
         """Reserve an idle line for a real caller HELP transaction, never PTY input."""
         timeout = float(timeout)
         if not 1 <= timeout <= 120:
@@ -395,7 +395,7 @@ class Supervisor:
                               tcpser_pid=self.modem.pid, failure=self.failed,
                               probing=self.probing, last_probe=self.last_probe)
             elif action == 'probe':
-                result = self.probe(request.get('probe_timeout', 30))
+                result = self.probe(request.get('probe_timeout', 120))
             elif action == 'attach':
                 with self.mutex:
                     if not self.ready or self.attached or self.command_lock.locked():
@@ -530,7 +530,7 @@ class Supervisor:
                     control.unlink(missing_ok=True)
 
 
-def request(run_dir, action, output=None, probe_timeout=30, socket_timeout=300):
+def request(run_dir, action, output=None, probe_timeout=120, socket_timeout=300):
     connection = socket.socket(socket.AF_UNIX)
     try:
         connection.settimeout(socket_timeout)
@@ -587,7 +587,7 @@ def main():
         sub.add_parser(action)
     health = sub.add_parser('health')
     health.add_argument('--probe', action='store_true')
-    health.add_argument('--probe-timeout', type=float, default=30)
+    health.add_argument('--probe-timeout', type=float, default=120)
     sub.add_parser('alerts')
     stop_unit = sub.add_parser('systemd-stop')
     stop_unit.add_argument('--instance', type=Path, required=True)
@@ -642,8 +642,8 @@ def main():
     else:
         action = 'probe' if args.action == 'health' and args.probe else args.action
         result = request(args.run_dir, 'status' if action == 'health' else action,
-                         getattr(args, 'output', None), getattr(args, 'probe_timeout', 30),
-                         getattr(args, 'probe_timeout', 30)+5 if action == 'probe' else 300)
+                         getattr(args, 'output', None), getattr(args, 'probe_timeout', 120),
+                         getattr(args, 'probe_timeout', 120)+5 if action == 'probe' else 300)
         print(json.dumps(result))
         if args.action == 'health' and (result.get('status') == 'failed' or
                                       (action == 'health' and not result['ready'])):

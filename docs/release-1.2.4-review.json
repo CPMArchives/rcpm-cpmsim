@@ -1,0 +1,29 @@
+{
+  "version": "v1.2.4",
+  "previous_stable": "v1.2.3",
+  "date": "2026-12-03",
+  "authorization": "Maintainer requested host qualification and release preparation; publication remains a separate approval.",
+  "manuals": {
+    "SYSOP-GUIDE": {
+      "review": "Reviewed for automatic caller port selection, actual-port connection instructions and current version/date",
+      "sha256": "700f199247b61e866798caa16b85ea6bd4c4df1434b76561bef5c10e1d3f2a3c"
+    },
+    "USER-GUIDE": {
+      "review": "Reviewed for automatic caller port selection, actual-port connection instructions and current version/date",
+      "sha256": "d545d669c86e0c76bae7ff2d7dc06c8c86bc05d8a3b76eb327bc85e7230802c8"
+    }
+  },
+  "online_help": "No guest HELP content changes: all 120 topics and HELPC 1.5r retain verified 1.2.3 identities; native qualification opens every topic and checks navigation/access.",
+  "guest_media": "Guest disks and BYE drivers retain exact hash-pinned 1.2.3 bytes on every platform.",
+  "administration": {
+    "version": "0.1.1",
+    "compatible_rcpm": "v1.2.4",
+    "scope": "Separate optional add-ons; no host integration required by the standard package",
+    "health_probe": "Handles interactive HELP menus and legacy listings; bounded 120-second default on every host, with explicit operator timeouts honored",
+    "deadline_evidence": "Supplementary local healthy HELP transaction and carrier cleanup: 40.325 seconds at retained modem pacing"
+  },
+  "qualification": "finalize_release_1_2_4.py requires native macOS ARM64, Linux x64/ARM64, Windows x64, Windows ARM64 emulation, Docker direct/IP232 on both Linux architectures, and matching administration checks before producing the release-ready bundle.",
+  "editions": "Both distributed manuals are generated deterministically from reviewed Markdown; the finalizer compares packaged editions and source hashes.",
+  "rights": "Existing guest/component notices and rights findings retained. Patched tcpser corresponding source and the matching bundled Cygwin runtime source are included.",
+  "publication": "Build workflow has read-only repository permissions and does not create release tags, publish assets or alter current image tags. Website release links remain on 1.2.3 until publication."
+}

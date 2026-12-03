@@ -42,7 +42,7 @@ excluded. A deferred result is explicitly reported; it does not establish guest
 responsiveness. An active caller or operator is not interrupted.
 
 During an actual idle probe, new callers are briefly rejected. A healthy probe
-can take several seconds; the default deadline is 30 seconds. Monitoring cadence
+can take several seconds; the default deadline is 120 seconds. Monitoring cadence
 therefore trades off failure-detection delay against brief idle-line reservations.
 `health` without `--probe` retains its process/startup-readiness meaning; status
 also includes the most recent executed probe result. Monitoring does not prove
@@ -65,7 +65,7 @@ Optional root-managed `/etc/rcpm/monitor.json` can override thresholds:
   "min_free_inodes": 1024,
   "restart_window": 600,
   "restart_limit": 3,
-  "probe_timeout": 30
+  "probe_timeout": 120
 }
 ```
 
@@ -90,3 +90,8 @@ the guest running rather than discarding its state. An unavailable private
 supervisor control socket is bounded by the probe budget plus five seconds.
 External notification delivery, off-host recovery, long-duration resource
 measurements and public-network acceptance remain separate qualification work.
+
+For the 1.2.4 / administration 0.1.1 candidates, the default caller probe
+timeout is 120 seconds on every host. At the retained 2400-baud modem pacing,
+a healthy interactive HELP transaction plus carrier cleanup can exceed
+40 seconds. Explicit operator timeout settings remain honored.

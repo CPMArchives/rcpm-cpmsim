@@ -16,7 +16,7 @@ UNITS = ('rcpm.service', 'rcpm-backup.service')
 DEFAULTS = dict(data_path='/var/lib/rcpm', backup_path='/var/backups/rcpm',
                 min_free_bytes=512*1024*1024, min_free_inodes=1024,
                 min_free_percent=5, restart_window=600, restart_limit=3,
-                probe_timeout=30)
+                probe_timeout=120)
 
 
 @contextlib.contextmanager
