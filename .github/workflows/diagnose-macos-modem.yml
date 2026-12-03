@@ -36,7 +36,7 @@ jobs:
           python3 - <<'PY'
           import json
           jobs={j['name']:j['conclusion'] for j in json.load(open('jobs.json'))['jobs']}
-          for name in ['native (windows-x64, windows-2022)','native (linux-x64, ubuntu-22.04, x64)','native (linux-arm64, ubuntu-22.04-arm, arm64)']:
+          for name in ['native (windows-x64, windows-2022)','native (linux-x64, ubuntu-22.04)','native (linux-arm64, ubuntu-22.04-arm)']:
               assert jobs[name]=='success',(name,jobs[name])
           PY
           python3 qa/verify_frozen_1_2_4.py --input input --output unpacked --platform macos-arm64
