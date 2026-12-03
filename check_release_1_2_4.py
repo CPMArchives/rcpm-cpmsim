@@ -14,7 +14,7 @@ import tempfile
 import time
 
 
-def check(package, output):
+def check(package, output, command_timeout=180):
     output.mkdir(parents=True,exist_ok=False)
     if os.name=='nt':
         from check_help_release import prepare_windows_console
@@ -34,6 +34,11 @@ def check(package, output):
         secrets=None
         for attempt in range(2):
             guest=Guest(root,output/('run-'+str(attempt)),port) if os.name=='nt' else Guest(root,output/('run-'+str(attempt)))
+            def command(text):
+                boundary=len(guest.remote)
+                for char in (text+'\r').encode('ascii'):
+                    guest.caller.sendall(bytes([char]));guest.collect(.025)
+                return guest.wait(b'A0:SYSTEM>',remote=True,start=boundary,timeout=command_timeout)
             try:
                 guest.wait(b'RCP/M modem ready.',timeout=180)
                 selected=int((root/'state/listening-port').read_text().split()[1])
@@ -47,11 +52,11 @@ def check(package, output):
                     assert duplicate.process.returncode==1
                     assert b'already running' in duplicate.local,bytes(duplicate.local)
                 finally:duplicate.close()
-                assert b'SIGMV001' in guest.command('DIR SIGM:SIGMV001.LBR')
-                assert b'CPMUG093' in guest.command('DIR CPMUG:CPMUG093.LBR')
-                listing=guest.command('MOUNT /L');assert b'GAMES' in listing and b'GUIDES' in listing
-                guest.command('MOUNT GAMES');assert b'ADV' in guest.command('DIR J1:ADV.COM')
-                guest.command('MOUNT GUIDES');assert b'documentation only' in guest.command('LT J:README.TXT')
+                assert b'SIGMV001' in command('DIR SIGM:SIGMV001.LBR')
+                assert b'CPMUG093' in command('DIR CPMUG:CPMUG093.LBR')
+                listing=command('MOUNT /L');assert b'GAMES' in listing and b'GUIDES' in listing
+                command('MOUNT GAMES');assert b'ADV' in command('DIR J1:ADV.COM')
+                command('MOUNT GUIDES');assert b'documentation only' in command('LT J:README.TXT')
                 start=len(guest.remote)
                 for char in b'RBBS\r':guest.caller.sendall(bytes([char]));guest.collect(.04)
                 guest.wait(b'Enter your name:',remote=True,start=start)
@@ -71,7 +76,7 @@ def check(package, output):
                 else:assert (root/'SYSOP.DOC').stat().st_mode & 0o077==0
                 guest.stop()
             finally:guest.close()
-    result=dict(passed=True,host=host_identity(),duplicate_refused=True,archives_and_public_mounts=True,rbbs_41=True,
+    result=dict(passed=True,command_timeout=command_timeout,host=host_identity(),duplicate_refused=True,archives_and_public_mounts=True,rbbs_41=True,
                 private_credential_record=True,restart_preserves_credentials=True,clean_shutdown=True,
                 windows_host_probes=os.name=='nt')
     (output/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result),flush=True)
@@ -79,4 +84,5 @@ def check(package, output):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--package',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
-    a=p.parse_args();check(a.package.resolve(),a.output.resolve())
+    p.add_argument('--command-timeout',type=float,default=180)
+    a=p.parse_args();check(a.package.resolve(),a.output.resolve(),a.command_timeout)

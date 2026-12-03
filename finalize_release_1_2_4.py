@@ -15,9 +15,16 @@ def one(root, pattern):
     return paths[0]
 
 
-def finalize(inputs,output,commit,run):
+def finalize(inputs,output,commit,run,supplemental_run=None,comparison=None):
     output.mkdir(parents=True,exist_ok=False)
-    report=dict(version='v1.2.4',source_commit=commit,qualification_run=run,published=False,platforms={},docker={},administration={})
+    report=dict(version='v1.2.4',source_commit=commit,qualification_run=supplemental_run or run,original_native_run=run,published=False,platforms={},docker={},administration={})
+    if supplemental_run:
+        report['qualification_harness_commit']=__import__('subprocess').check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+        observations=json.loads(Path(comparison).read_text())
+        assert len(observations)==2 and all(row['passed'] for row in observations)
+        assert observations[0]['archive_sha256']==BASES['macos-arm64'][1]
+        report['macos_archive_baseline_comparison']=observations
+        report['scope']='Frozen application artifacts retained; macOS regression allowance corrected from measured published-baseline timing; remaining gates completed by supplemental run.'
     media=None
     for platform in BASES:
         folder=inputs/('v1.2.4-'+('macos-arm64' if platform=='common' else platform))
@@ -79,10 +86,15 @@ def finalize(inputs,output,commit,run):
     for name in ('USER-GUIDE','SYSOP-GUIDE'):
         (output/(name+'.DOC')).write_text(plain_manual((ROOT/'docs'/(name+'.md')).read_text(encoding='utf-8')),encoding='ascii')
     (output/'SHA256SUMS').write_text(''.join(sha(p)+'  '+p.name+'\n' for p in sorted(output.iterdir()) if p.is_file() and p.name!='SHA256SUMS'))
+    if supplemental_run:
+        shutil.copy2(ROOT/'check_release_1_2_4.py',output/'QUALIFY-1.2.4.py')
+        (output/'QUALIFICATION.md').write_text('Application source: '+commit+'\nOriginal native run: '+run+'\nSupplemental run: '+supplemental_run+'\nPublished 1.2.3 archive DIR: 68.283 seconds; frozen 1.2.4: 72.434 seconds.\nThe 45-second test allowance was too short on the hosted Mac. The bounded allowance is 180 seconds.\nNo application binaries, guest media or operator configuration were changed by this correction.\nTo repeat the current archive regression, set PYTHONPATH to the extracted package source/rcpm directory and run QUALIFY-1.2.4.py --package BOARD --output NEW_DIRECTORY.\n')
+        (output/'SHA256SUMS').write_text(''.join(sha(p)+'  '+p.name+'\n' for p in sorted(output.iterdir()) if p.is_file() and p.name!='SHA256SUMS'))
     print('Ready for publication review:',output,flush=True)
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--inputs',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--commit',required=True);p.add_argument('--run',required=True)
-    a=p.parse_args();finalize(a.inputs.resolve(),a.output.resolve(),a.commit,a.run)
+    p.add_argument('--supplemental-run');p.add_argument('--comparison',type=Path)
+    a=p.parse_args();finalize(a.inputs.resolve(),a.output.resolve(),a.commit,a.run,a.supplemental_run,a.comparison)
