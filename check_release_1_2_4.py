@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fresh-board regression beyond port selection, with the current RBBS format."""
 import argparse
+from release_host_identity import host_identity
 import hashlib
 import json
 import os
@@ -10,6 +11,7 @@ import shutil
 import socket
 import subprocess
 import tempfile
+import time
 
 
 def check(package, output):
@@ -37,7 +39,14 @@ def check(package, output):
                 selected=int((root/'state/listening-port').read_text().split()[1])
                 if os.name=='nt':guest.port=selected;guest.connect()
                 else:guest.connect(selected,timeout=60)
-                assert subprocess.run([str(launcher)],capture_output=True).returncode==1
+                duplicate=Guest(root,output/('duplicate-'+str(attempt)),selected) if os.name=='nt' else Guest(root,output/('duplicate-'+str(attempt)))
+                try:
+                    deadline=time.monotonic()+15
+                    while duplicate.process.poll() is None and time.monotonic()<deadline:duplicate.collect(.1)
+                    duplicate.collect(.2)
+                    assert duplicate.process.returncode==1
+                    assert b'already running' in duplicate.local,bytes(duplicate.local)
+                finally:duplicate.close()
                 assert b'SIGMV001' in guest.command('DIR SIGM:SIGMV001.LBR')
                 assert b'CPMUG093' in guest.command('DIR CPMUG:CPMUG093.LBR')
                 listing=guest.command('MOUNT /L');assert b'GAMES' in listing and b'GUIDES' in listing
@@ -62,7 +71,7 @@ def check(package, output):
                 else:assert (root/'SYSOP.DOC').stat().st_mode & 0o077==0
                 guest.stop()
             finally:guest.close()
-    result=dict(passed=True,duplicate_refused=True,archives_and_public_mounts=True,rbbs_41=True,
+    result=dict(passed=True,host=host_identity(),duplicate_refused=True,archives_and_public_mounts=True,rbbs_41=True,
                 private_credential_record=True,restart_preserves_credentials=True,clean_shutdown=True,
                 windows_host_probes=os.name=='nt')
     (output/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result),flush=True)

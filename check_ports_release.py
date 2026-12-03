@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Qualify native port selection using disposable copies of an exact package."""
 import argparse
+from release_host_identity import host_identity
 import contextlib
 import json
 import os
@@ -102,7 +103,7 @@ def check(package, output):
                     if (root/'state/tcpser.log').exists():shutil.copy2(root/'state/tcpser.log',output/(mode+'-'+scenario+'-tcpser.log'))
                     guest.close()
                     for blocker in blockers:blocker.close()
-    result=dict(passed=True,platform=os.name,python_listener_collision=True,results=results)
+    result=dict(passed=True,host=host_identity(),platform=os.name,python_listener_collision=True,results=results)
     (output/'result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result),flush=True)
 
 

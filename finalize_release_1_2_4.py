@@ -27,6 +27,7 @@ def finalize(inputs,output,commit,run):
             root=unpack(package,Path(temp),platform)
             receipt=json.loads((root/'metadata/RELEASE-1.2.4.json').read_text())
             assert receipt['source_commit']==commit and receipt['version']=='v1.2.4'
+            assert receipt.get('source_dirty') is False,'Release candidate was built from uncommitted source'
             assert receipt['base_archive_sha256']==BASES[platform][1]
             assert receipt['guest_media_and_drivers_unchanged']
             assert all(sha(root/n)==h for n,h in receipt['retained_media_sha256'].items())
@@ -38,34 +39,41 @@ def finalize(inputs,output,commit,run):
                 assert (root/'docs'/(name+'.DOC')).read_text(encoding='ascii')==plain_manual(source.read_text(encoding='utf-8'))
                 assert '1.2.4' in source.read_text(encoding='utf-8')
             assert not (root/'SYSOP.DOC').exists()
+            evidence_records={}
             if platform!='common':
                 for name in ('ports','transports','help','regression'):
                     evidence=json.loads(one(folder,name+'/result.json').read_text())
                     assert evidence['passed'],(platform,name)
+                    evidence_records[name]=evidence
                     if name=='ports':assert len(evidence['results'])==8
                     if name=='help':assert evidence['topics_opened']==120
                 assert all(sha(root/n)==h for n,h in receipt['native_sha256'].items())
         shutil.copy2(package,output/package.name)
-        report['platforms'][platform]=dict(sha256=sha(package),receipt=receipt)
+        report['platforms'][platform]=dict(sha256=sha(package),receipt=receipt,evidence=evidence_records)
         if platform!='common':
             addon=one(folder,'rcpm-admin-v0.1.1-'+platform+('.zip' if platform in ('macos-arm64','windows-x64') else '.tar.gz'))
             evidence_path=one(folder,'admin-checks.json') if platform.startswith('linux') else one(folder,'admin-checks/VALIDATION.json')
             assert json.loads(evidence_path.read_text())['passed'],(platform,'administration')
             shutil.copy2(addon,output/addon.name)
-            report['administration'][platform]=dict(version='0.1.1',compatible_rcpm='v1.2.4',sha256=sha(addon))
+            report['administration'][platform]=dict(version='0.1.1',compatible_rcpm='v1.2.4',sha256=sha(addon),evidence=json.loads(evidence_path.read_text()))
 
     arm=inputs/'v1.2.4-windows-arm64-evidence'
     for name in ('ports-arm64','transports-arm64'):
         assert json.loads(one(arm,name+'/result.json').read_text())['passed']
     assert json.loads(one(arm,'admin-arm64/VALIDATION.json').read_text())['passed']
-    report['windows_arm64']='x64 package qualified under emulation; not a native ARM64 build'
+    report['windows_arm64']=dict(execution='x64 emulation; not a native ARM64 build',
+        ports=json.loads(one(arm,'ports-arm64/result.json').read_text()),
+        transports=json.loads(one(arm,'transports-arm64/result.json').read_text()),
+        administration=json.loads(one(arm,'admin-arm64/VALIDATION.json').read_text()))
     for arch in ('arm64','x64'):
         folder=inputs/('v1.2.4-linux-'+arch)
+        docker_evidence={}
         for mode in ('direct','ip232'):
             evidence=json.loads(one(folder,'docker-'+mode+'/result.json').read_text())
             assert evidence['published_tcp_login'] and evidence['container_replacement_preserves_credentials']
+            docker_evidence[mode]=evidence
         image=one(folder,'rcpm-v1.2.4-docker-'+arch+'.tar.gz');shutil.copy2(image,output/image.name)
-        report['docker'][arch]=dict(sha256=sha(image),modes=['direct','ip232'])
+        report['docker'][arch]=dict(sha256=sha(image),modes=['direct','ip232'],evidence=docker_evidence)
     (output/'VALIDATION.json').write_text(json.dumps(report,indent=2)+'\n')
     shutil.copy2(ROOT/'docs/RELEASE-NOTES-1.2.4.md',output/'RELEASE-NOTES.md')
     for name in ('USER-GUIDE','SYSOP-GUIDE'):

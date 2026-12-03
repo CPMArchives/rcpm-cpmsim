@@ -31,6 +31,8 @@ def validate(addon, package):
         if name.startswith('/') or '..' in Path(name).parts or digest(addon / name) != checksum:
             raise ValueError('Add-on checksum mismatch: ' + name)
     base = json.loads((package / 'metadata/MANIFEST.json').read_text())
+    if receipt.get('compatible_rcpm') and base.get('version') != receipt['compatible_rcpm']:
+        raise ValueError('Incompatible standard package version')
     if base['platform'] != receipt['platform']:
         raise ValueError('Add-on and standard package architectures differ')
     for name, checksum in receipt['base_runtime_media_sha256'].items():

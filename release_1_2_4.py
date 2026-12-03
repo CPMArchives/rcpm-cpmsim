@@ -151,7 +151,9 @@ def build(platform, inputs, output, cygwin=None):
     assert not (root/'SYSOP.DOC').exists()
     assert all(sha(root/n)==h for n,h in retained.items()),'Guest media or drivers changed'
     commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
-    receipt=dict(version='v1.2.4',platform=platform,source_commit=commit,base_archive_sha256=sha(base),
+    receipt=dict(version='v1.2.4',platform=platform,source_commit=commit,
+                 source_dirty=bool(subprocess.check_output(['git','status','--porcelain','--untracked-files=no'],cwd=ROOT,text=True).strip()),
+                 base_archive_sha256=sha(base),
                  published=False,guest_media_and_drivers_unchanged=True,retained_media_sha256=retained,
                  native_sha256={p.relative_to(root).as_posix():sha(p) for p in (root/'runtime').glob('*') if p.is_file()} if platform!='common' else {},
                  manual_sources={n:sha(ROOT/'docs'/(n+'.md')) for n in ('USER-GUIDE','SYSOP-GUIDE')})

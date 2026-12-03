@@ -71,5 +71,25 @@ class AdministrationBoundary(HostingBoundary):
         self.assertEqual(packaging.files(self.base), before)
 
 
+class Administration124Boundary(HostingBoundary):
+    def setUp(self):
+        super().setUp()
+        manifest=self.base/'metadata/MANIFEST.json'
+        value=json.loads(manifest.read_text());value['version']='v1.2.4'
+        packaging.write_json(manifest,value)
+        archive=self.work/'standard-124.tar.gz'
+        with tarfile.open(archive,'w:gz') as stream:stream.add(self.base,arcname=self.base.name)
+        self.addon=build_admin_addon.build(archive,self.work/'admin-124-output')
+        receipt=json.loads((self.addon/'metadata/ADDON.json').read_text())
+        self.assertEqual((receipt['version'],receipt['compatible_rcpm']),('0.1.1','v1.2.4'))
+
+    def test_wrong_base_version_is_rejected(self):
+        manifest=self.base/'metadata/MANIFEST.json'
+        value=json.loads(manifest.read_text());value['version']='v1.2.2'
+        packaging.write_json(manifest,value)
+        with self.assertRaisesRegex(ValueError,'package version'):
+            installer.validate(self.addon,self.base)
+
+
 if __name__ == '__main__':
     unittest.main()

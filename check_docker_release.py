@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise a loaded Docker image through its published TCP port and persisted data."""
 import argparse
+from release_host_identity import host_identity
 import hashlib
 import json
 import re
@@ -63,7 +64,9 @@ def check(image, output, docker, mode='direct'):
                 finally:
                     guest.close()
                     subprocess.run([docker, 'rm', '-f', name], capture_output=True)
-            result = dict(image=image, mode=mode, published_tcp_login=True, caller_help=True, expanded_command_help=True, manuals_present=True,
+            result = dict(image=image, mode=mode, host=host_identity(),
+                          image_id=run('image','inspect','--format','{{.Id}}',image).decode().strip(),
+                          image_platform=run('image','inspect','--format','{{.Os}}/{{.Architecture}}',image).decode().strip(), published_tcp_login=True, caller_help=True, expanded_command_help=True, manuals_present=True,
                           rbbs_entry=True, orderly_shutdown=True,
                           container_replacement_preserves_credentials=True,
                           persistent_volume=True)
