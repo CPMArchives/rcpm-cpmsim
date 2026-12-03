@@ -1,8 +1,8 @@
 # HUMONGOUS RCP/M — Sysop's Guide
 
-*For RCP/M 1.2.3 • November 2026*
+*For RCP/M 1.2.4 • November 2026*
 
-This is the maintained edition of the manual. It describes the released system, not features still under development. Check the [release notes](RELEASE-NOTES-1.2.3.md) if your installation differs.
+This is the maintained edition of the manual. It describes the released system, not features still under development. Check the [release notes](RELEASE-NOTES-1.2.4.md) if your installation differs.
 
 ## Contents
 
@@ -55,7 +55,7 @@ You and the caller share this one machine. There is one caller at a time, alongs
 
 ## 2. Making the first call
 
-Obtain the complete package for your host from the [release page](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.3). Unpack it into a writable directory. On macOS run `Start-RCPM.command`, on Linux `Start-RCPM.sh`, and on Windows `Start-RCPM.cmd`. There is no setup wizard and no initial configuration is required. Docker users should follow the [Docker instructions](docker.md); the CP/M side is the same.
+Obtain the complete package for your host from the [release page](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.4). Unpack it into a writable directory. On macOS run `Start-RCPM.command`, on Linux `Start-RCPM.sh`, and on Windows `Start-RCPM.cmd`. There is no setup wizard and no initial configuration is required. Docker users should follow the [Docker instructions](docker.md); the CP/M side is the same.
 
 The first startup generates the private file SYSOP.DOC in the installation directory. This contains your initial board credentials. It is **not** the Sysop's Guide and should never be made available to callers.
 
@@ -77,8 +77,8 @@ The external RCPM.CONF is deliberately small and commented. Stop the machine bef
 | --- | --- | --- |
 | MODE | direct | Direct raw TCP; ip232 selects the bundled [tcpser](https://github.com/go4retro/tcpser) virtual modem |
 | ADDRESS | 127.0.0.1 | Listener IPv4 address |
-| PORT | 4000 | Starting caller port in either mode (next release) |
-| STRICT_PORT | NO | YES requires the exact port; omitted means NO (next release) |
+| PORT | 4000 | Starting caller port in either mode |
+| STRICT_PORT | NO | YES requires the exact port; omitted means NO |
 
 The launcher handles tcpser's internal endpoints automatically. Keep the distributed foreground terminal open while serving calls. If you use your own [tmux](https://github.com/tmux/tmux) wrapper, detaching is not shutting down. Docker uses its published port and persistent data volume; consult its guide before changing the container.
 
@@ -195,7 +195,7 @@ Don't give callers write access to A0: in an attempt to make a program work. Tha
 
 ## 10. Running RBBS
 
-The 1.2.3 board retains RBBS 4.1 Edit 02. Our [RBBS integration notes](rbbs41-test.md) describe the adaptations to this version. Fresh boards contain PERSONAL, GENERAL, CPM and TEST areas, with one SYSOP seed account. New callers can register and post without prior validation.
+The 1.2.4 board retains RBBS 4.1 Edit 02. Our [RBBS integration notes](rbbs41-test.md) describe the adaptations to this version. Fresh boards contain PERSONAL, GENERAL, CPM and TEST areas, with one SYSOP seed account. New callers can register and post without prior validation.
 
 ### Getting in as sysop
 
@@ -239,7 +239,7 @@ From private CP/M:
 
 [ZDE](https://www.dflund.se/~pi/cpm/files/ftp.mayn.de/pub/cpm/archive/zsystem/zde16/) uses WordStar keys: Ctrl-K S saves, Ctrl-K X saves and exits, Ctrl-K Q abandons changes. If an unchanged buffer prompts after a previous save, N exits without saving again. Keep the caller blanked throughout editing and saving. BYE displays WELCOME.TXT on the next call, not its .BAK file.
 
-The HELP topics are in I14:HELP. DIR HELP: lists them; HELP GAMES opens a particular topic. The released 1.2.2 collection uses short ASCII topics beginning with a semicolon line, with CRLF and Ctrl-Z termination. The 1.2.3 collection expands this to 120 linked and paginated help files, covering 63 installed command programs and 24 resident command entries. Its qualified links require the tested HELPC 1.5r viewer. `HELP COMMANDS` separates public and resident caller commands from `* SYSOP ONLY` utilities, resident commands and startup backends. `HELP GET` distinguishes the two private GET implementations; `HELP R` and `HELP RESET` distinguish disk reset from whole-machine reset. The labels document access; BYE policy and wheel restrictions enforce it. Maintain HELP privately, and put no passwords or installation-specific secrets in public topics.
+The HELP topics are in I14:HELP. DIR HELP: lists them; HELP GAMES opens a particular topic. The released 1.2.2 collection uses short ASCII topics beginning with a semicolon line, with CRLF and Ctrl-Z termination. The 1.2.4 collection expands this to 120 linked and paginated help files, covering 63 installed command programs and 24 resident command entries. Its qualified links require the tested HELPC 1.5r viewer. `HELP COMMANDS` separates public and resident caller commands from `* SYSOP ONLY` utilities, resident commands and startup backends. `HELP GET` distinguishes the two private GET implementations; `HELP R` and `HELP RESET` distinguish disk reset from whole-machine reset. The labels document access; BYE policy and wheel restrictions enforce it. Maintain HELP privately, and put no passwords or installation-specific secrets in public topics.
 
 ## 12. Transfers and incoming software
 
@@ -306,7 +306,7 @@ Automatic startup, scheduled backups, monitoring and other unattended hosting ar
 
 Don't unpack a new release over your board. Test it separately and follow its migration instructions. Preserve your accounts, messages, policy, credentials, uploads and custom software. Keep matching emulator and BYE driver versions together. Pulling a new Docker image doesn't automatically migrate an initialized volume.
 
-CPMNet is not part of 1.2.3; this guide describes local forums and mail only. Preserve the original component and archive notices when redistributing material. See the [distribution review](distribution-review.md).
+CPMNet is not part of 1.2.4; this guide describes local forums and mail only. Preserve the original component and archive notices when redistributing material. See the [distribution review](distribution-review.md).
 
 ## Further reading
 
@@ -673,7 +673,7 @@ Save reports a staging file already exists:
 The optional host --caller-allow/deny/list helper is for stopped-image
 maintenance. Normal live administration uses AUTH inside CP/M.
 
-Next release (tentatively 1.2.4): PORT scans upward on address-in-use only,
+In 1.2.4: PORT scans upward on address-in-use only,
 at most 100 ports and no higher than 65535. Startup and --status report the
 actual port. Configuration is never rewritten. Docker defaults to strict
 selection to preserve host mappings. See automatic-port-selection.md.

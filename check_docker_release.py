@@ -36,7 +36,7 @@ def check(image, output, docker, mode='direct'):
                     guest.connect(14000, kick=mode == 'direct', timeout=60 if mode == 'ip232' else 25)
                     for manual in ('USER-GUIDE.DOC', 'SYSOP-GUIDE.DOC'):
                         data = run('exec', name, 'cat', '/opt/rcpm-seed/docs/'+manual)
-                        assert b'1.2.3' in data and len(data)>10000, manual
+                        assert b'1.2.4' in data and len(data)>10000, manual
                     assert b'CHAT -' in guest.remote
                     assert b'HELP' in re.sub(rb'\x1b\[[0-9;]*m', b'', guest.command('DIR')).upper()
                     chat_title = (Path(__file__).resolve().parent / 'guest/help/CHAT.HLP').read_text(encoding='ascii').splitlines()[1].encode('ascii')

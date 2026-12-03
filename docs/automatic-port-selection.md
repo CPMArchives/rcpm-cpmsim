@@ -1,7 +1,7 @@
-# Automatic caller port selection (next release)
+# Automatic caller port selection — 1.2.4
 
-This development change targets the next release, tentatively **1.2.4**. The
-latest recorded release tag is v1.2.3. No existing release, image tag, download
+This behavior is included in the **1.2.4 release candidate**. The
+previous stable release is v1.2.3. No existing release, image tag, download
 or operator configuration is changed by this branch.
 
 `PORT` is the starting caller port in both direct and bundled tcpser/IP232

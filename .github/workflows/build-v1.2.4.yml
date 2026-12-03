@@ -1,0 +1,111 @@
+name: Qualify 1.2.4 release candidates
+on:
+  push:
+    branches: [feature/automatic-ports-and-cleanup]
+    paths-ignore: ['website/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-arm64
+            runner: macos-15
+          - platform: linux-x64
+            runner: ubuntu-22.04
+            docker_arch: x64
+          - platform: linux-arm64
+            runner: ubuntu-22.04-arm
+            docker_arch: arm64
+          - platform: windows-x64
+            runner: windows-2022
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RCPM_PLATFORM: ${{ matrix.platform }}
+      DOCKER_ARCH: ${{ matrix.docker_arch }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Install Windows build-only compilers
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://cygwin.com/setup-x86_64.exe -OutFile "$env:RUNNER_TEMP/setup.exe"
+          $p = Start-Process "$env:RUNNER_TEMP/setup.exe" -Wait -PassThru -ArgumentList '-q -n -N -d -R C:\cygwin64 -l C:\cygwin-cache -s https://mirrors.kernel.org/sourceware/cygwin/ -P gcc-core,make,mingw64-x86_64-gcc-core,mingw64-x86_64-binutils'
+          if ($p.ExitCode -ne 0) { throw "Cygwin setup failed: $($p.ExitCode)" }
+      - name: Build exact 1.2.4 candidate
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then
+            python release_1_2_4.py --platform "$RCPM_PLATFORM" --output out/package --cygwin C:/cygwin64
+          else
+            python3 release_1_2_4.py --platform "$RCPM_PLATFORM" --output out/package
+          fi
+      - name: Qualify port policy, live caller and runtime status
+        shell: bash
+        run: |
+          PYTHON=python3; [ "$RUNNER_OS" != Windows ] || PYTHON=python
+          PACKAGE=$("$PYTHON" -c 'import json;print(json.load(open("out/package/BUILT.json"))["package"])')
+          "$PYTHON" check_ports_release.py --package "$PACKAGE" --output out/ports
+          "$PYTHON" check_bundled_modem_launcher.py --package "$PACKAGE" --output out/transports
+          "$PYTHON" check_help_release.py --package "$PACKAGE" --output out/help
+      - name: Unit and hosting checks
+        if: runner.os != 'Windows'
+        run: python3 -m unittest test_port_selection test_port_status test_modem_device test_native_service test_native_monitor test_hosting_split test_caller_help check_shared_launcher
+      - name: Build common payload
+        if: matrix.platform == 'macos-arm64'
+        run: python3 release_1_2_4.py --platform common --output out/common
+      - name: Qualify Docker and freeze images
+        if: matrix.docker_arch != ''
+        shell: bash
+        run: |
+          PACKAGE=$(python3 -c 'import json,pathlib;print(pathlib.Path(json.load(open("out/package/BUILT.json"))["package"]).relative_to(pathlib.Path.cwd()))')
+          IMAGE="cpmarchives/rcpm:1.2.4-$DOCKER_ARCH-candidate"
+          docker build --build-arg "PACKAGE=$PACKAGE" -t "$IMAGE" -f packaging/docker/Dockerfile .
+          python3 check_docker_release.py "$IMAGE" --mode direct --output out/docker-direct
+          python3 check_docker_release.py "$IMAGE" --mode ip232 --output out/docker-ip232
+          docker save "$IMAGE" | gzip > "out/rcpm-v1.2.4-docker-$DOCKER_ARCH.tar.gz"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: v1.2.4-${{ matrix.platform }}
+          compression-level: 0
+          path: |
+            out/package/*.zip
+            out/package/*.tar.gz
+            out/package/BUILT.json
+            out/package/native/**/*.log
+            out/common/*.zip
+            out/common/BUILT.json
+            out/ports/*
+            out/transports/*
+            out/help/*
+            out/rcpm-v1.2.4-docker-*.tar.gz
+            out/docker-*/*.json
+  windows-arm64:
+    needs: native
+    runs-on: windows-11-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: v1.2.4-windows-x64
+          path: input
+      - name: Qualify x64 package under ARM64 emulation
+        shell: pwsh
+        run: |
+          python -c "from pathlib import Path; from check_windows_release import unpack; unpack(next(Path('input').rglob('rcpm-v1.2.4-windows-x64.zip')),Path('unpacked'))"
+          python check_ports_release.py --package unpacked/RCPM-windows-x64 --output ports-arm64
+          python check_bundled_modem_launcher.py --package unpacked/RCPM-windows-x64 --output transports-arm64
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: v1.2.4-windows-arm64-evidence
+          path: |
+            ports-arm64/*
+            transports-arm64/*

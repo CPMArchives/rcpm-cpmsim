@@ -108,7 +108,7 @@ Running this package does not require them. Builders supply their original
 pinned toolchain disk separately; see source/BUILDING.DOC and
 metadata/DEVELOPMENT-MEDIA.json. The DRI files remain on disks/library/offline/BUILD.dsk.
 
-NEXT RELEASE (tentatively 1.2.4)
+PORT SELECTION IN 1.2.4
 
 PORT is the starting port. STRICT_PORT=NO (also when omitted) tries up to
 100 ports upward on address-in-use only, stopping at 65535. YES requires

@@ -1,8 +1,8 @@
 # HUMONGOUS RCP/M — User's Guide
 
-*For RCP/M 1.2.3 • November 2026*
+*For RCP/M 1.2.4 • November 2026*
 
-This is the maintained edition of the manual. It describes the released system, not facilities still under development. Individual sysops may provide different software collections, forums and access permissions. See the [release notes](RELEASE-NOTES-1.2.3.md) if your system differs.
+This is the maintained edition of the manual. It describes the released system, not facilities still under development. Individual sysops may provide different software collections, forums and access permissions. See the [release notes](RELEASE-NOTES-1.2.4.md) if your system differs.
 
 ## Contents
 
@@ -403,7 +403,7 @@ WORK is cleared at call boundaries. Saved RBBS messages and your board account r
 
 ## 18. Command reference
 
-For the 1.2.3 online reference, enter `HELP COMMANDS`. Its menus separate public disk programs, resident caller commands and sysop tools. An asterisk (`*`) means **SYSOP ONLY**. Reading a sysop help page does not grant execution permission. Use `^` to return to the parent menu and `.` to return to the root of the current help session.
+For the 1.2.4 online reference, enter `HELP COMMANDS`. Its menus separate public disk programs, resident caller commands and sysop tools. An asterisk (`*`) means **SYSOP ONLY**. Reading a sysop help page does not grant execution permission. Use `^` to return to the parent menu and `.` to return to the root of the current help session.
 
 The following is the standard public transient command set. Sysops may add or restrict programs, and some commands have additional options documented in HELP or their original instructions.
 

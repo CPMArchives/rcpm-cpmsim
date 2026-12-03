@@ -10,23 +10,34 @@ REPO = Path(__file__).resolve().parent.parent
 def resource(toolchain, output):
     target = output / 'application-resource.o'
     subprocess.run([str(toolchain / 'bin/x86_64-w64-mingw32-windres'),
-                    '-I', str(REPO / 'windows'), str(REPO / 'windows/application.rc'),
-                    '-o', str(target)], check=True)
+                    '-I', (REPO / 'windows').as_posix(), (REPO / 'windows/application.rc').as_posix(),
+                    '-o', target.as_posix()], check=True)
     return target
 
 
 def audit(toolchain, path, allowed):
-    headers = subprocess.check_output([str(toolchain / 'bin/llvm-readobj'),
-                '--file-headers', '--coff-imports', '--coff-resources', str(path)], text=True)
-    if 'IMAGE_FILE_MACHINE_AMD64' not in headers:
-        raise ValueError('Expected Windows x64 PE: ' + str(path))
-    imports = re.findall(r'^\s*Name: ([\w.-]+\.dll)\s*$', headers, re.M | re.I)
+    readobj = toolchain / 'bin/llvm-readobj'
+    if readobj.exists() or readobj.with_suffix('.exe').exists():
+        headers = subprocess.check_output([str(readobj),
+                    '--file-headers', '--coff-imports', '--coff-resources', str(path)], text=True)
+        if 'IMAGE_FILE_MACHINE_AMD64' not in headers:
+            raise ValueError('Expected Windows x64 PE: ' + str(path))
+        imports = re.findall(r'^\s*Name: ([\w.-]+\.dll)\s*$', headers, re.M | re.I)
+        manifest = 'Type: MANIFEST' in headers or 'Type: 24' in headers
+    else:
+        headers = subprocess.check_output([str(toolchain / 'bin/x86_64-w64-mingw32-objdump'),
+                                            '-f', '-p', str(path)], text=True)
+        if 'pei-x86-64' not in headers:
+            raise ValueError('Expected Windows x64 PE: ' + str(path))
+        imports = re.findall(r'DLL Name: ([\w.-]+\.dll)',headers,re.I)
+        data = path.read_bytes()
+        manifest = b'<assembly ' in data and b'requestedExecutionLevel' in data
     if not imports:
         raise ValueError('PE import audit returned no dependencies: ' + str(path))
     for name in imports:
         if name.lower() not in allowed and not name.lower().startswith('api-ms-win-crt-'):
             raise ValueError('Unexpected dependency: ' + name)
-    if 'Type: MANIFEST' not in headers and 'Type: 24' not in headers:
+    if not manifest:
         raise ValueError('Missing application manifest: ' + str(path))
     return dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(), imports=imports)
 
