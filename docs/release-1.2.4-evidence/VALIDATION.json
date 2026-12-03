@@ -1,0 +1,1063 @@
+{
+  "version": "v1.2.4",
+  "source_commit": "d69654e1d6cf54c286d0d75f0d8346588a15e6e0",
+  "qualification_run": "47123620391",
+  "original_native_run": "47115309973",
+  "published": false,
+  "platforms": {
+    "common": {
+      "sha256": "74c7ddd3eae6dc55cd22597c5d69fb15e00dfde298363b1a5e09240be932201d",
+      "receipt": {
+        "version": "v1.2.4",
+        "platform": "common",
+        "source_commit": "d69654e1d6cf54c286d0d75f0d8346588a15e6e0",
+        "source_dirty": false,
+        "base_archive_sha256": "41e808b87ef4dbd8fd24c7f38cf0d40a6983e53dd325a5bfe92d035fa93964b9",
+        "published": false,
+        "guest_media_and_drivers_unchanged": true,
+        "retained_media_sha256": {
+          "disks/drivei.dsk": "1f8dd3384e44b77e0cca8501e2e83483a6cfe6d229367958345d15f9c17844b6",
+          "disks/drivea.dsk": "34342e7c064edc85ba037165c20c73f6f47b3278d767a06ad344fdf60d6d4683",
+          "disks/drivep.dsk": "7b0b073bff6e19b9f61063c0e55bafa584547ea9d6c07950daa6fbd47a916422",
+          "disks/library/GUIDES.dsk": "a48469f4485b26a6c227288c27b23bb7e4659adf4ea2e12fe6e2218f9b75bbbd",
+          "disks/library/GAMES.dsk": "d9bb0b2a93946e34394f14d7b5a0614125018f06f998bd5e52661a0add652acc",
+          "disks/library/offline/BUILD.dsk": "ed1685147ef5ff632e731b1548c5c2e7a54eef5303ad78ef1ba3f14d4603a80c",
+          "disks/library/offline/README.txt": "0caab6fea4b7ee59c5a5c87cfcfc1ed92f84aec883695f14449648837f295b00",
+          "drivers/direct/BYEDRIV.COM": "68a4adb330f6490db2bdc2992ac8a7b899c80924928ea5c434e44d66a3f7b715",
+          "drivers/ip232/BYEDRIV.COM": "10faa716c688621ebd4024a4388babc3cfecf33c857a38b85a8878ba7d472b57"
+        },
+        "native_sha256": {},
+        "manual_sources": {
+          "USER-GUIDE": "d545d669c86e0c76bae7ff2d7dc06c8c86bc05d8a3b76eb327bc85e7230802c8",
+          "SYSOP-GUIDE": "700f199247b61e866798caa16b85ea6bd4c4df1434b76561bef5c10e1d3f2a3c"
+        }
+      },
+      "evidence": {}
+    },
+    "macos-arm64": {
+      "sha256": "9348be0f8ce327549e3d58d044ced1986986143ecaeb1efd356f6918d810b5e1",
+      "receipt": {
+        "version": "v1.2.4",
+        "platform": "macos-arm64",
+        "source_commit": "d69654e1d6cf54c286d0d75f0d8346588a15e6e0",
+        "source_dirty": false,
+        "base_archive_sha256": "c13063d6d5d9c674b82cdb5e3d8bccf274b81caedde2012acdb995fb2abc74fe",
+        "published": false,
+        "guest_media_and_drivers_unchanged": true,
+        "retained_media_sha256": {
+          "disks/drivei.dsk": "1f8dd3384e44b77e0cca8501e2e83483a6cfe6d229367958345d15f9c17844b6",
+          "disks/drivea.dsk": "34342e7c064edc85ba037165c20c73f6f47b3278d767a06ad344fdf60d6d4683",
+          "disks/drivep.dsk": "7b0b073bff6e19b9f61063c0e55bafa584547ea9d6c07950daa6fbd47a916422",
+          "disks/library/GUIDES.dsk": "a48469f4485b26a6c227288c27b23bb7e4659adf4ea2e12fe6e2218f9b75bbbd",
+          "disks/library/GAMES.dsk": "d9bb0b2a93946e34394f14d7b5a0614125018f06f998bd5e52661a0add652acc",
+          "disks/library/offline/BUILD.dsk": "ed1685147ef5ff632e731b1548c5c2e7a54eef5303ad78ef1ba3f14d4603a80c",
+          "disks/library/offline/README.txt": "0caab6fea4b7ee59c5a5c87cfcfc1ed92f84aec883695f14449648837f295b00",
+          "drivers/direct/BYEDRIV.COM": "68a4adb330f6490db2bdc2992ac8a7b899c80924928ea5c434e44d66a3f7b715",
+          "drivers/ip232/BYEDRIV.COM": "10faa716c688621ebd4024a4388babc3cfecf33c857a38b85a8878ba7d472b57"
+        },
+        "native_sha256": {
+          "runtime/cpmchattr": "bfd9e5d09486761d45cc989260a77aa06da0518fdf51b6490aee9bb9d5b9da4e",
+          "runtime/mkfs.cpm": "c0c50ca052e04b76fa8ca7b63f848b5c14b5ccb10d4cf121a08a14f6d2bac5c9",
+          "runtime/tcpser": "ae50738b2e6408116bc764c4c0f7052bcc13417862177a4112c73d084c7b0c7a",
+          "runtime/cpmrm": "ddfc094160936b7699838154a76ae2553de160163f6e5cb104f7f193c064a581",
+          "runtime/cpmcp": "24ca121605fefc0bf70ae98636b424f17f3a93163add3e116e6d478d01c6fc2b",
+          "runtime/cpmls": "df7db20b8762a60dff4fed217bf486886d8a72221887f26fbc801a66e9e7437e",
+          "runtime/diskdefs": "154dc3267cce4fac8aec7ff6245b4f62ad5b17972db29ac5075cfed5d4c4c2c7",
+          "runtime/cpmsim.features.json": "bf25b0141b9266a566027dfb4cef6f29d7677c47c23e7d892a724b3468ba0412",
+          "runtime/cpmsim": "596fde7f4245872ae14660a654ca07d6086571f9a5311634879f0f85272b99b9",
+          "runtime/rcpm": "2fc872804d797a286f5665b05a205934e9cbcd46845c2c01d0d1e379882b443c"
+        },
+        "manual_sources": {
+          "USER-GUIDE": "d545d669c86e0c76bae7ff2d7dc06c8c86bc05d8a3b76eb327bc85e7230802c8",
+          "SYSOP-GUIDE": "700f199247b61e866798caa16b85ea6bd4c4df1434b76561bef5c10e1d3f2a3c"
+        }
+      },
+      "evidence": {
+        "ports": {
+          "passed": true,
+          "host": {
+            "system": "Darwin",
+            "machine": "arm64",
+            "version": "Darwin Kernel Version 24.6.0: Sun Oct 11 23:44:11 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_ARM64_VMAPPLE"
+          },
+          "platform": "posix",
+          "python_listener_collision": true,
+          "results": [
+            {
+              "mode": "direct",
+              "scenario": "free",
+              "passed": true,
+              "requested_port": 49207,
+              "actual_port": 49207,
+              "caller": true,
+              "status": true,
+              "clean_stop": true
+            },
+            {
+              "mode": "direct",
+              "scenario": "collisions",
+              "passed": true,
+              "requested_port": 49211,
+              "actual_port": 49214,
+              "caller": true,
+              "status": true,
+              "clean_stop": true
+            },
+            {
+              "mode": "direct",
+              "scenario": "strict",
+              "passed": true,
+              "aborted": true
+            },
+            {
+              "mode": "direct",
+              "scenario": "exhausted",
+              "passed": true,
+              "aborted": true
+            },
+            {
+              "mode": "ip232",
+              "scenario": "free",
+              "passed": true,
+              "requested_port": 49219,
+              "actual_port": 49219,
+              "caller": true,
+              "status": true,
+              "clean_stop": true
+            },
+            {
+              "mode": "ip232",
+              "scenario": "collisions",
+              "passed": true,
+              "requested_port": 49324,
+              "actual_port": 49327,
+              "caller": true,
+              "status": true,
+              "clean_stop": true
+            },
+            {
+              "mode": "ip232",
+              "scenario": "strict",
+              "passed": true,
+              "aborted": true
+            },
+            {
+              "mode": "ip232",
+              "scenario": "exhausted",
+              "passed": true,
+              "aborted": true
+            }
+          ]
+        },
+        "transports": {
+          "passed": true,
+          "results": [
+            {
+              "mode": "direct",
+              "passed": true,
+              "HELP": true,
+              "reconnect": true,
+              "clean_shutdown": true,
+              "caller_port_released": true
+            },
+            {
+              "mode": "ip232",
+              "passed": true,
+              "HELP": true,
+              "reconnect": true,
+              "clean_shutdown": true,
+              "caller_port_released": true
+            }
+          ],
+          "launcher_sha256": "2fc872804d797a286f5665b05a205934e9cbcd46845c2c01d0d1e379882b443c"
+        },
+        "help": {
+          "passed": true,
+          "viewer_15r": true,
+          "topics_opened": 120,
+          "qualified_nested_links": true,
+          "parent_and_root": true,
+          "caller_restrictions": true,
+          "ordinary_echo": true
+        },
+        "regression": {
+          "passed": true,
+          "command_timeout": 180.0,
+          "host": {
+            "system": "Darwin",
+            "machine": "arm64",
+            "version": "Darwin Kernel Version 24.6.0: Sun Oct 11 23:44:11 PDT 2026; root:xnu-11417.140.69.713.47~2/RELEASE_ARM64_VMAPPLE"
+          },
+          "duplicate_refused": true,
+          "archives_and_public_mounts": true,
+          "rbbs_41": true,
+          "private_credential_record": true,
+          "restart_preserves_credentials": true,
+          "clean_shutdown": true,
+          "windows_host_probes": false
+        }
+      }
+    },
+    "linux-arm64": {
+      "sha256": "57ec006deb63f03815c0215db059c6b322b156c1354e1da83da2c543f69dae36",
+      "receipt": {
+        "version": "v1.2.4",
+        "platform": "linux-arm64",
+        "source_commit": "d69654e1d6cf54c286d0d75f0d8346588a15e6e0",
+        "source_dirty": false,
+        "base_archive_sha256": "371de792d30ccd0ee268b93fe447634c63c8adc57fa8c56a93c378edf3e46b88",
+        "published": false,
+        "guest_media_and_drivers_unchanged": true,
+        "retained_media_sha256": {
+          "drivers/direct/BYEDRIV.COM": "68a4adb330f6490db2bdc2992ac8a7b899c80924928ea5c434e44d66a3f7b715",
+          "drivers/ip232/BYEDRIV.COM": "10faa716c688621ebd4024a4388babc3cfecf33c857a38b85a8878ba7d472b57",
+          "disks/drivea.dsk": "34342e7c064edc85ba037165c20c73f6f47b3278d767a06ad344fdf60d6d4683",
+          "disks/drivep.dsk": "7b0b073bff6e19b9f61063c0e55bafa584547ea9d6c07950daa6fbd47a916422",
+          "disks/drivei.dsk": "1f8dd3384e44b77e0cca8501e2e83483a6cfe6d229367958345d15f9c17844b6",
+          "disks/library/GAMES.dsk": "d9bb0b2a93946e34394f14d7b5a0614125018f06f998bd5e52661a0add652acc",
+          "disks/library/GUIDES.dsk": "a48469f4485b26a6c227288c27b23bb7e4659adf4ea2e12fe6e2218f9b75bbbd",
+          "disks/library/offline/BUILD.dsk": "ed1685147ef5ff632e731b1548c5c2e7a54eef5303ad78ef1ba3f14d4603a80c",
+          "disks/library/offline/README.txt": "0caab6fea4b7ee59c5a5c87cfcfc1ed92f84aec883695f14449648837f295b00"
+        },
+        "native_sha256": {
+          "runtime/cpmchattr": "36a9f516df047e5b2589d55ca404befd7dfd5d07e289e64a012d04b8d2b3dd23",
+          "runtime/cpmsim.features.json": "5be855b2644c5217999433ff34a315a0491452c896c39f6aea95eb2bf4fa549b",
+          "runtime/cpmsim": "52652cabc8fce53a8c6188f25f18eb3818129f078ee50c54b3d0ec279377a0ce",
+          "runtime/tcpser": "1e6a67c65395303d4802e25e6278aa79b65dc0d072c682c6adc401eb737d2f67",
+          "runtime/cpmls": "417deb7b2cf2f30cb10ed1aa89ef6eeccfd1b1b85055b49f0e53edcc37fc7a31",
+          "runtime/rcpm": "e3ca9bab1d7c28e5d815b61421a3569d6708bb74857fe59263db6579d2f38410",
+          "runtime/cpmrm": "0d7c14fe5a12240146f8cf66e44b8ce8874dcea4f28168c852c875ac1000587f",
+          "runtime/cpmcp": "86a43b6a8f7a94e6eb83e956087c05a0e12175547c920b97e857b3b03e740a6e",
+          "runtime/mkfs.cpm": "c63672b4bb5482b0f6cea51bfd6ddf5660968b6abfacf6c90b1b4fcf7f231faf",
+          "runtime/diskdefs": "154dc3267cce4fac8aec7ff6245b4f62ad5b17972db29ac5075cfed5d4c4c2c7"
+        },
+        "manual_sources": {
+          "USER-GUIDE": "d545d669c86e0c76bae7ff2d7dc06c8c86bc05d8a3b76eb327bc85e7230802c8",
+          "SYSOP-GUIDE": "700f199247b61e866798caa16b85ea6bd4c4df1434b76561bef5c10e1d3f2a3c"
+        }
+      },
+      "evidence": {
+        "ports": {
+          "passed": true,
+          "host": {
+            "system": "Linux",
+            "machine": "aarch64",
+            "version": "#82~22.04.1-Ubuntu SMP Tue Oct 27 22:29:40 UTC 2026"
+          },
+          "platform": "posix",
+          "python_listener_collision": true,
+          "results": [
+            {
+              "mode": "direct",
+              "scenario": "free",
+              "passed": true,
+              "requested_port": 37735,
+              "actual_port": 37735,
+              "caller": true,
+              "status": true,
+              "clean_stop": true
+            },
+            {
+              "mode": "direct",
+              "scenario": "collisions",
+              "passed": true,
+              "requested_port": 60723,
+              "actual_port": 60726,
+              "caller": true,
+              "status": true,
+              "clean_stop": true
+            },
+            {
+              "mode": "direct",
+              "scenario": "strict",
+              "passed": true,
+              "aborted": true
+            },
+            {
+              "mode": "direct",
+              "scenario": "exhausted",
+              "passed": true,
+              "aborted": true
+            },
+            {
+              "mode": "ip232",
+              "scenario": "free",
+              "passed": true,
+              "requested_port": 56373,
+              "actual_port": 56373,
+              "caller": true,
+              "status": true,
+              "clean_stop": true
+            },
+            {
+              "mode": "ip232",
+              "scenario": "collisions",
+              "passed": true,
+              "requested_port": 33297,
+              "actual_port": 33300,
+              "caller": true,
+              "status": true,
+              "clean_stop": true
+            },
+            {
+              "mode": "ip232",
+              "scenario": "strict",
+              "passed": true,
+              "aborted": true
+            },
+            {
+              "mode": "ip232",
+              "scenario": "exhausted",
+              "passed": true,
+              "aborted": true
+            }
+          ]
+        },
+        "transports": {
+          "passed": true,
+          "results": [
+            {
+              "mode": "direct",
+              "passed": true,
+              "HELP": true,
+              "reconnect": true,
+              "clean_shutdown": true,
+              "caller_port_released": true
+            },
+            {
+              "mode": "ip232",
+              "passed": true,
+              "HELP": true,
+              "reconnect": true,
+              "clean_shutdown": true,
+              "caller_port_released": true
+            }
+          ],
+          "launcher_sha256": "e3ca9bab1d7c28e5d815b61421a3569d6708bb74857fe59263db6579d2f38410"
+        },
+        "help": {
+          "passed": true,
+          "viewer_15r": true,
+          "topics_opened": 120,
+          "qualified_nested_links": true,
+          "parent_and_root": true,
+          "caller_restrictions": true,
+          "ordinary_echo": true
+        },
+        "regression": {
+          "passed": true,
+          "host": {
+            "system": "Linux",
+            "machine": "aarch64",
+            "version": "#82~22.04.1-Ubuntu SMP Tue Oct 27 22:29:40 UTC 2026"
+          },
+          "duplicate_refused": true,
+          "archives_and_public_mounts": true,
+          "rbbs_41": true,
+          "private_credential_record": true,
+          "restart_preserves_credentials": true,
+          "clean_shutdown": true,
+          "windows_host_probes": false
+        }
+      }
+    },
+    "linux-x64": {
+      "sha256": "9d2d97ae5e814c81bcd4da4294c993999454662a25c6c9f917bb55122fbd2ab9",
+      "receipt": {
+        "version": "v1.2.4",
+        "platform": "linux-x64",
+        "source_commit": "d69654e1d6cf54c286d0d75f0d8346588a15e6e0",
+        "source_dirty": false,
+        "base_archive_sha256": "2b05e63c14304ac108411b4ff745d01b2b1012d6dec50e41fe6435b41b81f4e2",
+        "published": false,
+        "guest_media_and_drivers_unchanged": true,
+        "retained_media_sha256": {
+          "disks/drivei.dsk": "1f8dd3384e44b77e0cca8501e2e83483a6cfe6d229367958345d15f9c17844b6",
+          "disks/drivep.dsk": "7b0b073bff6e19b9f61063c0e55bafa584547ea9d6c07950daa6fbd47a916422",
+          "disks/drivea.dsk": "34342e7c064edc85ba037165c20c73f6f47b3278d767a06ad344fdf60d6d4683",
+          "disks/library/GAMES.dsk": "d9bb0b2a93946e34394f14d7b5a0614125018f06f998bd5e52661a0add652acc",
+          "disks/library/GUIDES.dsk": "a48469f4485b26a6c227288c27b23bb7e4659adf4ea2e12fe6e2218f9b75bbbd",
+          "disks/library/offline/README.txt": "0caab6fea4b7ee59c5a5c87cfcfc1ed92f84aec883695f14449648837f295b00",
+          "disks/library/offline/BUILD.dsk": "ed1685147ef5ff632e731b1548c5c2e7a54eef5303ad78ef1ba3f14d4603a80c",
+          "drivers/direct/BYEDRIV.COM": "68a4adb330f6490db2bdc2992ac8a7b899c80924928ea5c434e44d66a3f7b715",
+          "drivers/ip232/BYEDRIV.COM": "10faa716c688621ebd4024a4388babc3cfecf33c857a38b85a8878ba7d472b57"
+        },
+        "native_sha256": {
+          "runtime/rcpm": "2948021f0b8a44cc077ea2708bb7007fb8c2e87e9749853ed672ecff0d01d29c",
+          "runtime/cpmsim": "1e84d1a1846390b34ff634ba550fb877775371acb6de72ad76c1ed2b3a435831",
+          "runtime/cpmcp": "633efa567f21071695a7982aae6aefa9ce61765ebe1e8f3c850f76dda7382fca",
+          "runtime/cpmsim.features.json": "ef02e15586a3b39a4779ce35466d18f3749de6e03921a01f9d4faa500f81b035",
+          "runtime/mkfs.cpm": "06c5648a3308a71634ea101812fddae4f8997e22db58c8deb2edb248f061caa1",
+          "runtime/tcpser": "d40ea7531d113b2a4528b2175bbea8ae45263f7d4869baaae6f8626c17a17205",
+          "runtime/diskdefs": "154dc3267cce4fac8aec7ff6245b4f62ad5b17972db29ac5075cfed5d4c4c2c7",
+          "runtime/cpmchattr": "1f5b50ead80d4c6ea4ee57bd7aa20a1b37bc104230a07f77c15f41f01a2f5d12",
+          "runtime/cpmrm": "11f385f42d4d799f6a9743ba2895d69f4b7cec0f17ee59573e581b6b67271c26",
+          "runtime/cpmls": "1b234a838dd7d9721b263b2978c237dced0817826eaaa067d224f960d4339862"
+        },
+        "manual_sources": {
+          "USER-GUIDE": "d545d669c86e0c76bae7ff2d7dc06c8c86bc05d8a3b76eb327bc85e7230802c8",
+          "SYSOP-GUIDE": "700f199247b61e866798caa16b85ea6bd4c4df1434b76561bef5c10e1d3f2a3c"
+        }
+      },
+      "evidence": {
+        "ports": {
+          "passed": true,
+          "host": {
+            "system": "Linux",
+            "machine": "x86_64",
+            "version": "#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026"
+          },
+          "platform": "posix",
+          "python_listener_collision": true,
+          "results": [
+            {
+              "mode": "direct",
+              "scenario": "free",
+              "passed": true,
+              "requested_port": 46405,
+              "actual_port": 46405,
+              "caller": true,
+              "status": true,
+              "clean_stop": true
+            },
+            {
+              "mode": "direct",
+              "scenario": "collisions",
+              "passed": true,
+              "requested_port": 60457,
+              "actual_port": 60460,
+              "caller": true,
+              "status": true,
+              "clean_stop": true
+            },
+            {
+              "mode": "direct",
+              "scenario": "strict",
+              "passed": true,
+              "aborted": true
+            },
+            {
+              "mode": "direct",
+              "scenario": "exhausted",
+              "passed": true,
+              "aborted": true
+            },
+            {
+              "mode": "ip232",
+              "scenario": "free",
+              "passed": true,
+              "requested_port": 60983,
+              "actual_port": 60983,
+              "caller": true,
+              "status": true,
+              "clean_stop": true
+            },
+            {
+              "mode": "ip232",
+              "scenario": "collisions",
+              "passed": true,
+              "requested_port": 51107,
+              "actual_port": 51110,
+              "caller": true,
+              "status": true,
+              "clean_stop": true
+            },
+            {
+              "mode": "ip232",
+              "scenario": "strict",
+              "passed": true,
+              "aborted": true
+            },
+            {
+              "mode": "ip232",
+              "scenario": "exhausted",
+              "passed": true,
+              "aborted": true
+            }
+          ]
+        },
+        "transports": {
+          "passed": true,
+          "results": [
+            {
+              "mode": "direct",
+              "passed": true,
+              "HELP": true,
+              "reconnect": true,
+              "clean_shutdown": true,
+              "caller_port_released": true
+            },
+            {
+              "mode": "ip232",
+              "passed": true,
+              "HELP": true,
+              "reconnect": true,
+              "clean_shutdown": true,
+              "caller_port_released": true
+            }
+          ],
+          "launcher_sha256": "2948021f0b8a44cc077ea2708bb7007fb8c2e87e9749853ed672ecff0d01d29c"
+        },
+        "help": {
+          "passed": true,
+          "viewer_15r": true,
+          "topics_opened": 120,
+          "qualified_nested_links": true,
+          "parent_and_root": true,
+          "caller_restrictions": true,
+          "ordinary_echo": true
+        },
+        "regression": {
+          "passed": true,
+          "host": {
+            "system": "Linux",
+            "machine": "x86_64",
+            "version": "#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026"
+          },
+          "duplicate_refused": true,
+          "archives_and_public_mounts": true,
+          "rbbs_41": true,
+          "private_credential_record": true,
+          "restart_preserves_credentials": true,
+          "clean_shutdown": true,
+          "windows_host_probes": false
+        }
+      }
+    },
+    "windows-x64": {
+      "sha256": "306979bbbc5721ca654f1af2ff04cc15f56b0316c8a7ddffe4e8f94b42ce1d33",
+      "receipt": {
+        "version": "v1.2.4",
+        "platform": "windows-x64",
+        "source_commit": "d69654e1d6cf54c286d0d75f0d8346588a15e6e0",
+        "source_dirty": false,
+        "base_archive_sha256": "0b11ff6d2bebe22a3dc60d102ed41136110390c5d187149b17e1f35ca2d15086",
+        "published": false,
+        "guest_media_and_drivers_unchanged": true,
+        "retained_media_sha256": {
+          "disks/drivea.dsk": "34342e7c064edc85ba037165c20c73f6f47b3278d767a06ad344fdf60d6d4683",
+          "disks/drivei.dsk": "1f8dd3384e44b77e0cca8501e2e83483a6cfe6d229367958345d15f9c17844b6",
+          "disks/drivep.dsk": "7b0b073bff6e19b9f61063c0e55bafa584547ea9d6c07950daa6fbd47a916422",
+          "disks/library/GAMES.dsk": "d9bb0b2a93946e34394f14d7b5a0614125018f06f998bd5e52661a0add652acc",
+          "disks/library/GUIDES.dsk": "a48469f4485b26a6c227288c27b23bb7e4659adf4ea2e12fe6e2218f9b75bbbd",
+          "disks/library/offline/BUILD.dsk": "ed1685147ef5ff632e731b1548c5c2e7a54eef5303ad78ef1ba3f14d4603a80c",
+          "disks/library/offline/README.txt": "0caab6fea4b7ee59c5a5c87cfcfc1ed92f84aec883695f14449648837f295b00",
+          "drivers/direct/BYEDRIV.COM": "68a4adb330f6490db2bdc2992ac8a7b899c80924928ea5c434e44d66a3f7b715",
+          "drivers/ip232/BYEDRIV.COM": "10faa716c688621ebd4024a4388babc3cfecf33c857a38b85a8878ba7d472b57"
+        },
+        "native_sha256": {
+          "runtime/cpmchattr.exe": "a837a05a07e76b6d0a63edc3c5aac6e3e795ff6c53f47d2cb760b765d36f199f",
+          "runtime/cpmcp.exe": "81cacead93300048a5b46810f2adde2173a586defee94e1906311f86f2c757f8",
+          "runtime/cpmls.exe": "446fad5354238b2a6cb0d836d7deb556d759d22552e6a672e18ac3c9d8300b02",
+          "runtime/cpmrm.exe": "e14c73c115a5e2930d546646049c4502014d3b7fd523f4fcfbdb7e501b55470a",
+          "runtime/cpmsim.exe": "927fa5a919e271ac0d829ad5275e21fa99e6913a7e91ca255857d76ac40c6c02",
+          "runtime/cygwin1.dll": "ed9d5379061e5de79c3375cc62246c2142ea1c97d94f4d16bfbea6fb1b7fc889",
+          "runtime/diskdefs": "154dc3267cce4fac8aec7ff6245b4f62ad5b17972db29ac5075cfed5d4c4c2c7",
+          "runtime/mkfs.cpm.exe": "3559703d73f489567c9a35ea70d4ffb1f8d5487d7c80f39a1a07af4470ab2d8e",
+          "runtime/rcpm.exe": "33a598cafd86c42528ce48790d81d76ca6e8815bac77ae1ffb5bff317ca88642",
+          "runtime/tcpser.exe": "85930e32a4613c9685299d01b129d05536904cd77d3d137176f83c21153a4ae5"
+        },
+        "manual_sources": {
+          "USER-GUIDE": "e516e44669cf86c5fef5177f1e1fde7cd5b8c7ac6ec381e723a48b04f3fba499",
+          "SYSOP-GUIDE": "010e3f5537da6efc7448f23c8b06dec42a179a6f30249635e84b0ae4abce755f"
+        }
+      },
+      "evidence": {
+        "ports": {
+          "passed": true,
+          "host": {
+            "system": "Windows",
+            "machine": "AMD64",
+            "version": "10.0.20348",
+            "windows_build": 20348,
+            "python_process_machine": "0x0",
+            "native_machine": "0x8664",
+            "package_target_machine": "0x8664"
+          },
+          "platform": "nt",
+          "python_listener_collision": true,
+          "results": [
+            {
+              "mode": "direct",
+              "scenario": "free",
+              "passed": true,
+              "requested_port": 60658,
+              "actual_port": 60658,
+              "caller": true,
+              "status": true,
+              "clean_stop": true
+            },
+            {
+              "mode": "direct",
+              "scenario": "collisions",
+              "passed": true,
+              "requested_port": 60665,
+              "actual_port": 60668,
+              "caller": true,
+              "status": true,
+              "clean_stop": true
+            },
+            {
+              "mode": "direct",
+              "scenario": "strict",
+              "passed": true,
+              "aborted": true
+            },
+            {
+              "mode": "direct",
+              "scenario": "exhausted",
+              "passed": true,
+              "aborted": true
+            },
+            {
+              "mode": "ip232",
+              "scenario": "free",
+              "passed": true,
+              "requested_port": 60680,
+              "actual_port": 60680,
+              "caller": true,
+              "status": true,
+              "clean_stop": true
+            },
+            {
+              "mode": "ip232",
+              "scenario": "collisions",
+              "passed": true,
+              "requested_port": 60824,
+              "actual_port": 60827,
+              "caller": true,
+              "status": true,
+              "clean_stop": true
+            },
+            {
+              "mode": "ip232",
+              "scenario": "strict",
+              "passed": true,
+              "aborted": true
+            },
+            {
+              "mode": "ip232",
+              "scenario": "exhausted",
+              "passed": true,
+              "aborted": true
+            }
+          ]
+        },
+        "transports": {
+          "passed": true,
+          "results": [
+            {
+              "mode": "direct",
+              "passed": true,
+              "HELP": true,
+              "reconnect": true,
+              "clean_shutdown": true,
+              "caller_port_released": true
+            },
+            {
+              "mode": "ip232",
+              "passed": true,
+              "HELP": true,
+              "reconnect": true,
+              "clean_shutdown": true,
+              "caller_port_released": true
+            }
+          ],
+          "launcher_sha256": "33a598cafd86c42528ce48790d81d76ca6e8815bac77ae1ffb5bff317ca88642"
+        },
+        "help": {
+          "passed": true,
+          "viewer_15r": true,
+          "topics_opened": 120,
+          "qualified_nested_links": true,
+          "parent_and_root": true,
+          "caller_restrictions": true,
+          "ordinary_echo": true
+        },
+        "regression": {
+          "passed": true,
+          "host": {
+            "system": "Windows",
+            "machine": "AMD64",
+            "version": "10.0.20348",
+            "windows_build": 20348,
+            "python_process_machine": "0x0",
+            "native_machine": "0x8664",
+            "package_target_machine": "0x8664"
+          },
+          "duplicate_refused": true,
+          "archives_and_public_mounts": true,
+          "rbbs_41": true,
+          "private_credential_record": true,
+          "restart_preserves_credentials": true,
+          "clean_shutdown": true,
+          "windows_host_probes": true
+        }
+      }
+    }
+  },
+  "docker": {
+    "arm64": {
+      "sha256": "e69cabfb35ff5b6bca7a4bb713a06edb2d8273afb71c1d54b420b8cbf6705597",
+      "modes": [
+        "direct",
+        "ip232"
+      ],
+      "evidence": {
+        "direct": {
+          "image": "cpmarchives/rcpm:1.2.4-arm64-candidate",
+          "mode": "direct",
+          "host": {
+            "system": "Linux",
+            "machine": "aarch64",
+            "version": "#82~22.04.1-Ubuntu SMP Tue Oct 27 22:29:40 UTC 2026"
+          },
+          "image_id": "sha256:bbfa1f13f8208baa066fd12ec7bacc7b66c3f10043d8b8580f1d222e59cdb0a7",
+          "image_platform": "linux/arm64",
+          "published_tcp_login": true,
+          "caller_help": true,
+          "expanded_command_help": true,
+          "manuals_present": true,
+          "rbbs_entry": true,
+          "orderly_shutdown": true,
+          "container_replacement_preserves_credentials": true,
+          "persistent_volume": true
+        },
+        "ip232": {
+          "image": "cpmarchives/rcpm:1.2.4-arm64-candidate",
+          "mode": "ip232",
+          "host": {
+            "system": "Linux",
+            "machine": "aarch64",
+            "version": "#82~22.04.1-Ubuntu SMP Tue Oct 27 22:29:40 UTC 2026"
+          },
+          "image_id": "sha256:bbfa1f13f8208baa066fd12ec7bacc7b66c3f10043d8b8580f1d222e59cdb0a7",
+          "image_platform": "linux/arm64",
+          "published_tcp_login": true,
+          "caller_help": true,
+          "expanded_command_help": true,
+          "manuals_present": true,
+          "rbbs_entry": true,
+          "orderly_shutdown": true,
+          "container_replacement_preserves_credentials": true,
+          "persistent_volume": true
+        }
+      }
+    },
+    "x64": {
+      "sha256": "d2ac2a5115540893030260ce2d0bdab65fb28bc92eb97f48c098881ba3d111e5",
+      "modes": [
+        "direct",
+        "ip232"
+      ],
+      "evidence": {
+        "direct": {
+          "image": "cpmarchives/rcpm:1.2.4-x64-candidate",
+          "mode": "direct",
+          "host": {
+            "system": "Linux",
+            "machine": "x86_64",
+            "version": "#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026"
+          },
+          "image_id": "sha256:f889bbdbbcc6801722ed69e0a77e9802078146bc101c3a8ad56dfc9034b38fc1",
+          "image_platform": "linux/amd64",
+          "published_tcp_login": true,
+          "caller_help": true,
+          "expanded_command_help": true,
+          "manuals_present": true,
+          "rbbs_entry": true,
+          "orderly_shutdown": true,
+          "container_replacement_preserves_credentials": true,
+          "persistent_volume": true
+        },
+        "ip232": {
+          "image": "cpmarchives/rcpm:1.2.4-x64-candidate",
+          "mode": "ip232",
+          "host": {
+            "system": "Linux",
+            "machine": "x86_64",
+            "version": "#82~22.04.1-Ubuntu SMP Tue Oct 27 22:13:07 UTC 2026"
+          },
+          "image_id": "sha256:f889bbdbbcc6801722ed69e0a77e9802078146bc101c3a8ad56dfc9034b38fc1",
+          "image_platform": "linux/amd64",
+          "published_tcp_login": true,
+          "caller_help": true,
+          "expanded_command_help": true,
+          "manuals_present": true,
+          "rbbs_entry": true,
+          "orderly_shutdown": true,
+          "container_replacement_preserves_credentials": true,
+          "persistent_volume": true
+        }
+      }
+    }
+  },
+  "administration": {
+    "macos-arm64": {
+      "version": "0.1.1",
+      "compatible_rcpm": "v1.2.4",
+      "sha256": "061d2d90d11596af02d37881d1c52f91f72d7ab3022e3a8c7e1413fae5094016",
+      "evidence": {
+        "passed": true,
+        "read_only_preflight": true,
+        "per_user_install": true,
+        "repeat_install_refused": true,
+        "stopped_disabled_defaults": true,
+        "launchd_start": true,
+        "caller_HELP": true,
+        "probe": true,
+        "monitor": true,
+        "verified_backup_restore": true,
+        "backup_restarts_board": true,
+        "login_and_schedules_opt_in": true,
+        "schedules_plist_validated": true,
+        "attached_console_protected": true,
+        "clean_stop_and_disable": true,
+        "base_source_unchanged": true,
+        "scope": "User launchd agent, not a boot-time system daemon"
+      }
+    },
+    "linux-arm64": {
+      "version": "0.1.1",
+      "compatible_rcpm": "v1.2.4",
+      "sha256": "a05b70a0ff199c3fb02ea6183c23810dafbd0f5926aad8fff415cba80155ab9e",
+      "evidence": {
+        "passed": true,
+        "fresh_install": true,
+        "defaults_stopped_disabled": true,
+        "repeat_install_refused": true,
+        "real_caller_HELP": true,
+        "idle_probe": true,
+        "monitoring": true,
+        "backup_job_and_resume": true,
+        "verified_restore_and_credentials": true,
+        "clean_stop": true,
+        "base_source_unmodified": true
+      }
+    },
+    "linux-x64": {
+      "version": "0.1.1",
+      "compatible_rcpm": "v1.2.4",
+      "sha256": "763ae1bc6f15b57cea780c843f6b5088c3ea408758b96972a3f74306001d5365",
+      "evidence": {
+        "passed": true,
+        "fresh_install": true,
+        "defaults_stopped_disabled": true,
+        "repeat_install_refused": true,
+        "real_caller_HELP": true,
+        "idle_probe": true,
+        "monitoring": true,
+        "backup_job_and_resume": true,
+        "verified_restore_and_credentials": true,
+        "clean_stop": true,
+        "base_source_unmodified": true
+      }
+    },
+    "windows-x64": {
+      "version": "0.1.1",
+      "compatible_rcpm": "v1.2.4",
+      "sha256": "bc0b5871cda55081e1d34fc67487ec0650169dbcbafde7d8c7d8c124aeefbcd8",
+      "evidence": {
+        "passed": true,
+        "windows_build": 20348,
+        "architecture": "AMD64",
+        "read_only_preflight": true,
+        "private_per_user_install": true,
+        "private_directory_ACL": true,
+        "incorrect_control_key_refused": true,
+        "repeat_install_refused": true,
+        "defaults_stopped_disabled": true,
+        "background_console": true,
+        "caller_HELP": true,
+        "carrier_cleanup": true,
+        "active_caller_probe_deferred": true,
+        "idle_probe": {
+          "status": "passed",
+          "scope": "caller HELP and carrier cleanup",
+          "seconds": 14.469,
+          "login_seconds": 5.219,
+          "transaction_seconds": 8.344
+        },
+        "attached_console_protected": true,
+        "console_screen_frame": true,
+        "user_task_definitions": true,
+        "scheduled_backup_and_restart": true,
+        "verified_restore_and_credentials": true,
+        "scheduled_monitor": true,
+        "clean_stop_and_task_removal": true,
+        "child_processes_exited": true,
+        "base_package_unchanged": true,
+        "scope": "Per-user Windows administration, not a system service"
+      }
+    }
+  },
+  "qualification_harness_commit": "f605f1b31b31b62376173a384aeff5078455cc44",
+  "macos_archive_baseline_comparison": [
+    {
+      "label": "published-1.2.3",
+      "archive_sha256": "c13063d6d5d9c674b82cdb5e3d8bccf274b81caedde2012acdb995fb2abc74fe",
+      "command_timeout": 180,
+      "native_sha256": {
+        "runtime/rcpm": "5e6468c3e24be4389a576e3c524960089f6aa41719b43f2c2f27b85437da4a58",
+        "runtime/cpmsim": "1c1ea63abadb2b79389113dd2b03260e520567cf296071237bd102945683b576",
+        "runtime/tcpser": "c75cd8c63dc7ae0c9169cdc610c4877afdf0340325457c83e04b71b47cdc57c9"
+      },
+      "archive_disk_sha256": "7b0b073bff6e19b9f61063c0e55bafa584547ea9d6c07950daa6fbd47a916422",
+      "boot_and_login_seconds": 22.321,
+      "directory_seconds": 68.283,
+      "passed": true
+    },
+    {
+      "label": "candidate-1.2.4",
+      "archive_sha256": "9348be0f8ce327549e3d58d044ced1986986143ecaeb1efd356f6918d810b5e1",
+      "command_timeout": 180,
+      "native_sha256": {
+        "runtime/rcpm": "2fc872804d797a286f5665b05a205934e9cbcd46845c2c01d0d1e379882b443c",
+        "runtime/cpmsim": "596fde7f4245872ae14660a654ca07d6086571f9a5311634879f0f85272b99b9",
+        "runtime/tcpser": "ae50738b2e6408116bc764c4c0f7052bcc13417862177a4112c73d084c7b0c7a"
+      },
+      "archive_disk_sha256": "7b0b073bff6e19b9f61063c0e55bafa584547ea9d6c07950daa6fbd47a916422",
+      "boot_and_login_seconds": 22.313,
+      "directory_seconds": 72.434,
+      "passed": true
+    }
+  ],
+  "scope": "Frozen application artifacts retained; macOS regression allowance corrected from measured published-baseline timing; remaining gates completed by supplemental run.",
+  "windows_arm64": {
+    "execution": "x64 emulation; not a native ARM64 build",
+    "ports": {
+      "passed": true,
+      "host": {
+        "system": "Windows",
+        "machine": "ARM64",
+        "version": "10.0.26200",
+        "windows_build": 26200,
+        "python_process_machine": "0x0",
+        "native_machine": "0xaa64",
+        "package_target_machine": "0x8664"
+      },
+      "platform": "nt",
+      "python_listener_collision": true,
+      "results": [
+        {
+          "mode": "direct",
+          "scenario": "free",
+          "passed": true,
+          "requested_port": 51863,
+          "actual_port": 51863,
+          "caller": true,
+          "status": true,
+          "clean_stop": true
+        },
+        {
+          "mode": "direct",
+          "scenario": "collisions",
+          "passed": true,
+          "requested_port": 51871,
+          "actual_port": 51874,
+          "caller": true,
+          "status": true,
+          "clean_stop": true
+        },
+        {
+          "mode": "direct",
+          "scenario": "strict",
+          "passed": true,
+          "aborted": true
+        },
+        {
+          "mode": "direct",
+          "scenario": "exhausted",
+          "passed": true,
+          "aborted": true
+        },
+        {
+          "mode": "ip232",
+          "scenario": "free",
+          "passed": true,
+          "requested_port": 51885,
+          "actual_port": 51885,
+          "caller": true,
+          "status": true,
+          "clean_stop": true
+        },
+        {
+          "mode": "ip232",
+          "scenario": "collisions",
+          "passed": true,
+          "requested_port": 52000,
+          "actual_port": 52003,
+          "caller": true,
+          "status": true,
+          "clean_stop": true
+        },
+        {
+          "mode": "ip232",
+          "scenario": "strict",
+          "passed": true,
+          "aborted": true
+        },
+        {
+          "mode": "ip232",
+          "scenario": "exhausted",
+          "passed": true,
+          "aborted": true
+        }
+      ]
+    },
+    "transports": {
+      "passed": true,
+      "results": [
+        {
+          "mode": "direct",
+          "passed": true,
+          "HELP": true,
+          "reconnect": true,
+          "clean_shutdown": true,
+          "caller_port_released": true
+        },
+        {
+          "mode": "ip232",
+          "passed": true,
+          "HELP": true,
+          "reconnect": true,
+          "clean_shutdown": true,
+          "caller_port_released": true
+        }
+      ],
+      "launcher_sha256": "33a598cafd86c42528ce48790d81d76ca6e8815bac77ae1ffb5bff317ca88642"
+    },
+    "administration": {
+      "passed": true,
+      "windows_build": 26200,
+      "architecture": "ARM64",
+      "read_only_preflight": true,
+      "private_per_user_install": true,
+      "private_directory_ACL": true,
+      "incorrect_control_key_refused": true,
+      "repeat_install_refused": true,
+      "defaults_stopped_disabled": true,
+      "background_console": true,
+      "caller_HELP": true,
+      "carrier_cleanup": true,
+      "active_caller_probe_deferred": true,
+      "idle_probe": {
+        "status": "passed",
+        "scope": "caller HELP and carrier cleanup",
+        "seconds": 14.538,
+        "login_seconds": 5.192,
+        "transaction_seconds": 8.32
+      },
+      "attached_console_protected": true,
+      "console_screen_frame": true,
+      "user_task_definitions": true,
+      "scheduled_backup_and_restart": true,
+      "verified_restore_and_credentials": true,
+      "scheduled_monitor": true,
+      "clean_stop_and_task_removal": true,
+      "child_processes_exited": true,
+      "base_package_unchanged": true,
+      "scope": "Per-user Windows administration, not a system service"
+    }
+  }
+}
