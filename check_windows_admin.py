@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the optional Windows add-on with one disposable, user-owned board."""
 import argparse
+from caller_probe import probe_help
 import ctypes
 import json
 import os
@@ -90,8 +91,7 @@ def check(base,addon,output):
             stage='caller HELP';sequence=status['ready_sequence']
             with socket.create_connection(('127.0.0.1',cfg['port']),timeout=5) as caller:
                 until_prompt(caller)
-                for byte in b'HELP\r':caller.sendall(bytes([byte]));time.sleep(.03)
-                assert len(until_prompt(caller))>100
+                assert len(probe_help(caller,time.monotonic()+120))>100
                 assert json.loads(ctl('health','--probe').stdout)['status']=='deferred'
             stage='caller cleanup'
             wait_for(lambda:state()['ready_sequence']>sequence and state()['ready'])

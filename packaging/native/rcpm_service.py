@@ -18,6 +18,7 @@ import shutil
 import signal
 import socket
 from port_selection import bind_listener
+from caller_probe import probe_help
 import struct
 import subprocess
 import sys
@@ -312,14 +313,9 @@ class Supervisor:
                 phase = 'login'
                 until_prompt()
                 timings['login_seconds'] = round(time.monotonic()-started,3)
-                for byte in b'HELP\r':
-                    caller.sendall(bytes([byte]))
-                    time.sleep(.03)
                 phase = 'HELP'
-                reply = until_prompt()
+                probe_help(caller, deadline)
                 timings['transaction_seconds'] = round(time.monotonic()-started,3)
-                if len(reply) < 100 or b'HELP?' in reply:
-                    raise RuntimeError('Caller HELP probe did not return help')
                 # Require a fresh carrier-loss acknowledgement, not boot history.
                 with self.condition:
                     self.output.clear()

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Focused install/lifecycle check on a fresh disposable systemd build runner."""
 import argparse
+from caller_probe import probe_help
 import hashlib
 import json
 from pathlib import Path
@@ -32,8 +33,7 @@ def main(base,addon,output):
         with socket.create_connection(('127.0.0.1',4000),timeout=5) as caller:
             caller.settimeout(40);data=b''
             while b'A0:SYSTEM>' not in data:data+=caller.recv(16384)
-            caller.sendall(b'HELP\r');data=b''
-            while b'A0:SYSTEM>' not in data:data+=caller.recv(16384)
+            data=probe_help(caller,time.monotonic()+45)
             assert len(data)>100
         time.sleep(12)
         probe=json.loads(ctl('health','--probe').stdout);assert probe['status']=='passed',probe

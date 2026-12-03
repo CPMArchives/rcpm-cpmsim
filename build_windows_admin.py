@@ -23,6 +23,7 @@ def build(package,output):
         version='0.1.1' if base_version=='v1.2.4' else '0.1.0'
         root=output/'RCPM-admin-windows-x64';(root/'helpers').mkdir(parents=True)
         shutil.copy2(REPO/'port_selection.py',root/'helpers/port_selection.py')
+        shutil.copy2(REPO/'caller_probe.py',root/'helpers/caller_probe.py')
         for name in ('win_admin.py','win_platform.py','win_store.py','tasks.ps1'):
             shutil.copy2(REPO/'packaging/windows'/name,root/'helpers'/name)
         (root/'Install-Hosting.py').write_text('''import argparse,sys
@@ -50,7 +51,7 @@ else:admin.install(root,a.package.resolve(),a.home.resolve())
             .replace('RCP/M 1.2.2','RCP/M '+base_version[1:])
             .replace('Windows 1.2.2 package','Windows '+base_version[1:]+' package'),encoding='utf-8')
         shutil.copy2(REPO/'docs/automatic-port-selection.md',root/'automatic-port-selection.md')
-        for name in ('port_selection.py','build_windows_admin.py','check_windows_admin.py','check_windows_release.py'):
+        for name in ('caller_probe.py','port_selection.py','build_windows_admin.py','check_windows_admin.py','check_windows_release.py'):
             target=root/'source'/name;target.parent.mkdir(exist_ok=True);shutil.copy2(REPO/name,target)
         for area,names in [('packaging/windows',('win_admin.py','win_platform.py','win_store.py','tasks.ps1')),
                            ('docs',('ADMINISTRATION-WINDOWS.md',))]:

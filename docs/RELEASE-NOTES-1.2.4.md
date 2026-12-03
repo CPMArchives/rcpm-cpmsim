@@ -23,7 +23,8 @@ Historical service-candidate references now point to the separate optional
 administration workflow. Matching optional administration add-ons are versioned
 0.1.1 and pin the exact 1.2.4 runtime/media. Existing 0.1.0 downloads remain
 unchanged and target their original 1.2.2 bases. Standard packages still need
-no service installation.
+no service installation. The administration health check now opens and closes
+interactive HELP menus correctly before checking carrier cleanup.
 
 Qualification evidence identifies each tested OS/architecture, exact binary
 hashes and any limitations. Windows ARM64 runs the x64 package through emulation;

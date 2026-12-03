@@ -8,6 +8,7 @@ import select
 import shutil
 import socket
 from port_selection import bind_listener
+from caller_probe import probe_help
 import subprocess
 import sys
 import threading
@@ -162,9 +163,7 @@ class Worker:
                     return data
                 prompt();timings['login_seconds']=round(time.monotonic()-started,3)
                 phase='HELP'
-                for byte in b'HELP\r':caller.sendall(bytes([byte]));time.sleep(.03)
-                reply=prompt()
-                if len(reply)<100 or b'HELP?' in reply:raise RuntimeError('Caller probe did not return HELP')
+                probe_help(caller,deadline)
                 timings['transaction_seconds']=round(time.monotonic()-started,3)
                 with self.mutex:sequence=self.ready_sequence;self.cleaning=True
                 caller.shutdown(socket.SHUT_RDWR)

@@ -56,7 +56,7 @@ jobs:
           "$PYTHON" check_release_1_2_4.py --package "$PACKAGE" --output out/regression
       - name: Unit and hosting checks
         if: runner.os != 'Windows'
-        run: python3 -m unittest test_port_selection test_port_status test_modem_device test_native_service test_native_monitor test_hosting_split test_caller_help check_shared_launcher
+        run: python3 -m unittest test_caller_probe test_port_selection test_port_status test_modem_device test_native_service test_native_monitor test_hosting_split test_caller_help check_shared_launcher
       - name: Build and qualify matching optional administration add-on
         shell: bash
         run: |

@@ -94,10 +94,11 @@ def build(package, source, output):
                         ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
         shutil.copy2(REPO / 'docs/native-service.md', root / 'service/README.md')
         shutil.copy2(REPO / 'port_selection.py', root / 'service/port_selection.py')
+        shutil.copy2(REPO / 'caller_probe.py', root / 'service/caller_probe.py')
         host_source = root / 'source/host-linux'
         (host_source / 'emulator').mkdir(exist_ok=True)
         shutil.copy2(REPO / 'emulator/rcpm_listener.h', host_source / 'emulator/rcpm_listener.h')
-        for name in ('port_selection.py', 'patch_tcpser_ports.py', 'build_native_service_kit.py', 'check_native_service.py',
+        for name in ('caller_probe.py', 'port_selection.py', 'patch_tcpser_ports.py', 'build_native_service_kit.py', 'check_native_service.py',
                      'check_outbound_modem.py', 'check_board_outbound.py', 'check_debian_vm.py', 'check_modem_runtime.py',
                      'check_rcpm_transport.py', 'test_native_service.py', 'test_modem_device.py'):
             shutil.copy2(REPO / name, host_source / name)

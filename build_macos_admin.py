@@ -27,6 +27,7 @@ def build(package,output):
         root=output/'RCPM-admin-macos-arm64';root.mkdir()
         (root/'helpers').mkdir()
         shutil.copy2(REPO/'port_selection.py',root/'helpers/port_selection.py')
+        shutil.copy2(REPO/'caller_probe.py',root/'helpers/caller_probe.py')
         for name in ('rcpm_service.py','rcpm_monitor.py'):
             shutil.copy2(REPO/'packaging/native'/name,root/'helpers'/name)
         for name in ('rcpm_admin.py','mac_preflight.py'):
@@ -57,7 +58,7 @@ else:install(root,a.package.resolve(),a.home.expanduser().absolute(),a.label)
             .replace('RCP/M 1.2.2','RCP/M '+base_version[1:])
             .replace('Windows 1.2.2 package','Windows '+base_version[1:]+' package'),encoding='utf-8')
         shutil.copy2(REPO/'docs/automatic-port-selection.md',root/'automatic-port-selection.md')
-        for name in ('port_selection.py','build_macos_admin.py','build_hosting_addon.py','check_release.py','check_macos_admin.py'):
+        for name in ('caller_probe.py','port_selection.py','build_macos_admin.py','build_hosting_addon.py','check_release.py','check_macos_admin.py'):
             target=root/'source'/name;target.parent.mkdir(exist_ok=True);shutil.copy2(REPO/name,target)
         for area,names in [('packaging/native',('rcpm_service.py','rcpm_monitor.py')),
                            ('packaging/macos',('rcpm_admin.py','mac_preflight.py')),

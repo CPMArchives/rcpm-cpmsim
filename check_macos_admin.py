@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check a launchd add-on using an isolated disposable board and unique labels."""
 import argparse
+from caller_probe import probe_help
 import hashlib
 import importlib.util
 import json
@@ -69,8 +70,7 @@ def check(base,addon,output,session_only=False):
             print('Passed: launchd startup',flush=True)
             with socket.create_connection(('127.0.0.1',config['port']),timeout=5) as caller:
                 caller.settimeout(40);until_prompt(caller)
-                for byte in b'HELP\r':caller.sendall(bytes([byte]));time.sleep(.03)
-                data=until_prompt(caller)
+                data=probe_help(caller,time.monotonic()+45)
                 assert len(data)>100
                 print('Passed: caller HELP',flush=True)
                 # Observe a fresh modem initialization after this caller leaves.

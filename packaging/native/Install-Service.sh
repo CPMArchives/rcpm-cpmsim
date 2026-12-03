@@ -43,6 +43,7 @@ install -d -m 0755 -o root -g root /usr/local/lib/rcpm
 install -m 0644 -o root -g root "$service_dir/rcpm_service.py" /usr/local/lib/rcpm/rcpm_service.py
 install -m 0644 -o root -g root "$service_dir/rcpm_monitor.py" /usr/local/lib/rcpm/rcpm_monitor.py
 install -m 0644 -o root -g root "$service_dir/port_selection.py" /usr/local/lib/rcpm/port_selection.py
+install -m 0644 -o root -g root "$service_dir/caller_probe.py" /usr/local/lib/rcpm/caller_probe.py
 install -m 0755 "$service_dir/rcpmctl" /usr/local/bin/rcpmctl
 for unit in rcpm.service rcpm-backup.service rcpm-backup.timer rcpm-monitor.service rcpm-monitor.timer rcpm-alert@.service; do
   install -m 0644 "$service_dir/$unit" "/etc/systemd/system/$unit"
