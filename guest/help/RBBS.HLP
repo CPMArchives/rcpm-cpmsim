@@ -14,7 +14,7 @@ At the CP/M prompt type:
 
     RBBS
 
-The board is based on CP/M RBBS 4.1 Edit 02, adapted to our system. This is
+The board is based on CP/M RBBS 4.3.0, adapted to our system. This is
 where you'll find the discussion forums and private mail.
 
 Give your name at the sign-on prompt. If you've never visited the board,
@@ -67,10 +67,10 @@ A bulletin board is most interesting when people actually use it. If you've a
 question about a piece of CP/M software or an interesting project to describe,
 don't feel that you must wait for somebody else to begin the discussion.
 
-Use F to see the forums, then choose one of the displayed numbers. A fresh
-board has PERSONAL, GENERAL, CPM and TEST areas, but your sysop may have
-arranged matters differently. PERSONAL is for private mail; the other forums
-are public discussions.
+Use F to see the forums and choose a displayed key (1-9, A-X). A fresh
+board has PERSONAL and eight public forums with 48 disclosed fictional
+starter posts by nine locked authors. Your sysop may arrange matters
+differently. PERSONAL is private mail; other forums are public discussions.
 
 S summarizes messages in the selected forum, R reads them, and N reads new
 messages. M shows the forum's status. Message numbers refer to the current

@@ -1,0 +1,37 @@
+{
+  "messages": 48,
+  "public_forums": 8,
+  "private_forums": 1,
+  "accounts": {
+    "locked_accounts": 9,
+    "status": "#",
+    "last_login": "NEVER",
+    "read_positions": "all zero",
+    "merge_required": true,
+    "files": {
+      "USERS.CCC": {
+        "bytes": 1280,
+        "sha256": "f07bb78d45b04a933c79a618d4996760cd108c3f619d03b1f40dd12526ba2e1c"
+      },
+      "READPOS.CCC": {
+        "bytes": 1280,
+        "sha256": "dba6e0c812f211cb9a26f730fadeae21b4c4c85e66048fe0fb07541143d18102"
+      }
+    }
+  },
+  "simulated": true,
+  "files": {
+    "ARCHIVES.MSG": "a97f7853664fbe25a3dcd7689238cb803fe5dbef0a273180086749b531af9d81",
+    "BULLETIN.CCC": "84fdc62ab88caa3176e699016b892946b162247bcdeb67c4dfb46aca1230a593",
+    "CPM.MSG": "efddded165e48682f5c848308cec498102c709a37b7809770ffc3b1ecec37a50",
+    "GENERAL.MSG": "3f19de1101492891db91ee1e3e03d7e978da06e11d5df6b47aa6cfd46d60586c",
+    "HARDWARE.MSG": "6b4e1f7c69edca7f5596cecb8c24e23b7c977f9eaa1aa226e760d4da75dafd4c",
+    "OFFTOPIC.MSG": "0e801479419b6086364ac9d8ae58bd624f5ab040103234f1f7b2f496468a4bf7",
+    "PERSONAL.MSG": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "PROGRAM.MSG": "d73567ef1282645f59255bbcfcddc45de03c98764fe6b8e8056b6fbf0223e40f",
+    "RCPM-BBS.MSG": "86934c2e82e178471832f6ba79d28f363797db80fa02ad8604ee0fee97f43d30",
+    "SOFTWARE.MSG": "85e42aebbf8382762f0c4396b2a83c5e735a7835f78f0093f053b96c2922d1b6",
+    "SUBJECTS.CCC": "dd45f2b8035c8d9151c325dffa61db4f08728f621f636bb966df52ace8e2ce8d",
+    "WELCOME.CCC": "6db2868dc74574c86407de6ac914ceef1262329c4dc26a4d4430fef24d76d289"
+  }
+}

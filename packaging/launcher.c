@@ -73,7 +73,9 @@ static void initialize(void) {
     }
     if (errno != ENOENT) io_fail("state/initialized");
     char sysop[25], doc[1800];
-    unsigned char directory[32768], records[256]; int found = 0; unsigned block = 0;
+    /* 1 header + SYSOP + 9 locked starter authors fit in one 2 KiB block. */
+    enum { SEED_RECORDS = 11 };
+    unsigned char directory[32768], records[SEED_RECORDS * 128]; int found = 0; unsigned block = 0;
     password(sysop, 'S');
     copy("disks/drivei.dsk", "state/drivei.new.dsk");
     int fd = open("state/drivei.new.dsk", O_RDWR); if (fd < 0) io_fail("I: initialization");
@@ -82,20 +84,27 @@ static void initialize(void) {
         unsigned char name[11];
         for (size_t n = 0; n < 11; n++) name[n] = directory[k+1+n] & 127;
         if (directory[k] == 15 && !memcmp(name, "USERS   CCC", 11)) {
-            if (directory[k+12] || directory[k+14] || directory[k+15] != 2) fail("Expected fresh RBBS 4.1 users extent");
+            if (directory[k+12] || directory[k+14] || directory[k+15] != SEED_RECORDS) fail("Expected fresh RBBS 4.3 starter users extent");
             block = directory[k+16] | ((unsigned)directory[k+17] << 8); found++;
         }
     }
-    if (found != 1 || block < 16 || block >= 2040) fail("Cannot locate fresh RBBS 4.1 users");
+    if (found != 1 || block < 16 || block >= 2040) fail("Cannot locate fresh RBBS 4.3 users");
     if (lseek(fd, (off_t)block * 2048, SEEK_SET) < 0 || read(fd, records, sizeof(records)) != sizeof(records)) io_fail("I: users read");
-    if (memcmp(records, "MAX REC:   1\0", 13) || memcmp(records+128, "SYSOP\0", 6) ||
+    if (memcmp(records, "MAX REC:  10\0", 13) || memcmp(records+128, "SYSOP\0", 6) ||
         records[128+31] != '!' || memcmp(records+128+37, "UNINIT\0", 7))
         fail("RBBS database already contains operator state; restore SYSOP.DOC and state/ from backup");
+    for (size_t n = 2; n < SEED_RECORDS; ++n) {
+        const unsigned char *record = records + n * 128;
+        if (record[31] != '#' || record[32] != 0 ||
+            memcmp(record+37, "LOCKED\0", 7) ||
+            memcmp(record+44, "NEVER\0", 6))
+            fail("Unexpected active account in fresh RBBS starter");
+    }
     memcpy(records+128+37, sysop, 7);
     if (lseek(fd, (off_t)block * 2048, SEEK_SET) < 0) io_fail("I: users seek");
     write_all(fd, records, sizeof(records)); if (fsync(fd)) io_fail("I: sync"); close(fd);
     snprintf(doc, sizeof(doc),
-        "PRIVATE RCP/M SYSOP INFORMATION\n\nRBBS 4.1.02 - generated on first start. Keep this file private.\n\n"
+        "PRIVATE RCP/M SYSOP INFORMATION\n\nRBBS 4.3.0 - generated on first start. Keep this file private.\n\n"
         "RBBS sysop name: SYSOP\nRBBS sysop password: %s\n\n"
         "At Enter your name: enter SYSOP. At Password: enter the password above.\n"
         "Passwords are case-sensitive, at most six characters. The displayed\n"
@@ -111,7 +120,7 @@ static void initialize(void) {
         "directory while stopped, including SYSOP.DOC, state/ and disks/.\n", sysop);
     atomic_text("SYSOP.DOC", doc);
     if (rename("state/drivei.new.dsk", "disks/drivei.dsk")) io_fail("install initialized I:");
-    atomic_text("state/initialized", "RCP/M 1.2 RBBS 4.1 initialized\n");
+    atomic_text("state/initialized", "RCP/M 1.2.5 RBBS 4.3 initialized\n");
     puts("Fresh RBBS SYSOP password saved in private SYSOP.DOC.");
 }
 static void mount_disk(void) {

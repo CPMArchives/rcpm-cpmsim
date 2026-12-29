@@ -1,8 +1,8 @@
 # HUMONGOUS RCP/M — Sysop's Guide
 
-*For RCP/M 1.2.4 • December 2026*
+*For RCP/M 1.2.5 • December 2026*
 
-This is the maintained edition of the manual. It describes the released system, not features still under development. Check the [release notes](RELEASE-NOTES-1.2.4.md) if your installation differs.
+This is the maintained edition of the manual. It describes the released system, not features still under development. Check the [release notes](RELEASE-NOTES-1.2.5.md) if your installation differs.
 
 ## Contents
 
@@ -55,7 +55,7 @@ You and the caller share this one machine. There is one caller at a time, alongs
 
 ## 2. Making the first call
 
-Obtain the complete package for your host from the [release page](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.4). Unpack it into a writable directory. On macOS run `Start-RCPM.command`, on Linux `Start-RCPM.sh`, and on Windows `Start-RCPM.cmd`. There is no setup wizard and no initial configuration is required. Docker users should follow the [Docker instructions](docker.md); the CP/M side is the same.
+Obtain the complete package for your host from the [release page](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.5). Unpack it into a writable directory. On macOS run `Start-RCPM.command`, on Linux `Start-RCPM.sh`, and on Windows `Start-RCPM.cmd`. There is no setup wizard and no initial configuration is required. Docker users should follow the [Docker instructions](docker.md); the CP/M side is the same.
 
 The first startup generates the private file SYSOP.DOC in the installation directory. This contains your initial board credentials. It is **not** the Sysop's Guide and should never be made available to callers.
 
@@ -195,7 +195,7 @@ Don't give callers write access to A0: in an attempt to make a program work. Tha
 
 ## 10. Running RBBS
 
-The 1.2.4 board retains RBBS 4.1 Edit 02. Our [RBBS integration notes](rbbs41-test.md) describe the adaptations to this version. Fresh boards contain PERSONAL, GENERAL, CPM and TEST areas, with one SYSOP seed account. New callers can register and post without prior validation.
+The 1.2.5 board includes [RBBS 4.3.0](https://github.com/CPMArchives/rbbs/releases/tag/v4.3.0), with up to 32 public forums plus PERSONAL. Fresh boards contain eight public forums (GENERAL, CPM, PROGRAM, HARDWARE, SOFTWARE, ARCHIVES, RCPM-BBS and OFFTOPIC), 48 disclosed fictional starter posts, and empty PERSONAL. Nine fictional authors have matching locked accounts (status `#`), no last login and zero reading positions. The generated SYSOP account is the only initially enabled account; real callers can register and post without prior validation. CALLERS.CCC starts empty and records actual board visits only.
 
 ### Getting in as sysop
 
@@ -221,13 +221,13 @@ From private CP/M run:
 
 The numbered maintenance menu offers 4 to select a forum, 5 to add a forum, 6 to manage users, and 9 to quit. **Option 3 resets the account database.** It is not an ordinary account-maintenance command. Back up before making significant changes.
 
-Forum names have at most eight characters, and this released board supports eight areas total, including PERSONAL. Later RBBS revisions may differ; use their own documentation. A few active forums are much more inviting than a long list of empty ones. Choose subjects your callers are likely to care about, and put a welcoming message in each new forum.
+Forum names have at most eight characters. RBBS 4.3 permits 33 areas total, including PERSONAL; selection keys are 1-9 and A-X. Reading positions are keyed by account name in READPOS.CCC and indexed by forum order. Never reorder populated areas or replace a live message base. Account compaction can purge status #; retain the fictional records if keeping the sample messages, and never enable them. A few active forums are much more inviting than a long list of empty ones. Choose subjects your callers are likely to care about, and put a welcoming message in each new forum.
 
 Check new accounts and look in on the discussions. Answer questions when you can. Few things make a board seem more deserted than a question left unanswered for weeks.
 
 The protected executable is A15:RBBS41.COM; accounts, callers, subjects, messages and associated data reside in I15:. The fixed public RBBS launcher grants only the access needed for the board. Do not make those areas public. Private mail is private from ordinary callers, not from the sysop or anyone with access to backups. Raw TCP is unencrypted.
 
-Do not delete state/initialized to reset credentials. SYSOP.DOC records the original generated password. RBBS 3.7 and 4.1 data files differ; fresh release disks are not an in-place migration.
+Do not delete state/initialized to reset credentials. SYSOP.DOC records the original generated password. Fresh release disks are not an in-place migration. For an existing board, stop it, back up its images and operator state, and use the RBBS 4.3 upgrade procedure and explicit private command `SYSUTLS:RBMIGR`. See [RBBS 4.3 upgrade](RBBS-4.3-UPGRADE.md) and [file formats](RBBS-4.3-FORMAT.md). Do not copy the starter over an existing board. For announcements edit private I15:BULLETIN.CCC; I15:WELCOME.CCC is shown when registering and via W.
 
 ## 11. Making the system your own
 
@@ -239,7 +239,7 @@ From private CP/M:
 
 [ZDE](https://www.dflund.se/~pi/cpm/files/ftp.mayn.de/pub/cpm/archive/zsystem/zde16/) uses WordStar keys: Ctrl-K S saves, Ctrl-K X saves and exits, Ctrl-K Q abandons changes. If an unchanged buffer prompts after a previous save, N exits without saving again. Keep the caller blanked throughout editing and saving. BYE displays WELCOME.TXT on the next call, not its .BAK file.
 
-The HELP topics are in I14:HELP. DIR HELP: lists them; HELP GAMES opens a particular topic. The released 1.2.2 collection uses short ASCII topics beginning with a semicolon line, with CRLF and Ctrl-Z termination. The 1.2.4 collection expands this to 120 linked and paginated help files, covering 63 installed command programs and 24 resident command entries. Its qualified links require the tested HELPC 1.5r viewer. `HELP COMMANDS` separates public and resident caller commands from `* SYSOP ONLY` utilities, resident commands and startup backends. `HELP GET` distinguishes the two private GET implementations; `HELP R` and `HELP RESET` distinguish disk reset from whole-machine reset. The labels document access; BYE policy and wheel restrictions enforce it. Maintain HELP privately, and put no passwords or installation-specific secrets in public topics.
+The HELP topics are in I14:HELP. DIR HELP: lists them; HELP GAMES opens a particular topic. The released 1.2.2 collection uses short ASCII topics beginning with a semicolon line, with CRLF and Ctrl-Z termination. The 1.2.5 collection expands this to 120 linked and paginated help files, covering 64 installed command programs and 24 resident command entries. Its qualified links require the tested HELPC 1.5r viewer. `HELP COMMANDS` separates public and resident caller commands from `* SYSOP ONLY` utilities, resident commands and startup backends. `HELP GET` distinguishes the two private GET implementations; `HELP R` and `HELP RESET` distinguish disk reset from whole-machine reset. The labels document access; BYE policy and wheel restrictions enforce it. Maintain HELP privately, and put no passwords or installation-specific secrets in public topics.
 
 ## 12. Transfers and incoming software
 
@@ -306,7 +306,7 @@ Automatic startup, scheduled backups, monitoring and other unattended hosting ar
 
 Don't unpack a new release over your board. Test it separately and follow its migration instructions. Preserve your accounts, messages, policy, credentials, uploads and custom software. Keep matching emulator and BYE driver versions together. Pulling a new Docker image doesn't automatically migrate an initialized volume.
 
-CPMNet is not part of 1.2.4; this guide describes local forums and mail only. Preserve the original component and archive notices when redistributing material. See the [distribution review](distribution-review.md).
+CPMNet is not part of 1.2.5; this guide describes local forums and mail only. Preserve the original component and archive notices when redistributing material. See the [distribution review](distribution-review.md).
 
 ## Further reading
 
@@ -673,7 +673,7 @@ Save reports a staging file already exists:
 The optional host --caller-allow/deny/list helper is for stopped-image
 maintenance. Normal live administration uses AUTH inside CP/M.
 
-In 1.2.4: PORT scans upward on address-in-use only,
+In 1.2.5: PORT scans upward on address-in-use only,
 at most 100 ports and no higher than 65535. Startup and --status report the
 actual port. Configuration is never rewritten. Docker defaults to strict
 selection to preserve host mappings. See automatic-port-selection.md.
