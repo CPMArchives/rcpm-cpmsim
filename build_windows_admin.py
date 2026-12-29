@@ -19,8 +19,8 @@ def build(package,output):
     with tempfile.TemporaryDirectory(prefix='rcpm-windows-addon-') as tmp:
         base=unpack(package,Path(tmp));manifest=json.loads((base/'metadata/MANIFEST.json').read_text())
         base_version=manifest.get('version')
-        if base_version not in ('v1.2.2','v1.2.4'):raise ValueError('Use standard Windows v1.2.2 or v1.2.4')
-        version='0.1.1' if base_version=='v1.2.4' else '0.1.0'
+        if base_version not in ('v1.2.2','v1.2.4','v1.2.5'):raise ValueError('Use standard Windows v1.2.2, v1.2.4 or v1.2.5')
+        version={'v1.2.2':'0.1.0','v1.2.4':'0.1.1','v1.2.5':'0.1.2'}[base_version]
         root=output/'RCPM-admin-windows-x64';(root/'helpers').mkdir(parents=True)
         shutil.copy2(REPO/'port_selection.py',root/'helpers/port_selection.py')
         shutil.copy2(REPO/'caller_probe.py',root/'helpers/caller_probe.py')

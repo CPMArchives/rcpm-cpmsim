@@ -13,7 +13,7 @@ from check_release import Guest
 from check_help_release import open_topic, leave
 
 
-def check(image, output, docker, mode='direct'):
+def check(image, output, docker, mode='direct',version='1.2.4'):
     output.mkdir(parents=True, exist_ok=False)
     suffix = image.rsplit(':', 1)[-1].replace('.', '-')
     name, volume = 'rcpm-check-' + suffix, 'rcpm-check-data-' + suffix
@@ -37,7 +37,7 @@ def check(image, output, docker, mode='direct'):
                     guest.connect(14000, kick=mode == 'direct', timeout=60 if mode == 'ip232' else 25)
                     for manual in ('USER-GUIDE.DOC', 'SYSOP-GUIDE.DOC'):
                         data = run('exec', name, 'cat', '/opt/rcpm-seed/docs/'+manual)
-                        assert b'1.2.4' in data and len(data)>10000, manual
+                        assert version.encode('ascii') in data and len(data)>10000, manual
                     assert b'CHAT -' in guest.remote
                     assert b'HELP' in re.sub(rb'\x1b\[[0-9;]*m', b'', guest.command('DIR')).upper()
                     chat_title = (Path(__file__).resolve().parent / 'guest/help/CHAT.HLP').read_text(encoding='ascii').splitlines()[1].encode('ascii')
@@ -81,4 +81,5 @@ if __name__ == '__main__':
     p.add_argument('image'); p.add_argument('--output', type=Path, required=True)
     p.add_argument('--docker', default=shutil.which('docker'))
     p.add_argument('--mode', choices=['direct', 'ip232'], default='direct')
-    a=p.parse_args();check(a.image,a.output.resolve(),a.docker,a.mode)
+    p.add_argument('--version',default='1.2.4')
+    a=p.parse_args();check(a.image,a.output.resolve(),a.docker,a.mode,a.version)

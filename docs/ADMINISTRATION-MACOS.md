@@ -1,6 +1,6 @@
-# Optional macOS administration add-on 0.1.1
+# Optional macOS administration add-on 0.1.2
 
-For the standard RCP/M 1.2.4 macOS ARM64 package. This is a separate, per-user
+For the standard RCP/M 1.2.5 macOS ARM64 package. This is a separate, per-user
 launchd installation: private detachable console, clean shutdown, verified
 backups/restoration, optional scheduling and local monitoring. It does not
 alter the ordinary unpack-and-launch package or require root access.
@@ -122,6 +122,6 @@ the complete `instance` directory to your chosen location. Keep its private
 `SYSOP.DOC`, disks, state and uploads together. Do not delete the administration
 home without preserving that board data.
 
-Administration 0.1.1 packages are separate optional downloads attached to the
-[RCP/M 1.2.4 release](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.4).
+Administration 0.1.2 packages are separate optional downloads attached to the
+[RCP/M 1.2.5 release](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.5).
 Earlier administration 0.1.0 packages retain their original 1.2.2 compatibility.

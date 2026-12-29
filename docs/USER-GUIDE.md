@@ -1,8 +1,8 @@
 # HUMONGOUS RCP/M — User's Guide
 
-*For RCP/M 1.2.4 • December 2026*
+*For RCP/M 1.2.5 • December 2026*
 
-This is the maintained edition of the manual. It describes the released system, not facilities still under development. Individual sysops may provide different software collections, forums and access permissions. See the [release notes](RELEASE-NOTES-1.2.4.md) if your system differs.
+This is the maintained edition of the manual. It describes the released system, not facilities still under development. Individual sysops may provide different software collections, forums and access permissions. See the [release notes](RELEASE-NOTES-1.2.5.md) if your system differs.
 
 ## Contents
 
@@ -48,7 +48,7 @@ You'll need a terminal program capable of a raw TCP connection. [SyncTERM](https
 Ask the sysop for the address and port, or obtain them from the board's announcement. Choose **Raw TCP**, not Telnet or SSH. Use an 80-column, 24-row ANSI or VT100-compatible terminal if possible. This is particularly important for Maze Chase and the split-screen CHAT display.
 
 If you're trying a copy of RCP/M on your own computer, the standard native installation uses the settings below. If its starting
-port is occupied, 1.2.4 selects another available port; use the actual port
+port is occupied, 1.2.5 selects another available port; use the actual port
 displayed in the startup announcement:
 
 | Setting | Value |
@@ -255,7 +255,7 @@ At the CP/M prompt type:
 
     RBBS
 
-The board is based on CP/M RBBS 4.1 Edit 02, adapted to our system. This is where you'll find the discussion forums and private mail.
+The board uses CP/M RBBS 4.3.0, adapted to our system. This is where you'll find the discussion forums and private mail.
 
 Give your name at the sign-on prompt. If you've never visited the board, follow the registration prompts to establish an account. Choose a password you can remember, but don't reuse an important password from another service. Passwords are case-sensitive; the six-character password facility is a feature of this particular RBBS revision.
 
@@ -292,7 +292,7 @@ Your board account and saved messages are retained between calls. They are not s
 
 A bulletin board is most interesting when people actually use it. If you've a question about a piece of CP/M software or an interesting project to describe, don't feel that you must wait for somebody else to begin the discussion.
 
-Use F to see the forums, then choose one of the displayed numbers. A fresh board has PERSONAL, GENERAL, CPM and TEST areas, but your sysop may have arranged matters differently. PERSONAL is for private mail; the other forums are public discussions.
+Use F to see the forums, then choose one of the displayed keys (1-9 and A-X, as available). Fresh boards offer PERSONAL and eight public forums, with 48 clearly disclosed fictional starter messages from nine locked authors. Your sysop may arrange matters differently. PERSONAL is for private mail; the other forums are public discussions.
 
 S summarizes messages in the selected forum, R reads them, and N reads new messages. M shows the forum's status. Message numbers refer to the current forum.
 
@@ -405,7 +405,7 @@ WORK is cleared at call boundaries. Saved RBBS messages and your board account r
 
 ## 18. Command reference
 
-For the 1.2.4 online reference, enter `HELP COMMANDS`. Its menus separate public disk programs, resident caller commands and sysop tools. An asterisk (`*`) means **SYSOP ONLY**. Reading a sysop help page does not grant execution permission. Use `^` to return to the parent menu and `.` to return to the root of the current help session.
+For the 1.2.5 online reference, enter `HELP COMMANDS`. Its menus separate public disk programs, resident caller commands and sysop tools. An asterisk (`*`) means **SYSOP ONLY**. Reading a sysop help page does not grant execution permission. Use `^` to return to the parent menu and `.` to return to the root of the current help session.
 
 The following is the standard public transient command set. Sysops may add or restrict programs, and some commands have additional options documented in HELP or their original instructions.
 

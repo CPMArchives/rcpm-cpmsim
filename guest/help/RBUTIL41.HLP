@@ -12,9 +12,10 @@ SYSOP ONLY. Private utility; use the local sysop console.
 
 Syntax:
     SYSUTLS:RBUTIL41
+    SYSUTLS:RBMIGR
 
 Opens the installed board maintenance menu, which identifies itself as
-RBBS 4.1 in this release. It can compact or read
+RBBS 4.3.0 in this release. It can compact or read
 messages, select/add forums, edit/compact users, import text and reset the
 database.
 
@@ -22,5 +23,9 @@ STOP caller activity and back up I15: before maintenance. Menu choice 3
 RESET DATABASE deletes existing accounts; it is not a routine refresh.
 Prefer the normal board sysop workflow for ordinary administration. Exit
 with the displayed Return to CP/M choice.
+
+RBMIGR explicitly migrates an older board to V43/READ2. Stop callers
+and back up the instance; never run it casually. Fresh boards are already
+V43. Retain locked fictional (#) accounts when compacting users.
 
 See HELP COMMANDS for the command index.
