@@ -62,7 +62,7 @@ def build(platform, inputs, output, toolchain=None):
         shutil.copy2(ROOT/'docs/RELEASE-NOTES-1.2.6.md', root/'docs'/name)
     for name in ('README.txt', 'LINUX-README.txt', 'WINDOWS-README.txt'):
         path = root/name
-        if path.exists():path.write_text(path.read_text().replace('1.2.5', '1.2.6'))
+        if path.exists():path.write_bytes(path.read_bytes().replace(b'1.2.5', b'1.2.6'))
     for name in ('PACKAGE.json', 'BUILD-HOST.json'):
         path = root/'metadata'/name
         if path.exists():
