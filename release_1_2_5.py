@@ -68,12 +68,13 @@ class Media:
         return result
     def put(self,d,spec,data,prior=None,attrs=None):
         if prior is not None:self.invoke(d,'cpmrm',spec)
+        data=data+b'\x1a'*(-len(data)%128)
         temp=self.work/'payload';temp.write_bytes(data)
         self.invoke(d,'cpmcp',temp,spec)
         flags=''.join(c for c in (attrs if attrs is not None else (prior or {}).get('attributes','')) if c in '1234rsa')
         if flags:self.invoke(d,'cpmchattr',flags,spec)
         got=self.read(d,spec)
-        assert got==data+b'\x1a'*(-len(data)%128),(d,spec,'readback mismatch')
+        assert got==data,(d,spec,'readback mismatch',len(got),len(data))
 
 def prepare(inputs,out):
     """Fresh installation media only; refuse any real account or message data."""
