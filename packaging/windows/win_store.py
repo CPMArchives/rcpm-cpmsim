@@ -53,7 +53,7 @@ def validate(addon,base):
     receipt=json.loads((addon/'metadata/ADDON.json').read_text())
     verify_files(addon,receipt['files'],'metadata/ADDON.json')
     manifest=json.loads((base/'metadata/MANIFEST.json').read_text())
-    if manifest.get('platform')!='windows-x64' or manifest.get('version')!=receipt.get('compatible_rcpm','v1.2.2') or receipt.get('compatible_rcpm','v1.2.2') not in ('v1.2.2','v1.2.4'):
+    if manifest.get('platform')!='windows-x64' or manifest.get('version')!=receipt.get('compatible_rcpm','v1.2.2') or receipt.get('compatible_rcpm','v1.2.2') not in ('v1.2.2','v1.2.4','v1.2.5'):
         raise ValueError('Use the matching standard Windows x64 package')
     records={**manifest['common'],**manifest['host']}
     verify_files(base,records,'metadata/MANIFEST.json')
