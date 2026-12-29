@@ -111,7 +111,8 @@ def check(package, output, command_timeout=180):
                     send('PERSISTENT STARTER TEST',b' 2>')
                     send('.',b'Choice:')
                     send('S',b'Command:',key=True)
-                    send('C',b'A0:SYSTEM>',key=True)
+                    send('C',b'SKIP leaving a msg for the SYSOP?',key=True)
+                    send('Y',b'A0:SYSTEM>',key=True)
                 else:
                     send('RELEASE TEST',b'Password:')
                     send('Qf42X7',b'Command:')
@@ -119,7 +120,8 @@ def check(package, output, command_timeout=180):
                     send('R',b'Message Number:',key=True)
                     text=send('7',b'Command:')
                     assert b'PERSISTENT STARTER TEST' in text,text
-                    send('C',b'A0:SYSTEM>',key=True)
+                    send('C',b'SKIP leaving a msg for the SYSOP?',key=True)
+                    send('Y',b'A0:SYSTEM>',key=True)
                     enter_board()
                     denial_start=len(guest.remote)
                     denied=send('JUNE NEWBYTE',b'This account is disabled or reserved.')
