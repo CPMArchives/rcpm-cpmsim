@@ -491,18 +491,18 @@ class Supervisor:
                         '--address', '127.0.0.1', '--port', str(self.modem_port)], cwd=self.root,
                         stdin=self.slave, stdout=self.slave, stderr=self.slave,
                         start_new_session=getattr(self, 'child_new_session', True), preexec_fn=guard)
-                    workers = [threading.Thread(target=self.collect, daemon=True),
-                               threading.Thread(target=self.accept_admin, args=(admin,), daemon=True)]
-                    for worker in workers:
+                    for target, args in ((self.collect, ()), (self.accept_admin, (admin,))):
+                        worker = threading.Thread(target=target, args=args, daemon=True)
                         worker.start()
+                        workers.append(worker)
                     self.wait_marker(MODEM_READY)
                     time.sleep(3)  # BYE consumes trailing response before accepting rings
                     if self.modem.poll() is not None:
                         raise RuntimeError('tcpser failed to start')
                     self.ready = True
                     worker = threading.Thread(target=self.accept_callers, daemon=True)
-                    workers.append(worker)
                     worker.start()
+                    workers.append(worker)
                     notify = os.environ.get('NOTIFY_SOCKET')
                     if notify:
                         with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as notifier:
@@ -532,7 +532,7 @@ class Supervisor:
                     # socket contexts. Otherwise daemon threads can race those
                     # closes and abort Python during interpreter shutdown.
                     for worker in workers:
-                        worker.join(timeout=2)
+                        worker.join()
                     for fd in (self.master, self.slave):
                         if fd is not None:
                             os.close(fd)

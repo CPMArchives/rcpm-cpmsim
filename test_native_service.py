@@ -77,7 +77,7 @@ class SnapshotTests(unittest.TestCase):
 
 class SupervisorTests(unittest.TestCase):
     def test_shutdown_joins_readers_before_closing_their_descriptors(self):
-        for startup_failure in (False, True):
+        for startup_failure in (None, 'modem-ready', 'accept_admin', 'accept_callers'):
             with self.subTest(startup_failure=startup_failure), tempfile.TemporaryDirectory(dir='/tmp') as temporary:
                 root = Path(temporary)
                 supervisor = service.Supervisor(root, root/'run', Path('/unused/tcpser'),
@@ -93,13 +93,16 @@ class SupervisorTests(unittest.TestCase):
                     def wait(self, **kwargs):return self.returncode
                 class Reader:
                     def __init__(self, target, **kwargs):self.name = target.__name__
-                    def start(self):events.append(('start', self.name))
+                    def start(self):
+                        if startup_failure == self.name:raise RuntimeError('test startup failure')
+                        events.append(('start', self.name))
                     def join(self, **kwargs):
+                        self_test.assertIsNone(kwargs.get('timeout'), 'Readers must finish before descriptors close')
                         self_test.assertTrue(supervisor.stopping)
                         self_test.assertTrue(all(p.poll() is not None for p in processes))
                         events.append(('join', self.name))
                 def ready(*args):
-                    if startup_failure:raise RuntimeError('test startup failure')
+                    if startup_failure == 'modem-ready':raise RuntimeError('test startup failure')
                     supervisor.stopping = True
                 close = os.close
                 def close_descriptor(fd):
@@ -120,7 +123,8 @@ class SupervisorTests(unittest.TestCase):
                             with self.assertRaisesRegex(RuntimeError, 'test startup failure'):supervisor.run()
                         else:supervisor.run()
                 finally:os.umask(mask)
-                readers = ['collect', 'accept_admin'] + ([] if startup_failure else ['accept_callers'])
+                readers = [name for event, name in events if event == 'start']
+                self.assertEqual([name for event, name in events if event == 'join'], readers)
                 for reader in readers:
                     for fd in (supervisor.master, supervisor.slave):
                         self.assertLess(events.index(('join', reader)), events.index(('close', fd)))
