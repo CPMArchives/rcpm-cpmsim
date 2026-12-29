@@ -70,12 +70,7 @@ int rcpm_connect(int fd, const struct sockaddr *address, socklen_t length) {
     return n;
 }
 int rcpm_bind(int fd, const struct sockaddr *address, socklen_t length) {
-    if (bind(native_socket(fd), address, length) != SOCKET_ERROR) return 0;
-    /* Exclusive listeners and Windows reserved port ranges can report access
-     * denied for an unavailable endpoint. Let bounded port selection continue;
-     * strict mode still fails and socket ownership remains exclusive. */
-    if (WSAGetLastError() == WSAEACCES) { errno = EADDRINUSE; return -1; }
-    return socket_error();
+    return bind(native_socket(fd), address, length) == SOCKET_ERROR ? socket_error() : 0;
 }
 int rcpm_getsockname(int fd, struct sockaddr *address, socklen_t *length) {
     return getsockname(native_socket(fd), address, length) == SOCKET_ERROR ? socket_error() : 0;
