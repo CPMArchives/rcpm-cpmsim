@@ -30,7 +30,7 @@ def validate(addon,base):
     receipt=json.loads((addon/'metadata/ADDON.json').read_text())
     verify(addon,receipt['files'],'metadata/ADDON.json')
     manifest=json.loads((base/'metadata/MANIFEST.json').read_text())
-    if manifest.get('platform')!='macos-arm64' or manifest.get('version')!=receipt.get('compatible_rcpm','v1.2.2') or receipt.get('compatible_rcpm','v1.2.2') not in ('v1.2.2','v1.2.4','v1.2.5'):
+    if manifest.get('platform')!='macos-arm64' or manifest.get('version')!=receipt.get('compatible_rcpm','v1.2.2') or receipt.get('compatible_rcpm','v1.2.2') not in ('v1.2.2','v1.2.4','v1.2.5','v1.2.6'):
         raise ValueError('Use the matching standard macOS ARM64 package')
     verify(base,{**manifest['common'],**manifest['host']},'metadata/MANIFEST.json')
     for n,h in receipt['base_runtime_media_sha256'].items():

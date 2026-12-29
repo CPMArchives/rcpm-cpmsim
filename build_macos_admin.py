@@ -21,9 +21,9 @@ def build(package,output):
         if files(base)!={**expected,'metadata/MANIFEST.json':sha(base/'metadata/MANIFEST.json')}:
             raise ValueError('Base manifest mismatch')
         base_version=manifest.get('version')
-        if manifest.get('platform')!='macos-arm64' or base_version not in ('v1.2.2','v1.2.4','v1.2.5'):
-            raise ValueError('Use standard macOS ARM64 v1.2.2, v1.2.4 or v1.2.5')
-        version={'v1.2.2':'0.1.0','v1.2.4':'0.1.1','v1.2.5':'0.1.2'}[base_version]
+        if manifest.get('platform')!='macos-arm64' or base_version not in ('v1.2.2','v1.2.4','v1.2.5','v1.2.6'):
+            raise ValueError('Use standard macOS ARM64 v1.2.2, v1.2.4, v1.2.5 or v1.2.6')
+        version={'v1.2.2':'0.1.0','v1.2.4':'0.1.1','v1.2.5':'0.1.2','v1.2.6':'0.1.3'}[base_version]
         root=output/'RCPM-admin-macos-arm64';root.mkdir()
         (root/'helpers').mkdir()
         shutil.copy2(REPO/'port_selection.py',root/'helpers/port_selection.py')
