@@ -23,9 +23,9 @@ def build(package, output, version=None):
             raise ValueError('Standard package manifest mismatch')
         platform = manifest['platform']
         base_version=manifest.get('version')
-        if platform not in ('linux-arm64','linux-x64') or base_version not in ('v1.2.2','v1.2.4','v1.2.5'):
-            raise ValueError('This add-on requires standard RCP/M v1.2.2, v1.2.4 or v1.2.5 for Linux')
-        version=version or ({'v1.2.2':'0.1.0','v1.2.4':'0.1.1','v1.2.5':'0.1.2'}[base_version])
+        if platform not in ('linux-arm64','linux-x64') or base_version not in ('v1.2.2','v1.2.4','v1.2.5','v1.2.6'):
+            raise ValueError('This add-on requires standard RCP/M v1.2.2, v1.2.4, v1.2.5 or v1.2.6 for Linux')
+        version=version or ({'v1.2.2':'0.1.0','v1.2.4':'0.1.1','v1.2.5':'0.1.2','v1.2.6':'0.1.3'}[base_version])
         root = output / ('RCPM-admin-'+platform)
         root.mkdir()
         shutil.copytree(REPO/'packaging/native',root/'service',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))

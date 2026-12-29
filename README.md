@@ -51,7 +51,7 @@ this is a way to experience the software in its working environment.
 
 ## Get started
 
-**[Download RCP/M 1.2.5](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.5)**
+**[Download RCP/M 1.2.6](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.6)**
 
 Choose macOS ARM64, Linux ARM64/x64, or Windows x64. The Windows bundle also
 runs on Windows 11 ARM64 through x64 emulation. Each platform archive contains
@@ -99,13 +99,13 @@ another computer.
 The standard package runs locally or on a server through its launch script.
 Service installation, scheduled backups and monitoring are separate optional
 hosting facilities, outside the common sysop workflow. Each add-on is a separate
-download with its own administration guide. None is required for RCP/M 1.2.5.
+download with its own administration guide. None is required for RCP/M 1.2.6.
 
-| Platform | Administration add-on 0.1.1 | Guide |
+| Platform | Administration add-on 0.1.3 | Guide |
 | --- | --- | --- |
-| Linux ARM64/x64 | [Download](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.5) | [Linux administration](docs/hosting-addon.md) |
-| macOS ARM64 | [Download](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.5) | [macOS administration](docs/ADMINISTRATION-MACOS.md) |
-| Windows x64; Windows 11 ARM64 through x64 emulation | [Download](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.5) | [Windows administration](docs/ADMINISTRATION-WINDOWS.md) |
+| Linux ARM64/x64 | [Download](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.6) | [Linux administration](docs/hosting-addon.md) |
+| macOS ARM64 | [Download](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.6) | [macOS administration](docs/ADMINISTRATION-MACOS.md) |
+| Windows x64; Windows 11 ARM64 through x64 emulation | [Download](https://github.com/CPMArchives/rcpm-cpmsim/releases/tag/v1.2.6) | [Windows administration](docs/ADMINISTRATION-WINDOWS.md) |
 
 The Linux add-on uses systemd. The macOS and Windows add-ons run under the
 sysop's signed-in account and require Python 3.9 or newer.
@@ -135,9 +135,9 @@ notices and terms remain applicable; see the [release notes](docs/RELEASE-NOTES-
 and [component review](docs/distribution-review.md). The project is maintained
 by **CPMArchives**.
 
-## 1.2.5 bulletin board
+## 1.2.6 bulletin board
 
-RBBS 4.3.0 supports up to 32 public forums plus PERSONAL. Fresh boards come with eight public forums and 48 disclosed fictional starter messages from nine locked accounts; existing boards require an explicit data migration. See [release notes](docs/RELEASE-NOTES-1.2.5.md).
+RBBS 4.3.0 supports up to 32 public forums plus PERSONAL. Fresh boards come with eight public forums and 48 disclosed fictional starter messages from nine locked accounts; existing boards require an explicit data migration. See [release notes](docs/RELEASE-NOTES-1.2.6.md).
 
 ## 1.2.4 automatic port selection
 
