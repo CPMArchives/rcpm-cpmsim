@@ -477,6 +477,7 @@ class Supervisor:
                                           (self.modem_port, self.caller_port))
                 print(f"RCP/M listening on {self.address}:{self.port}", flush=True)
                 log = tempfile.TemporaryFile()
+                workers = []
                 try:
                     guard = linux_parent_guard()
                     self.modem = subprocess.Popen([str(self.tcpser), '-v', f'127.0.0.1:{self.modem_port}',
@@ -490,14 +491,18 @@ class Supervisor:
                         '--address', '127.0.0.1', '--port', str(self.modem_port)], cwd=self.root,
                         stdin=self.slave, stdout=self.slave, stderr=self.slave,
                         start_new_session=getattr(self, 'child_new_session', True), preexec_fn=guard)
-                    threading.Thread(target=self.collect, daemon=True).start()
-                    threading.Thread(target=self.accept_admin, args=(admin,), daemon=True).start()
+                    for target, args in ((self.collect, ()), (self.accept_admin, (admin,))):
+                        worker = threading.Thread(target=target, args=args, daemon=True)
+                        worker.start()
+                        workers.append(worker)
                     self.wait_marker(MODEM_READY)
                     time.sleep(3)  # BYE consumes trailing response before accepting rings
                     if self.modem.poll() is not None:
                         raise RuntimeError('tcpser failed to start')
                     self.ready = True
-                    threading.Thread(target=self.accept_callers, daemon=True).start()
+                    worker = threading.Thread(target=self.accept_callers, daemon=True)
+                    worker.start()
+                    workers.append(worker)
                     notify = os.environ.get('NOTIFY_SOCKET')
                     if notify:
                         with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as notifier:
@@ -523,6 +528,11 @@ class Supervisor:
                             except subprocess.TimeoutExpired:
                                 process.kill()
                                 process.wait()
+                    # Finish readers before closing descriptors or leaving the
+                    # socket contexts. Otherwise daemon threads can race those
+                    # closes and abort Python during interpreter shutdown.
+                    for worker in workers:
+                        worker.join()
                     for fd in (self.master, self.slave):
                         if fd is not None:
                             os.close(fd)
