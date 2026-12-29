@@ -64,6 +64,7 @@ static void test_host(void) {
     CHECK(duplicate >= 0);
     CHECK(rcpm_setsockopt(duplicate, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one)) == 0);
     CHECK(rcpm_bind(duplicate, (struct sockaddr *)&address, sizeof(address)) != 0);
+    CHECK(errno == EADDRINUSE);
     CHECK(rcpm_close(duplicate) == 0);
     int caller = rcpm_socket(AF_INET, SOCK_STREAM, 0);
     CHECK(caller >= 0 && rcpm_fcntl(caller, F_SETFL, O_NONBLOCK) == 0);

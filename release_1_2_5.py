@@ -188,7 +188,21 @@ def refresh_docs(root):
         if source.is_file():
             target=project/name;target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(source,target)
 
-def build(platform,inputs,media,out,cygwin=None):
+def windows_native(root,work,toolchain):
+    from build_windows_runtime import build as runtime
+    from windows.build_support import build_launcher,build_probe
+    build_launcher(toolchain,work/'launcher')
+    runtime(root/'source/upstream/z80pack',toolchain,work/'emulator')
+    build_probe(toolchain,work/'probe',work/'emulator/host.o')
+    shutil.copy2(work/'launcher/rcpm.exe',root/'runtime/rcpm.exe')
+    shutil.copy2(work/'emulator/cpmsim.exe',root/'runtime/cpmsim.exe')
+    shutil.copy2(work/'probe/host-probe.exe',root/'qualification/host-probe.exe')
+    shutil.copy2(ROOT/'windows/host.c',root/'source/host-windows/windows/host.c')
+    records=root/'source/host-windows/build-records/emulator'
+    for name in ('BUILD.json','build.log'):
+        shutil.copy2(work/'emulator'/name,records/name)
+
+def build(platform,inputs,media,out,cygwin=None,toolchain=None):
     out.mkdir(parents=True,exist_ok=False)
     base=base_archive(platform,inputs);root=unpack(base,out/'expanded',platform)
     record=json.loads((media/'MEDIA.json').read_text())
@@ -198,20 +212,24 @@ def build(platform,inputs,media,out,cygwin=None):
     orig=json.loads(mp.read_text());files=orig if platform=='common' else {**orig['common'],**orig['host']}
     suffix='.exe' if platform=='windows-x64' else ''
     launcher='runtime/rcpm'+suffix
-    retained={n:h for n,h in files.items() if n.startswith(('disks/','drivers/','runtime/')) and n not in (launcher,'disks/drivea.dsk','disks/drivei.dsk')}
+    rebuilt=[launcher]
+    if platform=='windows-x64':rebuilt.append('runtime/cpmsim.exe')
+    retained={n:h for n,h in files.items() if n.startswith(('disks/','drivers/','runtime/')) and n not in (*rebuilt,'disks/drivea.dsk','disks/drivei.dsk')}
     for n,h in record['images'].items():
         assert sha(media/n)==h and sha(root/'disks'/n)==record['base_images'][n]
         shutil.copy2(media/n,root/'disks'/n)
     if platform!='common':
         if platform=='windows-x64':
-            if not cygwin:raise ValueError('Windows --cygwin required')
-            bash=cygwin/'bin/bash.exe'
-            def posix(p):return subprocess.check_output([str(cygwin/'bin/cygpath.exe'),'-u',str(p)],text=True).strip()
             work=out/'native';work.mkdir()
-            helper=work/'build_launcher.py'
-            helper.write_text("import sys\nfrom pathlib import Path\nsys.path.insert(0,sys.argv[1])\nfrom windows.build_support import build_launcher\nbuild_launcher(Path('/'),Path(sys.argv[2]))\n")
-            run(bash,'-lc','python3 "$1" "$2" "$3"','build',posix(helper),posix(ROOT),posix(work/'launcher'))
-            shutil.copy2(work/'launcher/rcpm.exe',root/launcher)
+            if toolchain:
+                windows_native(root,work,toolchain)
+            else:
+                if not cygwin:raise ValueError('Windows --cygwin or --toolchain required')
+                bash=cygwin/'bin/bash.exe'
+                def posix(p):return subprocess.check_output([str(cygwin/'bin/cygpath.exe'),'-u',str(p)],text=True).strip()
+                helper=work/'build_native.py'
+                helper.write_text("import sys\nfrom pathlib import Path\nsys.path.insert(0,sys.argv[1])\nfrom release_1_2_5 import windows_native\nwindows_native(Path(sys.argv[2]),Path(sys.argv[3]),Path('/'))\n")
+                run(bash,'-lc','python3 "$1" "$2" "$3" "$4"','build',posix(helper),posix(ROOT),posix(root),posix(work))
         else:
             flags=['-mmacosx-version-min=11.0'] if platform.startswith('macos') else ['-D_XOPEN_SOURCE=700']
             run('cc',*flags,'-std=c99','-O2','-Wall','-Wextra','-Werror',ROOT/'packaging/launcher.c','-o',root/launcher)
@@ -224,7 +242,7 @@ def build(platform,inputs,media,out,cygwin=None):
         prior=root/'metadata/LAUNCHER-VALIDATION.json'
         if prior.exists():prior.rename(prior.with_name('LAUNCHER-VALIDATION-BASE-1.2.4.json'))
         meta=root/'metadata/BUILD-HOST.json';old=json.loads(meta.read_text())
-        old.update(version=VERSION,platform=platform,rebuilt=[launcher],retained_tools='Hash-pinned 1.2.4 platform runtime except rebuilt launcher',qualification='See final VALIDATION.json')
+        old.update(version=VERSION,platform=platform,rebuilt=rebuilt,retained_tools='Hash-pinned 1.2.4 platform runtime except listed rebuilds',qualification='See final VALIDATION.json')
         meta.write_text(json.dumps(old,indent=2)+'\n')
     refresh_docs(root)
     assert sha(media/'COMMAND-COVERAGE.json')==record['coverage_sha256']
@@ -261,7 +279,7 @@ def build(platform,inputs,media,out,cygwin=None):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);s=p.add_subparsers(dest='action',required=True)
     m=s.add_parser('media');m.add_argument('--inputs',type=Path,default=Path('inputs'));m.add_argument('--output',type=Path,required=True)
-    b=s.add_parser('package');b.add_argument('--platform',choices=BASES,required=True);b.add_argument('--inputs',type=Path,default=Path('inputs'));b.add_argument('--output',type=Path,required=True);b.add_argument('--media',type=Path,required=True);b.add_argument('--cygwin',type=Path)
+    b=s.add_parser('package');b.add_argument('--platform',choices=BASES,required=True);b.add_argument('--inputs',type=Path,default=Path('inputs'));b.add_argument('--output',type=Path,required=True);b.add_argument('--media',type=Path,required=True);b.add_argument('--cygwin',type=Path);b.add_argument('--toolchain',type=Path)
     a=p.parse_args()
     if a.action=='media':prepare(a.inputs.resolve(),a.output.resolve())
-    else:build(a.platform,a.inputs.resolve(),a.media.resolve(),a.output.resolve(),a.cygwin)
+    else:build(a.platform,a.inputs.resolve(),a.media.resolve(),a.output.resolve(),a.cygwin,a.toolchain)

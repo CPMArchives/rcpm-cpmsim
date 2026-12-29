@@ -13,7 +13,11 @@ The much larger HUMONGOUS hosted message history is not distributed.
 
 The core CP/M environment, emulator, modem and library media are retained
 from the verified 1.2.4 release, apart from the deliberate guest board/help
-changes and native first-start launcher update. Standard downloads cover
+changes, native first-start launcher update, and a Windows emulator rebuild
+that skips unavailable reserved listening ports within the bounded port search.
+The optional administration supervisor now waits for its background readers
+before closing their descriptors, preventing shutdown crashes and unwanted
+launchd restarts. Standard downloads cover
 Linux x64/ARM64, macOS ARM64 and Windows x64; optional administration
 add-ons are independently versioned 0.1.2. See VALIDATION.json and SHA256SUMS
 for qualification and artifact identities.
